@@ -8,8 +8,9 @@ The goal of every page: rank in Google for its paycheck search term, answer "wha
 and be visibly trustworthy. Pay and tax pages are "Your Money or Your Life" content to Google, so accuracy,
 sources and freshness are ranking factors, not extras.
 
-The plan lives in Joe's doc "Paycheck Calculator Site — Architecture & Tax-Data Model":
-https://claude.ai/artifact/AKTx27owALZENtzzjqcaat (phases, build order, data model, accuracy checks).
+Read `docs/architecture.md` before starting work: it is the plan (phases, the Phase 1 build order, the tax
+engine's calculation order, the tax-data model and the accuracy checks). It is the source of truth; when a
+decision changes the plan, update that file in the same pull request.
 
 ## Commands
 
@@ -33,8 +34,8 @@ Node has no dependencies; never add an npm package without asking.
 - `src/Pay.Web/wwwroot/js/calc/`: one vanilla ES module per calculator. No frameworks, no build step.
   `paycheck.js` is the JavaScript twin of the C# engine.
 - `data/tax/<year>.json`: the tax figures, each citing its source publication. Embedded into Core, inlined into
-  pages for the JS, read by the Node tests. (Being split into `data/tax/<year>/` folders: see the doc's
-  tax-data model.)
+  pages for the JS, read by the Node tests. (Being split into `data/tax/<year>/` folders: see the tax-data
+  model in `docs/architecture.md`.)
 - `data/test-vectors/<name>.json`: inputs and expected outputs, run by xUnit against C# and by Node against JS.
   Expected values come from an independent Python reference in `tools/test-vectors/`, which transcribes the
   publications separately, never from the output of the code under test.
@@ -50,7 +51,7 @@ calculator") are covered by the page's toggle, title and FAQ, not by separate th
 - The C# engine and `paycheck.js` must give identical results on every vector; CI fails if they disagree.
 - Round only where the official method rounds, with `RoundHalfUp` (same function in both languages).
 - Every rate, bracket, limit and threshold is data with a source, never a constant in code.
-- Calculation order and W-4 handling follow IRS Publication 15-T's percentage method (see the doc).
+- Calculation order and W-4 handling follow IRS Publication 15-T's percentage method (see `docs/architecture.md`).
 - Golden cases: the IRS's and each state's own worked examples must match to the cent.
 
 ## Tax data rules

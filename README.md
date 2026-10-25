@@ -4,7 +4,8 @@ Free paycheck calculators for every state: [sumtakehome.com](https://sumtakehome
 A brand of F. W. Steward, LLC. Sister site to [SumTakeoff](https://sumtakeoff.com), built the same way.
 
 ASP.NET Core Razor Pages rendered to static HTML and hosted on Azure Static Web Apps.
-See [CLAUDE.md](CLAUDE.md) for architecture and the rules for the tax engine and tax data.
+See [docs/architecture.md](docs/architecture.md) for the plan and [CLAUDE.md](CLAUDE.md) for the rules for the
+tax engine and tax data.
 
 ## Run it
 
