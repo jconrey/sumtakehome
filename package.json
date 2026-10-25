@@ -1,0 +1,13 @@
+{
+  "name": "sumtakehome",
+  "private": true,
+  "type": "module",
+  "description": "Node is used only for testing the page JavaScript and exporting static HTML. No runtime dependencies.",
+  "scripts": {
+    "test": "node --test \"tests/js/**/*.test.js\"",
+    "export": "node tools/export-static.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

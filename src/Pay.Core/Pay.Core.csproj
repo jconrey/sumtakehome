@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Federal paycheck tax figures, one file per year (data/tax/2026.json -> Pay.Core.tax-2026.json). Update each January. -->
+    <EmbeddedResource Include="..\..\data\tax\*.json" LogicalName="Pay.Core.tax-%(Filename).json" Link="Data\tax\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

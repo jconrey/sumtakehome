@@ -1,0 +1,12 @@
+@model string
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@*
+    Ad placeholder. Renders nothing until Ads:Enabled is true in appsettings.json.
+    When enabled it reserves fixed space so ads never shift the page (Core Web Vitals).
+    Rule: never place a slot between a calculator's inputs and its answer.
+    Model = slot name, e.g. "below-results", "in-content", "mobile-anchor".
+*@
+@if (Config.GetValue<bool>("Ads:Enabled"))
+{
+    <aside class="ad-slot ad-slot--@Model" data-ad-slot="@Model" aria-label="Advertisement"></aside>
+}

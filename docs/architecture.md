@@ -1,0 +1,246 @@
+# Paycheck Calculator Site — Architecture & Tax-Data Model
+
+Oct 25, 2026 · Joe
+
+> This file is the source of truth for the plan. It was exported from the original Claude doc
+> (https://claude.ai/artifact/AKTx27owALZENtzzjqcaat) on Oct 25, 2026; edit it here, in a pull request, from now on.
+
+## Overview
+
+Build the paycheck site the same way as SumTakeoff: a pure C# tax engine with a vanilla-JavaScript mirror, both checked against shared test vectors, and ASP.NET Core Razor Pages exported to static HTML on Azure Static Web Apps. SumTakeoff's Spanish paycheck calculator already does the federal half, so the new site starts from proven code.
+
+- **Goal:** rank for the 153 state paycheck keywords (about 425K searches a month) plus hourly, overtime, time card, PTO and 1099 tools.
+- **Constraints:** Google treats pay and tax pages as Your Money or Your Life, so accuracy, sourcing and freshness are ranking factors. Ads never sit between the inputs and the answer.
+- **Why this stack:** same tooling, CI and deploy steps as SumTakeoff, and Claude Code already knows the conventions. Static output means no server, no database and no salary data stored.
+- **Domain:** SumTakeHome.com, registered Oct 25, 2026.
+
+## Site architecture
+
+A new repo copies SumTakeoff's skeleton: a pure C# core, Razor Pages, one vanilla JavaScript module per calculator, and shared test vectors.
+
+Every result is computed twice and checked against the same vectors:
+
+```mermaid
+flowchart LR
+    data["<b>Tax data</b><br/>data/tax/2026/*.json<br/>every value cites a source"]
+    engine["<b>C# tax engine</b><br/>Pay.Core, pure functions<br/>result + trace per step"]
+    js["<b>JavaScript mirror</b><br/>vanilla ES module<br/>live results as you type"]
+    pages["<b>Razor Pages</b><br/>render every page at build<br/>results work without JS"]
+    export["<b>Static export</b><br/>export-static.js to HTML<br/>Azure Static Web Apps"]
+    reader["<b>Reader</b><br/>instant page, live results<br/>no salary data stored"]
+
+    data --> engine
+    data --> js
+    engine -. "same test vectors in CI" .- js
+    engine --> pages
+    js --> pages
+    pages --> export
+    export --> reader
+```
+
+The C# engine renders every result into the static HTML, so pages work without JavaScript. The JS mirror updates results as the reader types, and CI fails if the two ever disagree.
+
+| Layer | Choice | From SumTakeoff |
+| --- | --- | --- |
+| Tax engine | `Pay.Core`: pure C# records and static `Calculate` methods, no web references | Starts from `PaycheckTaxCalculator` and `TaxTables` |
+| Pages | ASP.NET Core Razor Pages on .NET 10, one page per calculator, listed in a `SiteCatalog` | Same pattern |
+| Live results | One vanilla ES module per calculator mirroring the C#; no frameworks, no build step | Same pattern |
+| Tax data | `data/tax/<year>/` JSON; every value names its source publication and URL | Extends `data/tax/2026.json` |
+| Tests | xUnit for C# and Node's built-in runner for JS, both on `data/test-vectors/`; expected values from an independent Python script | Same pattern |
+| Export and hosting | `tools/export-static.js` to HTML on Azure Static Web Apps (Free), preview URL per pull request | Same pattern |
+| CI/CD | GitHub Actions: build, test both languages, export, deploy | Same workflow |
+| Ads | `_AdSlot` partial, below results and in-content only, off until enabled | Same partial |
+
+**URL structure**
+
+```
+/                                    national paycheck calculator
+/texas-paycheck-calculator           one page per state + DC, salary/hourly toggle
+/new-york-city-paycheck-calculator   local variants
+/overtime-calculator                 standalone tools
+/time-card-calculator
+/pto-calculator
+/salary-to-hourly-calculator
+/1099-tax-calculator
+/methodology  /sources  /changelog  /about
+```
+
+Slugs follow SumTakeoff's rule: lowercase, no trailing slash, never changed after launch. Each state slug matches its main search term; hourly and abbreviation searches ("TX paycheck calculator") are covered by the toggle, title and FAQ, not by separate thin pages.
+
+**Each state page contains**
+
+1. The calculator, prefilled for that state, with a salary/hourly toggle.
+2. Results as line items: gross, federal, Social Security, Medicare, state, local, state payroll programs, net.
+3. A "show the math" panel generated from the engine's trace.
+4. "How [State] taxes your paycheck," generated from that state's data file.
+5. A worked example pre-rendered at build time.
+6. Sources with links, the tax year, a last-updated date and the reviewer byline.
+7. Links to neighboring states and related tools.
+
+## Tax engine
+
+The engine is one static C# method with a JavaScript twin: inputs plus a tax year's data in, line items plus a step-by-step trace out. Steps 1, 3, 4 and 5 below already exist in SumTakeoff's `PaycheckTaxCalculator`; the new work is W-4 adjustments, pre-tax deductions, states and localities.
+
+```csharp
+public static PaycheckResult Calculate(PaycheckInput input, TaxYear data);
+
+public sealed record PaycheckResult(
+    LineItems PerPeriod,              // gross, federal, ss, medicare, state, local, programs, net
+    LineItems Annual,
+    IReadOnlyList<TraceStep> Trace);  // every step, in order
+
+public sealed record TraceStep(
+    string Id,                        // "federal.adjustedWage"
+    string Label,                     // "Adjusted annual wage"
+    string Formula,                   // "annual wages + other income - deductions"
+    double Amount,
+    string? SourceKey);               // key into the year's sources
+```
+
+The JavaScript module exports a pure `computePaycheck` with the same inputs, outputs and trace.
+
+**Calculation order**
+
+1. **Gross pay.** Salary divided by pay periods, or hours × rate with overtime. Overtime rules come from data: federal over 40 hours a week, plus state rules such as California's daily overtime.
+2. **Pre-tax deductions.** 401(k), HSA and Section 125 health premiums. Each reduces different taxes: a 401(k) lowers income tax but not FICA, while Section 125 lowers both. States differ, so treatment is a per-state flag.
+3. **Annualize.** Per-period taxable wages × pay periods, as IRS Publication 15-T's percentage method requires.
+4. **Federal income tax withholding.** Publication 15-T's percentage method for the 2020+ W-4: filing status, the Step 2 multiple-jobs box, Step 3 credits, Step 4 adjustments. Then divide back to the pay period.
+5. **FICA.** Social Security up to the annual wage base, Medicare, and Additional Medicare withholding above the threshold. Every rate and limit is data.
+6. **State income tax.** Dispatched by the state's method type (next section).
+7. **State payroll programs.** Employee shares of disability and paid-leave programs, such as California SDI.
+8. **Local taxes.** County, city or school-district taxes where the state has them, such as Indiana county taxes.
+9. **Net pay and trace.** Net equals gross minus everything above. Round only where the official method rounds, using SumTakeoff's RoundHalfUp in both languages.
+
+**Open question:** confirm how the 2026 Publication 15-T and W-4 treat the 2025 federal law's overtime and tip deductions before launch.
+
+## Tax-data model
+
+Each tax year is a folder of JSON files under `data/tax/`, embedded into the C# core and inlined into pages for the JavaScript, as SumTakeoff does today. Each state file declares one of four method types, and every value points to a source.
+
+```
+data/
+  tax/
+    2026/
+      federal.json        Pub 15-T tables, W-4 constants (from SumTakeoff's 2026.json)
+      fica.json           rates, wage base, Additional Medicare threshold
+      states/
+        tx.json  in.json  ca.json  ...   one per state + dc
+      localities/
+        in-counties.json  oh-municipal.json  pa-eit.json  nyc.json
+      sources.json        every source: title, URL, publisher, retrieved date
+    2027/                 next year, same shape
+  test-vectors/
+    federal.json  tx.json  in.json  ...   inputs + expected outputs
+tools/test-vectors/
+  federal.py  states.py   independent Python reference that writes the vectors
+```
+
+**State method types**
+
+| Method | What the engine does | Examples (verify each against current law) |
+| --- | --- | --- |
+| `none` | No state income tax on wages; payroll programs may still apply | AK, FL, NV, NH, SD, TN, TX, WA, WY |
+| `flat` | One rate on taxable wages after exemptions | IL, IN, MI, PA, NC, CO, UT, KY |
+| `brackets` | Progressive brackets with a standard deduction and exemptions by filing status | NY, NJ, OH, VA, MN, OR |
+| `custom` | A named function in code when the state's withholding formula has its own tables | CA, others as found |
+
+**Core types**
+
+```csharp
+public enum StateMethod { None, Flat, Brackets, Custom }
+
+public sealed record StateTax(
+    string Code,                          // "IN"
+    string Name,                          // "Indiana"
+    int TaxYear,                          // 2026
+    DateOnly EffectiveDate,
+    StateMethod Method,
+    double? FlatRate,                     // Flat
+    IReadOnlyDictionary<FilingStatus, IReadOnlyList<TaxRow>>? Brackets,      // Brackets
+    IReadOnlyDictionary<FilingStatus, double>? StandardDeduction,
+    IReadOnlyList<Exemption> Exemptions,
+    string? CustomFn,                     // Custom: a C# method and its JS twin
+    PretaxTreatment Pretax,               // which deductions lower state tax
+    OvertimeRule? Overtime,               // e.g. California daily overtime
+    IReadOnlyList<PayrollProgram> Programs,   // disability, paid family leave
+    string? Localities,                   // "in-counties"
+    IReadOnlyList<string> SourceKeys);    // must not be empty
+
+public sealed record PretaxTreatment(bool K401, bool Section125);
+public sealed record PayrollProgram(string Name, double Rate, double? WageCap, string SourceKey);
+```
+
+`TaxRow` and `FilingStatus` are reused from SumTakeoff's `TaxTables`.
+
+**Example file, illustrative values only**
+
+```json
+{
+  "code": "IN",
+  "name": "Indiana",
+  "taxYear": 2026,
+  "effectiveDate": "2026-01-01",
+  "method": "flat",
+  "flatRate": 0.03,
+  "exemptions": [{ "type": "personal", "amount": 1000 }],
+  "pretax": { "k401": true, "section125": true },
+  "programs": [],
+  "localities": "in-counties",
+  "sourceKeys": ["in-dor-departmental-notice-1"]
+}
+```
+
+**Rules the schema enforces**
+
+- Amounts are dollars and rates are decimals, matching SumTakeoff's tax file.
+- Every value names a source key that exists in `sources.json`.
+- `taxYear` must match the folder name.
+- The C# loader validates every file in tests, so the build fails on any unsourced or malformed value.
+- Test vectors come from the Python reference, never from the engine's own output.
+
+## Accuracy and trust
+
+Accuracy is enforced by three layers of tests plus a yearly human review, and every check is visible to readers.
+
+| Check | What it proves | When it runs |
+| --- | --- | --- |
+| Independent reference | A Python script re-transcribes the publications and writes the expected values, catching typos in the data files | Whenever tax data changes |
+| Golden cases | Results match the IRS's worked examples in Pub 15-T and each state's published examples, to the cent | Every commit, xUnit and Node |
+| C# and JS parity | The same vectors run against both engines; any disagreement fails CI | Every commit |
+| Spot-checks | Results land within $1 of ADP or a state's own calculator for saved scenarios per state | Every commit (saved expected values) |
+| Property tests | Net pay never exceeds gross; more income never lowers tax; Social Security stops at the wage base | Every commit |
+| Data validation | No unsourced, malformed or wrong-year values | Every build |
+| Enrolled agent or CPA review | A credentialed person signs off on each state's file | Each January, before publishing |
+
+**Annual update runbook**
+
+1. Copy `data/tax/2026/` to `data/tax/2027/` once the IRS releases the new Publication 15-T, usually in December.
+2. Update federal, FICA and each state's file from its official notice; add the source to `sources.json`.
+3. Update the Python reference, regenerate the vectors, then run dotnet test and npm test and fix every failure.
+4. Send the changed files to the reviewer and record `reviewedBy`.
+5. Publish, and log every change on the changelog page.
+
+**What readers see:** the tax year and last-updated date on every page, a methodology page, linked sources, the reviewer's name and credential, a "report an error" link to the site's contact email, and a short disclaimer that results are estimates.
+
+## Launch phases and build order
+
+Launch with the national calculator and the 9 no-wage-tax states, which cover about 107K searches a month, a quarter of the total, with only federal and FICA math.
+
+**Phases**
+
+1. **Phase 1: federal core.** National calculator, the 9 no-wage-tax states, salary-to-hourly and overtime tools, plus methodology, sources and about pages. Gate: all federal golden cases pass and the reviewer signs off.
+2. **Phase 2: flat-tax states.** Add the `flat` method and its states, including Indiana with county tax. Gate: each state's spot-checks pass.
+3. **Phase 3: bracket and custom states.** California, New York, New Jersey, Ohio and the rest, plus state payroll programs. Gate: all 50 states and DC pass tests and review.
+4. **Phase 4: local taxes and tools.** NYC and other localities, time card, PTO and 1099 calculators.
+5. **Every January:** run the annual update runbook.
+
+**Claude Code build order for Phase 1**
+
+1. Create the repo by copying SumTakeoff's skeleton: solution, Razor Pages site, CI workflow, export tool, Static Web Apps config, and a CLAUDE.md adapted for pay and tax.
+2. Move `PaycheckTaxCalculator`, `TaxTables`, `data/tax/2026.json`, `taxes.js` and the taxes test vectors into `Pay.Core`, keeping their tests green.
+3. Split the tax data into the per-year folder and add source-key validation.
+4. Extend the federal engine: W-4 Steps 3 and 4, pre-tax deductions, hourly and overtime gross pay, and the trace. Extend the Python reference and vectors first.
+5. Mirror every change in JavaScript until both test suites pass on the same vectors.
+6. Build the national page and the state page template driven by the state file, then add the 9 no-tax state pages to the `SiteCatalog`.
+7. Write the methodology, sources, about and changelog pages.
+8. Deploy, connect the domain, submit the sitemap to Google Search Console and track the state keywords in Ahrefs.

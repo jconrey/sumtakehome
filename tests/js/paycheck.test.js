@@ -1,0 +1,27 @@
+// Runs the page JavaScript against the same vectors the C# tests use, with the same data/tax file.
+// If C# and JS ever disagree, one of the two test suites fails.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { computePaycheck } from '../../src/Pay.Web/wwwroot/js/calc/paycheck.js';
+
+const data = JSON.parse(readFileSync(new URL('../../data/tax/2026.json', import.meta.url)));
+const vectors = JSON.parse(readFileSync(new URL('../../data/test-vectors/federal.json', import.meta.url)));
+
+const close = (actual, expected, label, tol = vectors.tolerance) => {
+  if (expected === null) assert.equal(actual, null, label);
+  else assert.ok(Math.abs(actual - expected) <= tol, `${label}: expected ${expected}, got ${actual}`);
+};
+
+for (const { name, input, expected } of vectors.cases) {
+  test(`federal: ${name}`, () => {
+    const r = computePaycheck(input, data);
+    for (const key of ['incomeTax', 'socialSecurity', 'medicare', 'totalTax', 'takeHome', 'selfEmploymentTax', 'incomeTaxEstimate', 'setAside']) {
+      close(r[key], expected[key], key);
+    }
+    close(r.setAsidePercent, expected.setAsidePercent, 'setAsidePercent', 0.0001);
+    assert.equal(r.centsPerDollar, expected.centsPerDollar, 'centsPerDollar');
+    assert.equal(r.overWageBase, expected.overWageBase, 'overWageBase');
+    assert.equal(r.overAdditionalMedicare, expected.overAdditionalMedicare, 'overAdditionalMedicare');
+  });
+}

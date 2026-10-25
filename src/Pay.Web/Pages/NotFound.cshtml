@@ -1,0 +1,10 @@
+@page "/not-found"
+@{
+    ViewData["Title"] = "Page not found";
+    Response.StatusCode = 404;
+}
+
+<article class="prose">
+    <h1>That page isn't here</h1>
+    <p>It may not be built yet. <a href="/#all-calculators">See all calculators</a>.</p>
+</article>

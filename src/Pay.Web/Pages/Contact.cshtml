@@ -1,0 +1,22 @@
+@page "/contact"
+@{
+    ViewData["Title"] = "Contact";
+    ViewData["Description"] = $"Contact SumTakeHome to report a number that looks wrong, request a calculator, or ask about the site. Email {SiteCatalog.ContactEmail}.";
+}
+
+<article class="prose">
+    <h1>Contact SumTakeHome</h1>
+    <p>Email <a href="mailto:@SiteCatalog.ContactEmail">@SiteCatalog.ContactEmail</a>. A person reads every message.</p>
+
+    <h2>Good reasons to write</h2>
+    <ul>
+        <li><strong>A number looks wrong.</strong> Send the link from "Copy link to these numbers" so we see exactly what you entered, and what your pay stub shows.</li>
+        <li><strong>Your state or city has a tax we missed.</strong> A link to the official notice helps most.</li>
+        <li>Questions about advertising, privacy or the site in general.</li>
+    </ul>
+
+    <p>We can't give tax advice for your own situation. For that, talk to a tax professional.</p>
+
+    <h2>Who runs it</h2>
+    <p>SumTakeHome is a brand of F. W. Steward, LLC, an Indiana company.</p>
+</article>

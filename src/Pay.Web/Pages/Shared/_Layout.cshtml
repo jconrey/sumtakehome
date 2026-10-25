@@ -1,0 +1,92 @@
+@inject ModuleImportMap ImportMap
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@{
+    var path = Context.Request.Path.Value is { Length: > 1 } p ? p.TrimEnd('/') : "/";
+    var title = ViewData["Title"] as string ?? SiteCatalog.SiteName;
+    var fullTitle = title == SiteCatalog.SiteName ? $"{SiteCatalog.SiteName}: free paycheck calculators for every state" : $"{title} | {SiteCatalog.SiteName}";
+    var description = ViewData["Description"] as string ?? "Free paycheck calculators for every state. See your take-home pay after federal, state and local taxes, with the math and sources shown.";
+    var canonical = SiteCatalog.BaseUrl + (path == "/" ? "/" : path);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@fullTitle</title>
+    <meta name="description" content="@description" />
+    <link rel="canonical" href="@canonical" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="@SiteCatalog.SiteName" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@canonical" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="color-scheme" content="light dark" />
+    @* Inline so a stored theme applies before first paint (no flash). Storage can throw in private modes. *@
+    <script>
+        try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) { }
+    </script>
+    @* Versions the modules that page scripts import, so a cached older module can't break a newer page script.
+       Must come before any module script. See Site/ModuleImportMap.cs. The "!" opts out of ASP.NET's script tag
+       helper, which otherwise takes over type="importmap" and drops the type. *@
+    <!script type="importmap">@Html.Raw(ImportMap.Json(Context.Request.PathBase))</!script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("StructuredData", required: false)
+    @* AdSense loader: async, never blocks rendering. No ad units appear until Ads:Enabled turns on the slots. *@
+    @if (Config["Ads:AdSenseClient"] is { Length: > 0 } adClient)
+    {
+        <meta name="google-adsense-account" content="@adClient" />
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=@adClient" crossorigin="anonymous"></script>
+    }
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to the calculator</a>
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a class="wordmark" href="/" aria-label="SumTakeHome home"><span>Sum</span>TakeHome</a>
+            <nav aria-label="Site" class="hub-nav">
+                <a href="/#all-calculators">All calculators</a>
+            </nav>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" data-label-dark="Switch to dark mode" data-label-light="Switch to light mode" hidden>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5Z" /></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" /></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-row">
+            <p>Results are estimates, not tax advice. Your employer's payroll may withhold a different amount.</p>
+            <p>
+                <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a>
+            </p>
+            <p class="fine">SumTakeHome is a brand of F. W. Steward, LLC. © @DateTime.UtcNow.Year</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var button = document.getElementById("theme-toggle");
+            var root = document.documentElement;
+            var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+            function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches; }
+            function label() { button.setAttribute("aria-label", isDark() ? button.dataset.labelLight : button.dataset.labelDark); }
+            button.addEventListener("click", function () {
+                var next = isDark() ? "light" : "dark";
+                root.dataset.theme = next;
+                try { localStorage.setItem("theme", next); } catch (e) { }
+                label();
+            });
+            systemDark.addEventListener("change", label);
+            label();
+            button.hidden = false;
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

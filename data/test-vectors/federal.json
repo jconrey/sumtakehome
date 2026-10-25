@@ -1,0 +1,557 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "W-2 zero pay",
+      "input": {
+        "type": "w2",
+        "pay": "0",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 0.0,
+        "socialSecurity": 0.0,
+        "medicare": 0.0,
+        "totalTax": 0.0,
+        "takeHome": 0.0,
+        "centsPerDollar": null,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 blank pay",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 0.0,
+        "socialSecurity": 0.0,
+        "medicare": 0.0,
+        "totalTax": 0.0,
+        "takeHome": 0.0,
+        "centsPerDollar": null,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $600 weekly single",
+      "input": {
+        "type": "w2",
+        "pay": "600",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 30.0,
+        "socialSecurity": 37.2,
+        "medicare": 8.7,
+        "totalTax": 75.9,
+        "takeHome": 524.1,
+        "centsPerDollar": 13,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $700 weekly single",
+      "input": {
+        "type": "w2",
+        "pay": "700",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 42.0,
+        "socialSecurity": 43.4,
+        "medicare": 10.15,
+        "totalTax": 95.55,
+        "takeHome": 604.45,
+        "centsPerDollar": 14,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $1,000 weekly single",
+      "input": {
+        "type": "w2",
+        "pay": "1000",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 78.0,
+        "socialSecurity": 62.0,
+        "medicare": 14.5,
+        "totalTax": 154.5,
+        "takeHome": 845.5,
+        "centsPerDollar": 15,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $1,200 weekly single",
+      "input": {
+        "type": "w2",
+        "pay": "1200",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 102.0,
+        "socialSecurity": 74.4,
+        "medicare": 17.4,
+        "totalTax": 193.8,
+        "takeHome": 1006.2,
+        "centsPerDollar": 16,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $600 weekly married",
+      "input": {
+        "type": "w2",
+        "pay": "600",
+        "frequency": "weekly",
+        "status": "married"
+      },
+      "expected": {
+        "incomeTax": 0.0,
+        "socialSecurity": 37.2,
+        "medicare": 8.7,
+        "totalTax": 45.9,
+        "takeHome": 554.1,
+        "centsPerDollar": 8,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $700 weekly married",
+      "input": {
+        "type": "w2",
+        "pay": "700",
+        "frequency": "weekly",
+        "status": "married"
+      },
+      "expected": {
+        "incomeTax": 8.0,
+        "socialSecurity": 43.4,
+        "medicare": 10.15,
+        "totalTax": 61.55,
+        "takeHome": 638.45,
+        "centsPerDollar": 9,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $1,000 weekly married",
+      "input": {
+        "type": "w2",
+        "pay": "1000",
+        "frequency": "weekly",
+        "status": "married"
+      },
+      "expected": {
+        "incomeTax": 38.0,
+        "socialSecurity": 62.0,
+        "medicare": 14.5,
+        "totalTax": 114.5,
+        "takeHome": 885.5,
+        "centsPerDollar": 11,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $1,200 weekly married",
+      "input": {
+        "type": "w2",
+        "pay": "1200",
+        "frequency": "weekly",
+        "status": "married"
+      },
+      "expected": {
+        "incomeTax": 60.0,
+        "socialSecurity": 74.4,
+        "medicare": 17.4,
+        "totalTax": 151.8,
+        "takeHome": 1048.2,
+        "centsPerDollar": 13,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $600 weekly head of household",
+      "input": {
+        "type": "w2",
+        "pay": "600",
+        "frequency": "weekly",
+        "status": "headOfHousehold"
+      },
+      "expected": {
+        "incomeTax": 14.0,
+        "socialSecurity": 37.2,
+        "medicare": 8.7,
+        "totalTax": 59.9,
+        "takeHome": 540.1,
+        "centsPerDollar": 10,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $700 weekly head of household",
+      "input": {
+        "type": "w2",
+        "pay": "700",
+        "frequency": "weekly",
+        "status": "headOfHousehold"
+      },
+      "expected": {
+        "incomeTax": 24.0,
+        "socialSecurity": 43.4,
+        "medicare": 10.15,
+        "totalTax": 77.55,
+        "takeHome": 622.45,
+        "centsPerDollar": 11,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $1,000 weekly head of household",
+      "input": {
+        "type": "w2",
+        "pay": "1000",
+        "frequency": "weekly",
+        "status": "headOfHousehold"
+      },
+      "expected": {
+        "incomeTax": 57.0,
+        "socialSecurity": 62.0,
+        "medicare": 14.5,
+        "totalTax": 133.5,
+        "takeHome": 866.5,
+        "centsPerDollar": 13,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $1,200 weekly head of household",
+      "input": {
+        "type": "w2",
+        "pay": "1200",
+        "frequency": "weekly",
+        "status": "headOfHousehold"
+      },
+      "expected": {
+        "incomeTax": 81.0,
+        "socialSecurity": 74.4,
+        "medicare": 17.4,
+        "totalTax": 172.8,
+        "takeHome": 1027.2,
+        "centsPerDollar": 14,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $1,500 biweekly single",
+      "input": {
+        "type": "w2",
+        "pay": "1500",
+        "frequency": "biweekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 96.0,
+        "socialSecurity": 93.0,
+        "medicare": 21.75,
+        "totalTax": 210.75,
+        "takeHome": 1289.25,
+        "centsPerDollar": 14,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $2,500 semimonthly married",
+      "input": {
+        "type": "w2",
+        "pay": "2500",
+        "frequency": "semimonthly",
+        "status": "married"
+      },
+      "expected": {
+        "incomeTax": 118.0,
+        "socialSecurity": 155.0,
+        "medicare": 36.25,
+        "totalTax": 309.25,
+        "takeHome": 2190.75,
+        "centsPerDollar": 12,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $5,000 monthly head of household",
+      "input": {
+        "type": "w2",
+        "pay": "5000",
+        "frequency": "monthly",
+        "status": "headOfHousehold"
+      },
+      "expected": {
+        "incomeTax": 329.0,
+        "socialSecurity": 310.0,
+        "medicare": 72.5,
+        "totalTax": 711.5,
+        "takeHome": 4288.5,
+        "centsPerDollar": 14,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "W-2 $4,000 weekly single (over both thresholds)",
+      "input": {
+        "type": "w2",
+        "pay": "4000",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 743.0,
+        "socialSecurity": 248.0,
+        "medicare": 58.0,
+        "totalTax": 1049.0,
+        "takeHome": 2951.0,
+        "centsPerDollar": 26,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": true,
+        "overAdditionalMedicare": true
+      }
+    },
+    {
+      "name": "W-2 $60,000 monthly single (37% bracket)",
+      "input": {
+        "type": "w2",
+        "pay": "60000",
+        "frequency": "monthly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": 18033.0,
+        "socialSecurity": 3720.0,
+        "medicare": 870.0,
+        "totalTax": 22623.0,
+        "takeHome": 37377.0,
+        "centsPerDollar": 38,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "overWageBase": true,
+        "overAdditionalMedicare": true
+      }
+    },
+    {
+      "name": "1099 $700 weekly single",
+      "input": {
+        "type": "1099",
+        "pay": "700",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 564.95,
+        "centsPerDollar": null,
+        "selfEmploymentTax": 98.91,
+        "incomeTaxEstimate": 36.14,
+        "setAside": 135.05,
+        "setAsidePercent": 19.292857,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "1099 $1,000 weekly married",
+      "input": {
+        "type": "1099",
+        "pay": "1000",
+        "frequency": "weekly",
+        "status": "married"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 827.69,
+        "centsPerDollar": null,
+        "selfEmploymentTax": 141.3,
+        "incomeTaxEstimate": 31.01,
+        "setAside": 172.31,
+        "setAsidePercent": 17.231,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "1099 $300 weekly single (no income tax)",
+      "input": {
+        "type": "1099",
+        "pay": "300",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 257.61,
+        "centsPerDollar": null,
+        "selfEmploymentTax": 42.39,
+        "incomeTaxEstimate": 0.0,
+        "setAside": 42.39,
+        "setAsidePercent": 14.13,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    },
+    {
+      "name": "1099 $5,000 weekly single (SE Social Security capped)",
+      "input": {
+        "type": "1099",
+        "pay": "5000",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 3469.8,
+        "centsPerDollar": null,
+        "selfEmploymentTax": 573.87,
+        "incomeTaxEstimate": 956.33,
+        "setAside": 1530.2,
+        "setAsidePercent": 30.604,
+        "overWageBase": true,
+        "overAdditionalMedicare": true
+      }
+    },
+    {
+      "name": "1099 zero pay",
+      "input": {
+        "type": "1099",
+        "pay": "0",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 0.0,
+        "centsPerDollar": null,
+        "selfEmploymentTax": 0.0,
+        "incomeTaxEstimate": 0.0,
+        "setAside": 0.0,
+        "setAsidePercent": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false
+      }
+    }
+  ]
+}
