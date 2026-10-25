@@ -1,0 +1,10 @@
+@page "/error"
+@{
+    ViewData["Title"] = "Something went wrong";
+    Response.StatusCode = 500;
+}
+
+<article class="prose">
+    <h1>Something went wrong</h1>
+    <p>Please try again, or <a href="/">go back to the calculators</a>.</p>
+</article>

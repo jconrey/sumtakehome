@@ -1,0 +1,84 @@
+name: Build, test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# One run at a time per PR, and one at a time for main, so an older commit can never finish last and
+# overwrite a newer deploy. Main queues (a newer pending run replaces an older pending one); a PR push
+# cancels that PR's run in progress, since only its newest commit matters.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    if: github.event_name == 'push' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build
+        run: dotnet build SumTakeHome.slnx -c Release
+
+      - name: C# tests (formulas vs shared test vectors)
+        run: dotnet test SumTakeHome.slnx -c Release --no-build
+
+      - name: JavaScript tests (page math vs the same vectors)
+        run: npm test
+
+      - name: Export static site
+        run: |
+          dotnet run --project src/Pay.Web -c Release --no-build --urls http://127.0.0.1:5080 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:5080/ > /dev/null && break; sleep 1; done
+          node tools/export-static.js http://127.0.0.1:5080 out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+
+  # Deploys to Azure Static Web Apps once you set it up (see README: "Turning on deploys").
+  # Pull requests get their own preview URL; merging to main publishes sumtakehome.com.
+  deploy:
+    needs: build
+    if: vars.SWA_ENABLED == 'true' && (github.event_name == 'push' || github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: out
+          skip_app_build: true
+          skip_api_build: true
+
+  close-preview:
+    if: vars.SWA_ENABLED == 'true' && github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
+          app_location: out

@@ -426,3 +426,10 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Static export output
+out/
+
+# Local AI tool state: Claude Code settings and worktrees, Playwright MCP screenshots
+.claude/
+.playwright-mcp/

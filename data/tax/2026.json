@@ -1,0 +1,81 @@
+{
+  "_comment": "Federal paycheck tax figures for the SumTakeHome paycheck engine. UPDATE EVERY JANUARY from the new year's IRS Publication 15-T and Publication 15 (and IRS Topic 554), then rename this file and the embedded resource for the new year. Every value cites its source below; never type tax figures from memory. Read by Pay.Core (embedded resource), the page JavaScript (inlined by the server) and the Node tests. tools/test-vectors/federal.py keeps its own transcription of the same publications to catch typos here.",
+  "year": 2026,
+  "sources": {
+    "p15t": { "title": "IRS Publication 15-T (2026), Federal Income Tax Withholding Methods", "url": "https://www.irs.gov/publications/p15t" },
+    "p15": { "title": "IRS Publication 15 (2026), (Circular E), Employer's Tax Guide", "url": "https://www.irs.gov/publications/p15" },
+    "tc554": { "title": "IRS Topic No. 554, Self-Employment Tax", "url": "https://www.irs.gov/taxtopics/tc554" },
+    "estimated": { "title": "IRS, Estimated taxes", "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" }
+  },
+  "payPeriods": {
+    "source": "p15t, Worksheet 1A, Table 3 (pay periods per year)",
+    "weekly": 52,
+    "biweekly": 26,
+    "semimonthly": 24,
+    "monthly": 12
+  },
+  "withholding": {
+    "source": "p15t, section 1: Worksheet 1A and the 2026 Annual Percentage Method Tables, STANDARD Withholding Rate Schedules (Form W-4 from 2020 or later, Step 2 box not checked)",
+    "_rows": "Each row is [A at least, C tentative amount to withhold, D percentage]; the percentage applies to the amount over A (column E equals column A in every 2026 row).",
+    "line1g": {
+      "source": "p15t, Worksheet 1A, line 1g (Step 2 box not checked)",
+      "single": 8600,
+      "married": 12900,
+      "headOfHousehold": 8600
+    },
+    "schedules": {
+      "single": [
+        [0, 0, 0],
+        [7500, 0, 0.10],
+        [19900, 1240, 0.12],
+        [57900, 5800, 0.22],
+        [113200, 17966, 0.24],
+        [209275, 41024, 0.32],
+        [263725, 58448, 0.35],
+        [648100, 192979.25, 0.37]
+      ],
+      "married": [
+        [0, 0, 0],
+        [19300, 0, 0.10],
+        [44100, 2480, 0.12],
+        [120100, 11600, 0.22],
+        [230700, 35932, 0.24],
+        [422850, 82048, 0.32],
+        [531750, 116896, 0.35],
+        [788000, 206583.50, 0.37]
+      ],
+      "headOfHousehold": [
+        [0, 0, 0],
+        [15550, 0, 0.10],
+        [33250, 1770, 0.12],
+        [83000, 7740, 0.22],
+        [121250, 16155, 0.24],
+        [217300, 39207, 0.32],
+        [271750, 56631, 0.35],
+        [656150, 191171, 0.37]
+      ]
+    }
+  },
+  "socialSecurity": {
+    "source": "p15, What's New: 6.2% each for employer and employee; wage base limit $184,500",
+    "rate": 0.062,
+    "wageBase": 184500
+  },
+  "medicare": {
+    "source": "p15, What's New (1.45%) and section 9, Additional Medicare Tax withholding (0.9% on wages over $200,000 in a calendar year)",
+    "rate": 0.0145,
+    "additionalRate": 0.009,
+    "additionalThreshold": 200000
+  },
+  "selfEmployment": {
+    "source": "tc554: 12.4% Social Security and 2.9% Medicare; generally on 92.35% of net earnings; one-half of SE tax is deductible. Social Security part capped at the p15 wage base.",
+    "netEarningsFactor": 0.9235,
+    "socialSecurityRate": 0.124,
+    "medicareRate": 0.029,
+    "deductibleShare": 0.5
+  },
+  "estimatedTax": {
+    "source": "estimated: individuals, including sole proprietors, generally have to make estimated tax payments if they expect to owe tax of $1,000 or more",
+    "threshold": 1000
+  }
+}

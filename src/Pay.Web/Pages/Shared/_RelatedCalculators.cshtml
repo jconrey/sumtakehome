@@ -1,0 +1,26 @@
+@model IEnumerable<CalculatorPage>
+@{
+    var items = Model.ToList();
+}
+@if (items.Count > 0)
+{
+    <section class="related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related calculators</h2>
+        <ul class="card-list">
+            @foreach (var calc in items)
+            {
+                <li class="@(calc.IsLive ? "" : "is-planned")">
+                    @if (calc.IsLive)
+                    {
+                        <a href="@calc.Url">@calc.Name</a>
+                    }
+                    else
+                    {
+                        <span>@calc.Name <small>coming soon</small></span>
+                    }
+                    <p>@calc.Summary</p>
+                </li>
+            }
+        </ul>
+    </section>
+}

@@ -1,0 +1,34 @@
+@page "/"
+@{
+    ViewData["Title"] = SiteCatalog.SiteName;
+}
+@* Placeholder until the national paycheck calculator is built here (Phase 1, build order step 6). *@
+
+<header class="home-head">
+    <h1>Paycheck calculator</h1>
+    <p class="promise">See your take-home pay after federal, Social Security, Medicare, state and local taxes, with the math and the sources shown.</p>
+</header>
+
+<section id="all-calculators" aria-labelledby="all-heading">
+    <h2 id="all-heading" class="visually-hidden">All calculators</h2>
+    @foreach (var group in SiteCatalog.Groups)
+    {
+        <section aria-labelledby="group-@group.Slug">
+            <h2 id="group-@group.Slug">@group.Name</h2>
+            <p>@group.Blurb</p>
+            <ul class="calc-tiles">
+                @foreach (var calc in SiteCatalog.InGroup(group.Slug))
+                {
+                    @if (calc.IsLive)
+                    {
+                        <li><a href="@calc.Url"><strong>@calc.Name</strong><p>@calc.Summary</p></a></li>
+                    }
+                    else
+                    {
+                        <li class="is-planned"><strong>@calc.Name <small>coming soon</small></strong><p>@calc.Summary</p></li>
+                    }
+                }
+            </ul>
+        </section>
+    }
+</section>
