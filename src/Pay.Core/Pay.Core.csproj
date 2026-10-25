@@ -7,8 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Federal paycheck tax figures, one file per year (data/tax/2026.json -> Pay.Core.tax-2026.json). Update each January. -->
-    <EmbeddedResource Include="..\..\data\tax\*.json" LogicalName="Pay.Core.tax-%(Filename).json" Link="Data\tax\%(Filename)%(Extension)" />
+    <!-- Tax figures, one folder per year (data/tax/2026/federal.json -> Pay.Core.tax/2026/federal.json), read by TaxData.
+         Update each January. -->
+    <EmbeddedResource Include="..\..\data\tax\**\*.json" LogicalName="Pay.Core.tax/%(RecursiveDir)%(Filename)%(Extension)" Link="Data\tax\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

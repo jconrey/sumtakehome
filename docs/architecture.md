@@ -115,14 +115,14 @@ The JavaScript module exports a pure `computePaycheck` with the same inputs, out
 
 ## Tax-data model
 
-Each tax year is a folder of JSON files under `data/tax/`, embedded into the C# core and inlined into pages for the JavaScript, as SumTakeoff does today. Each state file declares one of four method types, and every value points to a source.
+Each tax year is a folder of JSON files under `data/tax/`, embedded into the C# core. `TaxData` validates a year's files and merges them into one object (each file's top-level sections side by side, with `sources.json` supplying `sources`); `TaxTables` reads that object and pages inline it for the JavaScript. The Node tests merge the same files the same way. Each state file declares one of four method types, and every value points to a source.
 
 ```
 data/
   tax/
     2026/
-      federal.json        Pub 15-T tables, W-4 constants (from SumTakeoff's 2026.json)
-      fica.json           rates, wage base, Additional Medicare threshold
+      federal.json        pay periods, Pub 15-T line 1g and schedules, estimated-tax threshold
+      fica.json           Social Security, Medicare (incl. Additional Medicare), self-employment tax
       states/
         tx.json  in.json  ca.json  ...   one per state + dc
       localities/
@@ -186,16 +186,18 @@ public sealed record PayrollProgram(string Name, double Rate, double? WageCap, s
   "pretax": { "k401": true, "section125": true },
   "programs": [],
   "localities": "in-counties",
-  "sourceKeys": ["in-dor-departmental-notice-1"]
+  "source": "in-dor-departmental-notice-1",
+  "cite": "Rates and exemptions for 2026"
 }
 ```
 
 **Rules the schema enforces**
 
 - Amounts are dollars and rates are decimals, matching SumTakeoff's tax file.
-- Every value names a source key that exists in `sources.json`.
-- `taxYear` must match the folder name.
-- The C# loader validates every file in tests, so the build fails on any unsourced or malformed value.
+- Every object holding values names its publication in `source`, a key in that year's `sources.json`, and where in the publication in `cite`. A number is sourced by the nearest enclosing object with a `source`.
+- Each entry in `sources.json` has a title, an https URL, a publisher and the date the figures were last checked against it (`retrieved`, yyyy-MM-dd).
+- Every file has a `taxYear` matching its folder, and no two files in a year define the same top-level section.
+- `TaxData.Validate` checks all of this for every year in the C# tests (and on load), so CI fails on any unsourced or malformed value.
 - Test vectors come from the Python reference, never from the engine's own output.
 
 ## Accuracy and trust

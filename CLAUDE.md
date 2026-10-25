@@ -33,9 +33,10 @@ Node has no dependencies; never add an npm package without asking.
   **nothing may depend on server code at request time**, and no salary data is ever sent anywhere.
 - `src/Pay.Web/wwwroot/js/calc/`: one vanilla ES module per calculator. No frameworks, no build step.
   `paycheck.js` is the JavaScript twin of the C# engine.
-- `data/tax/<year>.json`: the tax figures, each citing its source publication. Embedded into Core, inlined into
-  pages for the JS, read by the Node tests. (Being split into `data/tax/<year>/` folders: see the tax-data
-  model in `docs/architecture.md`.)
+- `data/tax/<year>/`: the tax figures (`federal.json`, `fica.json`, later `states/` and `localities/`), each
+  object naming its publication by a key in that year's `sources.json`. Embedded into Core, where `TaxData`
+  validates them and merges them into one object that `TaxTables` reads and pages inline for the JS; the Node
+  tests merge them the same way (`tests/js/tax-data.js`). See the tax-data model in `docs/architecture.md`.
 - `data/test-vectors/<name>.json`: inputs and expected outputs, run by xUnit against C# and by Node against JS.
   Expected values come from an independent Python reference in `tools/test-vectors/`, which transcribes the
   publications separately, never from the output of the code under test.
