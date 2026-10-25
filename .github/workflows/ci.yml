@@ -53,7 +53,7 @@ jobs:
           name: site
           path: out
 
-  # Deploys to Azure Static Web Apps once you set it up (see README: "Turning on deploys").
+  # Deploys to Azure Static Web Apps (see README: "Hosting").
   # Pull requests get their own preview URL; merging to main publishes sumtakehome.com.
   deploy:
     needs: build
