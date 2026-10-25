@@ -1,6 +1,6 @@
 // The paycheck engine in JavaScript: federal taxes on one paycheck (computePaycheck).
 // Mirror of src/Pay.Core/PaycheckTaxCalculator.cs; both are checked against data/test-vectors/federal.json.
-// The tax figures come from data/tax/<year>.json, inlined in the page by the server.
+// The tax figures come from the data/tax/<year>/ files, merged by Pay.Core's TaxData and inlined in the page by the server.
 // Copied from SumTakeoff's taxes.js (the engine only; that file's Spanish page text and wiring stay there).
 
 const STATUS_KEYS = { single: 'single', married: 'married', headOfHousehold: 'headOfHousehold' };
@@ -20,7 +20,7 @@ export function annualTableTax(data, status, adjusted) {
 
 /**
  * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold'}} input
- * @param {object} data the parsed data/tax/<year>.json
+ * @param {object} data the year's merged tax data (TaxTables.ClientJson)
  */
 export function computePaycheck(input, data) {
   const n = Number(input.pay);

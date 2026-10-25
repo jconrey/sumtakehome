@@ -1,0 +1,30 @@
+{
+  "_comment": "Every publication the 2026 tax files cite. Each value in those files names one of these keys in its object's \"source\" (Pay.Core's TaxData validates this in every build). \"retrieved\" is the date the figures were last checked against the live publication.",
+  "taxYear": 2026,
+  "sources": {
+    "p15t": {
+      "title": "Publication 15-T (2026), Federal Income Tax Withholding Methods",
+      "url": "https://www.irs.gov/publications/p15t",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-10-25"
+    },
+    "p15": {
+      "title": "Publication 15 (2026), (Circular E), Employer's Tax Guide",
+      "url": "https://www.irs.gov/publications/p15",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-10-25"
+    },
+    "tc554": {
+      "title": "Topic no. 554, Self-employment tax",
+      "url": "https://www.irs.gov/taxtopics/tc554",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-10-25"
+    },
+    "estimated": {
+      "title": "Estimated taxes",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-10-25"
+    }
+  }
+}

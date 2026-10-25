@@ -1,0 +1,25 @@
+{
+  "_comment": "Social Security, Medicare and self-employment tax figures for 2026. UPDATE EVERY JANUARY from the new IRS Publication 15 and Topic 554 (see the annual update runbook in docs/architecture.md). Every object holding values names its publication in \"source\" (a key in sources.json) and where in it in \"cite\".",
+  "taxYear": 2026,
+  "socialSecurity": {
+    "source": "p15",
+    "cite": "What's New: 6.2% each for employer and employee; wage base limit $184,500",
+    "rate": 0.062,
+    "wageBase": 184500
+  },
+  "medicare": {
+    "source": "p15",
+    "cite": "What's New (1.45%) and section 9, Additional Medicare Tax withholding (0.9% on wages over $200,000 in a calendar year)",
+    "rate": 0.0145,
+    "additionalRate": 0.009,
+    "additionalThreshold": 200000
+  },
+  "selfEmployment": {
+    "source": "tc554",
+    "cite": "12.4% Social Security and 2.9% Medicare; generally on 92.35% of net earnings; one-half of SE tax is deductible. The Social Security part is capped at the socialSecurity wage base.",
+    "netEarningsFactor": 0.9235,
+    "socialSecurityRate": 0.124,
+    "medicareRate": 0.029,
+    "deductibleShare": 0.5
+  }
+}

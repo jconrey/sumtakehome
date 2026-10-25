@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 
 namespace Pay.Core;
@@ -21,16 +22,20 @@ public enum PayFrequency
 /// <summary>One row of a Pub 15-T annual percentage-method table: at least A, withhold C plus D of the amount over A.</summary>
 public sealed record TaxRow(double AtLeast, double Tentative, double Rate);
 
+/// <summary>A publication the tax data cites, from data/tax/&lt;year&gt;/sources.json.</summary>
+public sealed record TaxSource(string Title, string Url, string Publisher, DateOnly Retrieved);
+
 /// <summary>
-/// One year's federal paycheck tax figures, read from data/tax/&lt;year&gt;.json (embedded). Every value there cites its
-/// IRS publication; update the file every January.
+/// One year's federal paycheck tax figures, read from the data/tax/&lt;year&gt;/ files merged by <see cref="TaxData"/>.
+/// Every value there cites its IRS publication; update the files every January.
 /// </summary>
 public sealed class TaxTables
 {
     public const int CurrentYear = 2026;
 
     public int Year { get; private init; }
-    public string RawJson { get; private init; } = "";
+    /// <summary>The merged JSON the page inlines for paycheck.js.</summary>
+    public string ClientJson { get; private init; } = "";
     public IReadOnlyDictionary<PayFrequency, int> PayPeriods { get; private init; } = null!;
     public IReadOnlyDictionary<FilingStatus, double> Line1g { get; private init; } = null!;
     public IReadOnlyDictionary<FilingStatus, IReadOnlyList<TaxRow>> Schedules { get; private init; } = null!;
@@ -46,17 +51,10 @@ public sealed class TaxTables
     /// <summary>Expected tax owed at which estimated payments are generally required.</summary>
     public double EstimatedTaxThreshold { get; private init; }
 
-    /// <summary>Source title and URL by key ("p15t", "p15", "tc554").</summary>
-    public IReadOnlyDictionary<string, (string Title, string Url)> Sources { get; private init; } = null!;
+    /// <summary>Sources by key ("p15t", "p15", "tc554").</summary>
+    public IReadOnlyDictionary<string, TaxSource> Sources { get; private init; } = null!;
 
-    public static TaxTables Load(int year = CurrentYear)
-    {
-        var name = $"Pay.Core.tax-{year}.json";
-        using var stream = typeof(TaxTables).Assembly.GetManifestResourceStream(name)
-            ?? throw new InvalidOperationException($"Embedded resource {name} not found.");
-        using var reader = new StreamReader(stream);
-        return Parse(reader.ReadToEnd());
-    }
+    public static TaxTables Load(int year = CurrentYear) => Parse(TaxData.Load(year).ToJsonString());
 
     public static TaxTables Parse(string json)
     {
@@ -77,8 +75,8 @@ public sealed class TaxTables
 
         return new TaxTables
         {
-            Year = root.GetProperty("year").GetInt32(),
-            RawJson = json,
+            Year = root.GetProperty("taxYear").GetInt32(),
+            ClientJson = json,
             PayPeriods = new Dictionary<PayFrequency, int>
             {
                 [PayFrequency.Weekly] = periods.GetProperty("weekly").GetInt32(),
@@ -100,7 +98,11 @@ public sealed class TaxTables
             SelfEmploymentDeductibleShare = se.GetProperty("deductibleShare").GetDouble(),
             EstimatedTaxThreshold = root.GetProperty("estimatedTax").GetProperty("threshold").GetDouble(),
             Sources = root.GetProperty("sources").EnumerateObject()
-                .ToDictionary(p => p.Name, p => (p.Value.GetProperty("title").GetString()!, p.Value.GetProperty("url").GetString()!)),
+                .ToDictionary(p => p.Name, p => new TaxSource(
+                    p.Value.GetProperty("title").GetString()!,
+                    p.Value.GetProperty("url").GetString()!,
+                    p.Value.GetProperty("publisher").GetString()!,
+                    DateOnly.ParseExact(p.Value.GetProperty("retrieved").GetString()!, "yyyy-MM-dd", CultureInfo.InvariantCulture))),
         };
     }
 

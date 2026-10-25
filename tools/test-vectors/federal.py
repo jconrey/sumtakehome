@@ -1,6 +1,6 @@
 """Independent reference for data/test-vectors/federal.json (the federal paycheck engine).
 
-Written from the 2026 IRS publications, not from the C# or JS code or from data/tax/2026.json: the tables below are
+Written from the 2026 IRS publications, not from the C# or JS code or from data/tax/2026/: the tables below are
 a separate transcription of Pub 15-T (2026), so a typo in the data file makes the tests fail. Exact fractions.
 
 W-2 (employee): federal income tax withholding by Pub 15-T Worksheet 1A with a 2020-or-later Form W-4 and no

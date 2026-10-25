@@ -1,11 +1,12 @@
-// Runs the page JavaScript against the same vectors the C# tests use, with the same data/tax file.
+// Runs the page JavaScript against the same vectors the C# tests use, with the same data/tax files merged the same way.
 // If C# and JS ever disagree, one of the two test suites fails.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { computePaycheck } from '../../src/Pay.Web/wwwroot/js/calc/paycheck.js';
+import { loadTaxYear } from './tax-data.js';
 
-const data = JSON.parse(readFileSync(new URL('../../data/tax/2026.json', import.meta.url)));
+const data = loadTaxYear(2026);
 const vectors = JSON.parse(readFileSync(new URL('../../data/test-vectors/federal.json', import.meta.url)));
 
 const close = (actual, expected, label, tol = vectors.tolerance) => {
