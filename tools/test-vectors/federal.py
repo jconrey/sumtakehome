@@ -26,12 +26,18 @@ The IRS wage-bracket table (Pub 15-T 2026, weekly, Forms W-4 2020 or later) is t
 each bracket the percentage method must give the table's amount, in both the standard and Step 2 checkbox columns.
 Worksheet 2 is a second one: it applies Steps 4(a) and 4(b) to the weekly wage before the table lookup, so those
 entries must land on the table amount for the adjusted wage. main() asserts both.
+Hourly pay: an hourly rate and hours per week instead of pay. An employee gets time and one-half for hours over 40 in
+a workweek (FLSA, U.S. Department of Labor "Overtime Pay"); a contractor gets the rate for every hour. The paycheck is
+the weekly gross x 52 / pay periods, rounded to the cent, and then taxed like any other pay.
+
 Run: python tools/test-vectors/federal.py > data/test-vectors/federal.json
 """
 import json
 from fractions import Fraction as F
 
 PERIODS = {"weekly": 52, "biweekly": 26, "semimonthly": 24, "monthly": 12}
+WEEKS_PER_YEAR = 52
+OVERTIME_AFTER_HOURS, OVERTIME_MULTIPLIER = 40, F(3, 2)  # DOL, Overtime Pay: over 40 in a workweek, time and one-half
 LINE_1G = {"single": 8600, "married": 12900, "headOfHousehold": 8600}
 LINE_1G_STEP2_CHECKED = 0  # Worksheet 1A line 1g: "If the box in Step 2 of Form W-4 is checked, enter -0-."
 # Pub 15-T 2026, Annual Percentage Method, STANDARD schedules: (at least, tentative amount, percent over "at least").
@@ -95,11 +101,29 @@ def money(x):
     return None if x is None else float(x)
 
 
+def gross_pay(case, periods):
+    """Pay for the period, and the overtime part of it (None unless an hourly employee)."""
+    hourly = case.get("hourly")
+    if hourly is None:
+        return num(case["pay"]), None
+    rate, hours = num(hourly.get("rate")), num(hourly.get("hoursPerWeek"))
+    if case["type"] != "w2":
+        return half_up(rate * hours * WEEKS_PER_YEAR / periods, 2), None
+    overtime_hours = max(F(0), hours - OVERTIME_AFTER_HOURS)
+    overtime_weekly = rate * OVERTIME_MULTIPLIER * overtime_hours
+    weekly = rate * (hours - overtime_hours) + overtime_weekly
+    return (half_up(weekly * WEEKS_PER_YEAR / periods, 2),
+            half_up(overtime_weekly * WEEKS_PER_YEAR / periods, 2))
+
+
 def expected(case):
-    pay, periods, status = num(case["pay"]), PERIODS[case["frequency"]], case["status"]
+    periods, status = PERIODS[case["frequency"]], case["status"]
+    pay, overtime = gross_pay(case, periods)
     annual = pay * periods
     out = {k: None for k in ("incomeTax", "socialSecurity", "medicare", "totalTax", "takeHome", "centsPerDollar",
                              "pretaxDeductions", "selfEmploymentTax", "incomeTaxEstimate", "setAside", "setAsidePercent")}
+    out["grossPay"] = money(pay)
+    out["overtimePay"] = money(overtime)
     out["overWageBase"] = annual > SS_BASE
     out["overAdditionalMedicare"] = annual > ADDITIONAL_THRESHOLD
     if case["type"] == "w2":
@@ -135,8 +159,10 @@ def expected(case):
     return out
 
 
-def case(type_, pay, frequency="weekly", status="single", pretax=None, **w4):
+def case(type_, pay, frequency="weekly", status="single", pretax=None, hourly=None, **w4):
     c = {"type": type_, "pay": pay, "frequency": frequency, "status": status}
+    if hourly:
+        c["hourly"] = hourly
     if w4:
         c["w4"] = w4
     if pretax:
@@ -209,6 +235,22 @@ CASES = [
     ("W-2 $1,000 weekly single, blank and negative deductions",
      case("w2", "1000", pretax={"k401": "", "hsa": "-40", "section125": "abc"})),
     ("1099 $1,000 weekly single, deductions ignored", case("1099", "1000", pretax={"k401": "100", "section125": "50"})),
+    # Hourly pay: rate and hours per week; overtime over 40 hours at time and one-half.
+    ("W-2 $22.50/hour, 40 hours, weekly single", case("w2", "", hourly={"rate": "22.50", "hoursPerWeek": "40"})),
+    ("W-2 $22.50/hour, 45 hours, biweekly single", case("w2", "", "biweekly", hourly={"rate": "22.50", "hoursPerWeek": "45"})),
+    ("W-2 $18/hour, 50 hours, semimonthly married",
+     case("w2", "", "semimonthly", "married", hourly={"rate": "18", "hoursPerWeek": "50"})),
+    ("W-2 $15.75/hour, 25 hours, monthly head of household",
+     case("w2", "", "monthly", "headOfHousehold", hourly={"rate": "15.75", "hoursPerWeek": "25"})),
+    ("W-2 $22.37/hour, 47 hours, weekly single (overtime rate in fractions of a cent)",
+     case("w2", "", hourly={"rate": "22.37", "hoursPerWeek": "47"})),
+    ("W-2 $30/hour, 60 hours, biweekly married, with deductions and W-4",
+     case("w2", "", "biweekly", "married", pretax={"k401": "200", "section125": "85"},
+          hourly={"rate": "30", "hoursPerWeek": "60"}, step3="2200", step4b="12500")),
+    ("W-2 hourly ignores the pay box", case("w2", "5000", hourly={"rate": "20", "hoursPerWeek": "40"})),
+    ("W-2 hourly, blank rate and negative hours", case("w2", "", hourly={"rate": "", "hoursPerWeek": "-10"})),
+    ("1099 $40/hour, 45 hours, weekly single (no overtime for contractors)",
+     case("1099", "", hourly={"rate": "40", "hoursPerWeek": "45"})),
 ]
 
 

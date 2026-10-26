@@ -101,7 +101,7 @@ The JavaScript module exports a pure `computePaycheck` with the same inputs, out
 
 **Calculation order**
 
-1. **Gross pay.** Salary divided by pay periods, or hours × rate with overtime. Overtime rules come from data: federal over 40 hours a week, plus state rules such as California's daily overtime.
+1. **Gross pay.** Salary per pay period, or an hourly rate and hours per week. Hourly pay is figured per workweek, with overtime from data (federal: over 40 hours a week at time and one-half, from the Department of Labor; state rules such as California's daily overtime later), then weekly pay × 52 ÷ pay periods, rounded to the cent. Semimonthly and monthly paychecks are therefore an average. Contractors get no overtime.
 2. **Pre-tax deductions.** 401(k), HSA and Section 125 health premiums, per paycheck and capped at the pay. Each reduces different taxes: a 401(k) lowers income tax but not FICA (Pub 15 section 15), while an HSA through a cafeteria plan and Section 125 premiums lower both (Pub 15 section 5; Pub 15-B Table 2-1). The federal treatment is sourced data (`pretax` in `federal.json`); states differ, so each state gets its own flags. Take-home is pay minus deductions and taxes.
 3. **Annualize.** Per-period taxable wages × pay periods, as IRS Publication 15-T's percentage method requires.
 4. **Federal income tax withholding.** Publication 15-T's percentage method (Worksheet 1A) for the 2020+ W-4: Step 4(a) other income is added and Step 4(b) deductions subtracted from annual wages; a checked Step 2 box sets line 1g to zero and uses the Step 2 checkbox schedules; Step 3 credits come off per period. The tax for the period is rounded to the dollar, then the Step 4(c) extra is added as entered.

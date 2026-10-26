@@ -26,6 +26,12 @@
       "publisher": "Internal Revenue Service",
       "retrieved": "2026-10-25"
     },
+    "dol-overtime": {
+      "title": "Overtime Pay",
+      "url": "https://www.dol.gov/agencies/whd/overtime",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "retrieved": "2026-10-25"
+    },
     "estimated": {
       "title": "Estimated taxes",
       "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",

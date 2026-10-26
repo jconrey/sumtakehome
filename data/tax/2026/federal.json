@@ -94,6 +94,12 @@
       }
     }
   },
+  "overtime": {
+    "source": "dol-overtime",
+    "cite": "Covered employees must receive overtime pay for hours worked over 40 in a workweek at a rate not less than time and one-half their regular rates of pay (Fair Labor Standards Act). Contractors aren't covered. States can add their own rules, such as daily overtime.",
+    "weeklyHoursThreshold": 40,
+    "multiplier": 1.5
+  },
   "pretax": {
     "_comment": "Which taxes each pre-tax payroll deduction is excluded from: true means the amount isn't wages for that tax. Read by both engines; states get their own flags.",
     "k401": {
