@@ -51,12 +51,19 @@ public sealed record PaycheckInput(
     HourlyPay? Hourly = null);
 
 /// <summary>
+/// One step of the math, for "Show the math": a stable id (the page looks up its label and formula in
+/// Pay.Web's TraceLabels.json), the amount (unrounded unless the step itself rounds) and the key of the source it
+/// comes from in the year's sources.json (null for plain arithmetic).
+/// </summary>
+public sealed record TraceStep(string Id, double Amount, string? Source);
+
+/// <summary>
 /// Per pay period. GrossPay is the pay entered, or the hourly pay worked out; OvertimePay is its overtime part (hourly
 /// employees only). W-2 fills IncomeTax, SocialSecurity, Medicare, TotalTax, CentsPerDollar and PretaxDeductions (the
 /// deductions taken, capped at the pay); 1099 fills SelfEmploymentTax, IncomeTaxEstimate, SetAside and SetAsidePercent.
 /// TakeHome is pay minus deductions and taxes (W-2) or minus the set-aside (1099). The notes flag yearly Social Security
 /// and Medicare wages over the wage base or the Additional Medicare threshold, which per-paycheck math can't follow
-/// without year-to-date pay.
+/// without year-to-date pay. Trace lists every step in order.
 /// </summary>
 public sealed record PaycheckResult(
     double GrossPay,
@@ -73,7 +80,8 @@ public sealed record PaycheckResult(
     double? SetAsidePercent,
     double TakeHome,
     bool OverWageBase,
-    bool OverAdditionalMedicare);
+    bool OverAdditionalMedicare,
+    IReadOnlyList<TraceStep> Trace);
 
 /// <summary>
 /// Federal taxes on one paycheck, from the year's IRS tables (<see cref="TaxTables"/>). Hourly pay is figured per
@@ -94,6 +102,11 @@ public static class PaycheckTaxCalculator
         var annual = pay * periods;
         var overBase = annual > t.SocialSecurityWageBase;
         var overAdditional = annual > t.AdditionalMedicareThreshold;
+        var trace = new List<TraceStep> { new("gross.pay", pay, null) };
+        if (overtimePay is { } ot)
+        {
+            trace.Add(new("gross.overtime", ot, "dol-overtime"));
+        }
 
         if (input.Type == WorkerType.W2)
         {
@@ -126,8 +139,31 @@ public static class PaycheckTaxCalculator
             var medicare = RoundHalfUp(ficaWages * t.MedicareRate, 2);
             var total = RoundHalfUp(incomeTax + ss + medicare, 2);
             int? cents = pay > 0 ? (int)RoundHalfUp(total / pay * 100, 0) : null;
+            var takeHome = RoundHalfUp(pay - deducted - total, 2);
+            trace.AddRange(
+            [
+                new("pretax.deductions", deducted, null),
+                new("federal.wages", incomeWages, "p15t"),
+                new("federal.annualWages", annual, "p15t"),
+                new("federal.step4a", Units.NonNegative(w4.Step4aOtherIncome), "p15t"),
+                new("federal.step4b", Units.NonNegative(w4.Step4bDeductions), "p15t"),
+                new("federal.line1g", schedules.Line1g[input.Status], "p15t"),
+                new("federal.adjustedAnnual", adjusted, "p15t"),
+                .. TableSteps("federal", t.Row(input.Status, adjusted, w4.Step2Checked), adjusted),
+                new("federal.tentative", tentative, "p15t"),
+                new("federal.step3PerPeriod", Units.NonNegative(w4.Step3Credits) / periods, "p15t"),
+                new("federal.afterCredits", afterCredits, "p15t"),
+                new("federal.rounded", RoundHalfUp(afterCredits, 0), "p15t"),
+                new("federal.step4c", RoundHalfUp(Units.NonNegative(w4.Step4cExtra), 2), "p15t"),
+                new("federal.withholding", incomeTax, "p15t"),
+                new("fica.wages", ficaWages, "p15"),
+                new("fica.socialSecurity", ss, "p15"),
+                new("fica.medicare", medicare, "p15"),
+                new("total.taxes", total, null),
+                new("total.takeHome", takeHome, null),
+            ]);
             return new PaycheckResult(pay, overtimePay, incomeTax, ss, medicare, total, cents, RoundHalfUp(deducted, 2), null, null, null, null,
-                RoundHalfUp(pay - deducted - total, 2), overBase, overAdditional);
+                takeHome, overBase, overAdditional, trace);
         }
 
         var seBase = annual * t.SelfEmploymentFactor;
@@ -138,9 +174,35 @@ public static class PaycheckTaxCalculator
         var income = RoundHalfUp(t.AnnualTableTax(input.Status, taxable) / periods, 2);
         var aside = RoundHalfUp(se + income, 2);
         double? percent = pay > 0 ? aside / pay * 100 : null;
+        var contractorTakeHome = RoundHalfUp(pay - aside, 2);
+        trace.AddRange(
+        [
+            new("se.annualNet", annual, "tc554"),
+            new("se.base", seBase, "tc554"),
+            new("se.socialSecurity", Math.Min(seBase, t.SocialSecurityWageBase) * t.SelfEmploymentSocialSecurityRate, "tc554"),
+            new("se.medicare", seBase * t.SelfEmploymentMedicareRate, "tc554"),
+            new("se.annual", seAnnual, "tc554"),
+            new("se.perPeriod", se, "tc554"),
+            new("income.deductibleHalf", seAnnual * t.SelfEmploymentDeductibleShare, "tc554"),
+            new("income.line1g", t.Standard.Line1g[input.Status], "p15t"),
+            new("income.adjustedAnnual", taxable, "p15t"),
+            .. TableSteps("income", t.Row(input.Status, taxable), taxable),
+            new("income.perPeriod", income, "p15t"),
+            new("total.setAside", aside, null),
+            new("total.takeHome", contractorTakeHome, null),
+        ]);
         return new PaycheckResult(pay, overtimePay, null, null, null, null, null, null, se, income, aside, percent,
-            RoundHalfUp(pay - aside, 2), overBase, overAdditional);
+            contractorTakeHome, overBase, overAdditional, trace);
     }
+
+    /// <summary>Worksheet 1A lines 2b-2g as trace steps: the row's A, C and D, and C + D × (amount − A).</summary>
+    private static TraceStep[] TableSteps(string prefix, TaxRow row, double adjusted) =>
+    [
+        new($"{prefix}.bracketStart", row.AtLeast, "p15t"),
+        new($"{prefix}.bracketBase", row.Tentative, "p15t"),
+        new($"{prefix}.bracketRate", row.Rate, "p15t"),
+        new($"{prefix}.annualTentative", row.Tentative + row.Rate * (adjusted - row.AtLeast), "p15t"),
+    ];
 
     /// <summary>
     /// Pay for the period, and its overtime part (null unless an hourly employee). Hourly: the week's pay, with hours past

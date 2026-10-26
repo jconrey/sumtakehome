@@ -90,14 +90,14 @@ public sealed record PaycheckResult(
     IReadOnlyList<TraceStep> Trace);  // every step, in order
 
 public sealed record TraceStep(
-    string Id,                        // "federal.adjustedWage"
-    string Label,                     // "Adjusted annual wage"
-    string Formula,                   // "annual wages + other income - deductions"
-    double Amount,
-    string? SourceKey);               // key into the year's sources
+    string Id,                        // "federal.adjustedAnnual"
+    double Amount,                    // unrounded unless the step itself rounds
+    string? Source);                  // key into the year's sources.json; null for plain arithmetic
 ```
 
-The JavaScript module exports a pure `computePaycheck` with the same inputs, outputs and trace.
+The JavaScript module exports a pure `computePaycheck` with the same inputs, outputs and trace. The vectors check every trace step's id, amount and source, in order, against the Python reference.
+
+The wording for each step lives in one place, `src/Pay.Web/Site/TraceLabels.json`: a label, a formula in words and a format (money or percent) per id. The server render reads it and pages inline it for the JavaScript, so both engines show the same words, and the wording can change without touching the engines. Tests fail if an id the engines emit has no wording or a wording entry is unused. The file never holds tax figures.
 
 **Calculation order**
 

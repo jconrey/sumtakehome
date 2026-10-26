@@ -4,6 +4,12 @@
     <ProjectReference Include="..\Pay.Core\Pay.Core.csproj" />
   </ItemGroup>
 
+  <!-- "Show the math" wording, read by TraceLabels and inlined for paycheck.js. -->
+  <ItemGroup>
+    <Content Remove="Site\TraceLabels.json" />
+    <EmbeddedResource Include="Site\TraceLabels.json" LogicalName="Pay.Web.TraceLabels.json" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

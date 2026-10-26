@@ -30,6 +30,9 @@ Hourly pay: an hourly rate and hours per week instead of pay. An employee gets t
 a workweek (FLSA, U.S. Department of Labor "Overtime Pay"); a contractor gets the rate for every hour. The paycheck is
 the weekly gross x 52 / pay periods, rounded to the cent, and then taxed like any other pay.
 
+The trace ("Show the math") lists every step in order as {id, amount, source}: amounts unrounded unless the step
+itself rounds, source the key of the publication it comes from (None for plain arithmetic).
+
 Run: python tools/test-vectors/federal.py > data/test-vectors/federal.json
 """
 import json
@@ -83,10 +86,27 @@ def half_up(x, places=0):
     return F(int(x * q + F(1, 2)), q) if x >= 0 else -half_up(-x, places)
 
 
-def annual_table_tax(status, adjusted, step2=False):
+def table_row(status, adjusted, step2=False):
+    """The schedule row for the amount: (A at least, C tentative amount, D rate)."""
     tables = TABLES_STEP2_CHECKED if step2 else TABLES
     at_least, tentative, pct = [row for row in tables[status] if adjusted >= row[0]][-1]
-    return F(tentative) + F(pct, 100) * (adjusted - at_least)
+    return F(at_least), F(tentative), F(pct, 100)
+
+
+def annual_table_tax(status, adjusted, step2=False):
+    at_least, tentative, rate = table_row(status, adjusted, step2)
+    return tentative + rate * (adjusted - at_least)
+
+
+def step(id_, amount, source=None):
+    return {"id": id_, "amount": float(round(F(amount), 6)), "source": source}
+
+
+def table_steps(prefix, status, adjusted, step2=False):
+    at_least, tentative, rate = table_row(status, adjusted, step2)
+    return [step(f"{prefix}.bracketStart", at_least, "p15t"), step(f"{prefix}.bracketBase", tentative, "p15t"),
+            step(f"{prefix}.bracketRate", rate, "p15t"),
+            step(f"{prefix}.annualTentative", tentative + rate * (adjusted - at_least), "p15t")]
 
 
 def num(v):
@@ -124,6 +144,9 @@ def expected(case):
                              "pretaxDeductions", "selfEmploymentTax", "incomeTaxEstimate", "setAside", "setAsidePercent")}
     out["grossPay"] = money(pay)
     out["overtimePay"] = money(overtime)
+    trace = [step("gross.pay", pay)]
+    if overtime is not None:
+        trace.append(step("gross.overtime", overtime, "dol-overtime"))
     out["overWageBase"] = annual > SS_BASE
     out["overAdditionalMedicare"] = annual > ADDITIONAL_THRESHOLD
     if case["type"] == "w2":
@@ -143,6 +166,21 @@ def expected(case):
         income = half_up(after_credits) + half_up(num(w4.get("step4c")), 2)  # lines 4a-4b
         ss, med = half_up(fica_wages * SS_RATE, 2), half_up(fica_wages * MEDICARE_RATE, 2)
         total = income + ss + med
+        trace += [step("pretax.deductions", deducted),
+                  step("federal.wages", income_wages, "p15t"), step("federal.annualWages", annual, "p15t"),
+                  step("federal.step4a", num(w4.get("step4a")), "p15t"),
+                  step("federal.step4b", num(w4.get("step4b")), "p15t"),
+                  step("federal.line1g", line_1g, "p15t"), step("federal.adjustedAnnual", adjusted, "p15t")]
+        trace += table_steps("federal", status, adjusted, step2)
+        trace += [step("federal.tentative", tentative, "p15t"),
+                  step("federal.step3PerPeriod", num(w4.get("step3")) / periods, "p15t"),
+                  step("federal.afterCredits", after_credits, "p15t"),
+                  step("federal.rounded", half_up(after_credits), "p15t"),
+                  step("federal.step4c", half_up(num(w4.get("step4c")), 2), "p15t"),
+                  step("federal.withholding", income, "p15t"),
+                  step("fica.wages", fica_wages, "p15"), step("fica.socialSecurity", ss, "p15"),
+                  step("fica.medicare", med, "p15"),
+                  step("total.taxes", total), step("total.takeHome", pay - deducted - total)]
         out.update(incomeTax=money(income), socialSecurity=money(ss), medicare=money(med), totalTax=money(total),
                    pretaxDeductions=money(deducted), takeHome=money(pay - deducted - total),
                    centsPerDollar=None if pay == 0 else int(half_up(total / pay * 100)))
@@ -153,9 +191,20 @@ def expected(case):
         se = half_up(se_annual / periods, 2)
         income = half_up(annual_table_tax(status, adjusted) / periods, 2)
         aside = se + income
+        trace += [step("se.annualNet", annual, "tc554"), step("se.base", base, "tc554"),
+                  step("se.socialSecurity", min(base, F(SS_BASE)) * SE_SS, "tc554"),
+                  step("se.medicare", base * SE_MEDICARE, "tc554"), step("se.annual", se_annual, "tc554"),
+                  step("se.perPeriod", se, "tc554"),
+                  step("income.deductibleHalf", se_annual / 2, "tc554"),
+                  step("income.line1g", LINE_1G[status], "p15t"),
+                  step("income.adjustedAnnual", adjusted, "p15t")]
+        trace += table_steps("income", status, adjusted)
+        trace += [step("income.perPeriod", income, "p15t"),
+                  step("total.setAside", aside), step("total.takeHome", pay - aside)]
         out.update(selfEmploymentTax=money(se), incomeTaxEstimate=money(income), setAside=money(aside),
                    takeHome=money(pay - aside),
                    setAsidePercent=None if pay == 0 else float(round(aside / pay * 100, 6)))
+    out["trace"] = trace
     return out
 
 

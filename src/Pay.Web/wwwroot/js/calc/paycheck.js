@@ -22,11 +22,29 @@ function schedulesFor(data, step2Checked) {
   return step2Checked ? data.withholding.step2Checked : data.withholding.standard;
 }
 
+/** The annual table row for the amount, [A at least, C tentative amount, D rate]: the last row whose A it reaches. */
+function tableRow(data, status, adjusted, step2Checked = false) {
+  const rows = schedulesFor(data, step2Checked).schedules[STATUS_KEYS[status] ?? 'single'];
+  return rows.filter((r) => adjusted >= r[0]).at(-1);
+}
+
 /** Tentative yearly amount from the annual table: C + D × (amount − A) for the row where amount ≥ A. */
 export function annualTableTax(data, status, adjusted, step2Checked = false) {
-  const rows = schedulesFor(data, step2Checked).schedules[STATUS_KEYS[status] ?? 'single'];
-  const [atLeast, tentative, rate] = rows.filter((r) => adjusted >= r[0]).at(-1);
+  const [atLeast, tentative, rate] = tableRow(data, status, adjusted, step2Checked);
   return tentative + rate * (adjusted - atLeast);
+}
+
+/** One step of "Show the math": id (labels live in TraceLabels.json), amount, and its source key or null. */
+const step = (id, amount, source = null) => ({ id, amount, source });
+
+/** Worksheet 1A lines 2b-2g as trace steps: the row's A, C and D, and C + D × (amount − A). */
+function tableSteps(prefix, [atLeast, tentative, rate], adjusted) {
+  return [
+    step(`${prefix}.bracketStart`, atLeast, 'p15t'),
+    step(`${prefix}.bracketBase`, tentative, 'p15t'),
+    step(`${prefix}.bracketRate`, rate, 'p15t'),
+    step(`${prefix}.annualTentative`, tentative + rate * (adjusted - atLeast), 'p15t'),
+  ];
 }
 
 /**
@@ -74,6 +92,8 @@ export function computePaycheck(input, data) {
     overWageBase: annual > data.socialSecurity.wageBase,
     overAdditionalMedicare: annual > data.medicare.additionalThreshold,
   };
+  const trace = [step('gross.pay', pay)];
+  if (overtimePay != null) trace.push(step('gross.overtime', overtimePay, 'dol-overtime'));
 
   if (input.type !== '1099') {
     const d = input.pretax ?? {};
@@ -99,11 +119,34 @@ export function computePaycheck(input, data) {
     const socialSecurity = roundHalfUp(ficaWages * data.socialSecurity.rate, 2);
     const medicare = roundHalfUp(ficaWages * data.medicare.rate, 2);
     const totalTax = roundHalfUp(incomeTax + socialSecurity + medicare, 2);
+    const takeHome = roundHalfUp(pay - deducted - totalTax, 2);
+    trace.push(
+      step('pretax.deductions', deducted),
+      step('federal.wages', incomeWages, 'p15t'),
+      step('federal.annualWages', annual, 'p15t'),
+      step('federal.step4a', nonNegative(w4.step4a), 'p15t'),
+      step('federal.step4b', nonNegative(w4.step4b), 'p15t'),
+      step('federal.line1g', schedulesFor(data, step2).line1g[status], 'p15t'),
+      step('federal.adjustedAnnual', adjusted, 'p15t'),
+      ...tableSteps('federal', tableRow(data, status, adjusted, step2), adjusted),
+      step('federal.tentative', tentative, 'p15t'),
+      step('federal.step3PerPeriod', nonNegative(w4.step3) / periods, 'p15t'),
+      step('federal.afterCredits', afterCredits, 'p15t'),
+      step('federal.rounded', roundHalfUp(afterCredits, 0), 'p15t'),
+      step('federal.step4c', roundHalfUp(nonNegative(w4.step4c), 2), 'p15t'),
+      step('federal.withholding', incomeTax, 'p15t'),
+      step('fica.wages', ficaWages, 'p15'),
+      step('fica.socialSecurity', socialSecurity, 'p15'),
+      step('fica.medicare', medicare, 'p15'),
+      step('total.taxes', totalTax),
+      step('total.takeHome', takeHome),
+    );
     return {
       ...base, incomeTax, socialSecurity, medicare, totalTax,
       centsPerDollar: pay > 0 ? roundHalfUp(totalTax / pay * 100, 0) : null,
       pretaxDeductions: roundHalfUp(deducted, 2),
-      takeHome: roundHalfUp(pay - deducted - totalTax, 2),
+      takeHome,
+      trace,
     };
   }
 
@@ -114,9 +157,26 @@ export function computePaycheck(input, data) {
   const selfEmploymentTax = roundHalfUp(seAnnual / periods, 2);
   const incomeTaxEstimate = roundHalfUp(annualTableTax(data, status, taxable) / periods, 2);
   const setAside = roundHalfUp(selfEmploymentTax + incomeTaxEstimate, 2);
+  const takeHome = roundHalfUp(pay - setAside, 2);
+  trace.push(
+    step('se.annualNet', annual, 'tc554'),
+    step('se.base', seBase, 'tc554'),
+    step('se.socialSecurity', Math.min(seBase, data.socialSecurity.wageBase) * se.socialSecurityRate, 'tc554'),
+    step('se.medicare', seBase * se.medicareRate, 'tc554'),
+    step('se.annual', seAnnual, 'tc554'),
+    step('se.perPeriod', selfEmploymentTax, 'tc554'),
+    step('income.deductibleHalf', seAnnual * se.deductibleShare, 'tc554'),
+    step('income.line1g', data.withholding.standard.line1g[status], 'p15t'),
+    step('income.adjustedAnnual', taxable, 'p15t'),
+    ...tableSteps('income', tableRow(data, status, taxable), taxable),
+    step('income.perPeriod', incomeTaxEstimate, 'p15t'),
+    step('total.setAside', setAside),
+    step('total.takeHome', takeHome),
+  );
   return {
     ...base, selfEmploymentTax, incomeTaxEstimate, setAside,
     setAsidePercent: pay > 0 ? setAside / pay * 100 : null,
-    takeHome: roundHalfUp(pay - setAside, 2),
+    takeHome,
+    trace,
   };
 }

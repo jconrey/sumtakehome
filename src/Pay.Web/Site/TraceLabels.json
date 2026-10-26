@@ -1,0 +1,48 @@
+{
+  "_comment": "Wording for \"Show the math\": one entry per trace step id the paycheck engines emit (PaycheckTaxCalculator.cs and paycheck.js). The engines give each step's amount and source; this file gives its label, formula and how to show the amount (money or percent). Used by the server render and inlined for the page JavaScript. Never put tax figures here: amounts come from the engine and the tax data. Tests check that every step the engines emit has an entry and every entry is used.",
+  "steps": {
+    "gross.pay": { "label": "Gross pay this paycheck", "formula": "Your pay per paycheck, or hourly rate × hours per week × weeks in a year ÷ paychecks in a year", "format": "money" },
+    "gross.overtime": { "label": "Overtime part of gross pay", "formula": "Hours past the weekly overtime threshold × hourly rate × the overtime multiple", "format": "money" },
+    "pretax.deductions": { "label": "Pre-tax deductions", "formula": "401(k) + HSA + Section 125 premiums, up to your gross pay", "format": "money" },
+
+    "federal.wages": { "label": "Wages for federal income tax", "formula": "Gross pay − the pre-tax deductions that lower income tax (Worksheet 1A, line 1a)", "format": "money" },
+    "federal.annualWages": { "label": "Wages for the year", "formula": "Wages for federal income tax × paychecks in a year (line 1c)", "format": "money" },
+    "federal.step4a": { "label": "Other income (W-4 Step 4(a))", "formula": "Added to the year's wages (line 1d)", "format": "money" },
+    "federal.step4b": { "label": "Deductions (W-4 Step 4(b))", "formula": "Subtracted from the year's wages (line 1f)", "format": "money" },
+    "federal.line1g": { "label": "Standard allowance (Worksheet 1A, line 1g)", "formula": "Set by filing status; zero when the W-4 Step 2 box is checked", "format": "money" },
+    "federal.adjustedAnnual": { "label": "Adjusted annual wage", "formula": "Wages for the year + other income − deductions − line 1g, not below zero (line 1i)", "format": "money" },
+    "federal.bracketStart": { "label": "Withholding bracket starts at", "formula": "Column A of the row your adjusted annual wage falls in (line 2b)", "format": "money" },
+    "federal.bracketBase": { "label": "Tax for the brackets below", "formula": "Column C of that row (line 2c)", "format": "money" },
+    "federal.bracketRate": { "label": "Rate in this bracket", "formula": "Column D of that row (line 2d)", "format": "percent" },
+    "federal.annualTentative": { "label": "Withholding for the year", "formula": "Tax for the brackets below + rate × (adjusted annual wage − bracket start) (line 2g)", "format": "money" },
+    "federal.tentative": { "label": "Withholding per paycheck", "formula": "Withholding for the year ÷ paychecks in a year (line 2h)", "format": "money" },
+    "federal.step3PerPeriod": { "label": "Credits per paycheck (W-4 Step 3)", "formula": "Your Step 3 credits ÷ paychecks in a year (line 3b)", "format": "money" },
+    "federal.afterCredits": { "label": "Withholding after credits", "formula": "Withholding per paycheck − credits per paycheck, not below zero (line 3c)", "format": "money" },
+    "federal.rounded": { "label": "Rounded to the dollar", "formula": "50 cents and over rounds up (Publication 15-T, Rounding)", "format": "money" },
+    "federal.step4c": { "label": "Extra withholding (W-4 Step 4(c))", "formula": "The extra amount you asked for each paycheck (line 4a)", "format": "money" },
+    "federal.withholding": { "label": "Federal income tax withheld", "formula": "Rounded withholding + extra withholding (line 4b)", "format": "money" },
+
+    "fica.wages": { "label": "Wages for Social Security and Medicare", "formula": "Gross pay − the pre-tax deductions that lower these taxes", "format": "money" },
+    "fica.socialSecurity": { "label": "Social Security", "formula": "Wages for Social Security and Medicare × the Social Security rate, to the cent", "format": "money" },
+    "fica.medicare": { "label": "Medicare", "formula": "Wages for Social Security and Medicare × the Medicare rate, to the cent", "format": "money" },
+
+    "se.annualNet": { "label": "Net earnings for the year", "formula": "Pay per period × periods in a year", "format": "money" },
+    "se.base": { "label": "Earnings subject to self-employment tax", "formula": "Net earnings × the share subject to the tax", "format": "money" },
+    "se.socialSecurity": { "label": "Social Security part for the year", "formula": "Earnings subject to the tax, up to the wage base, × the Social Security rate", "format": "money" },
+    "se.medicare": { "label": "Medicare part for the year", "formula": "Earnings subject to the tax × the Medicare rate", "format": "money" },
+    "se.annual": { "label": "Self-employment tax for the year", "formula": "Social Security part + Medicare part", "format": "money" },
+    "se.perPeriod": { "label": "Self-employment tax per period", "formula": "Self-employment tax for the year ÷ periods in a year, to the cent", "format": "money" },
+    "income.deductibleHalf": { "label": "Deductible half of self-employment tax", "formula": "Self-employment tax for the year × the deductible share", "format": "money" },
+    "income.line1g": { "label": "Standard allowance", "formula": "The same amount payroll uses for your filing status (Publication 15-T, Worksheet 1A, line 1g)", "format": "money" },
+    "income.adjustedAnnual": { "label": "Income taxed for the year", "formula": "Net earnings − deductible half − standard allowance, not below zero", "format": "money" },
+    "income.bracketStart": { "label": "Bracket starts at", "formula": "Column A of the row your income falls in", "format": "money" },
+    "income.bracketBase": { "label": "Tax for the brackets below", "formula": "Column C of that row", "format": "money" },
+    "income.bracketRate": { "label": "Rate in this bracket", "formula": "Column D of that row", "format": "percent" },
+    "income.annualTentative": { "label": "Income tax for the year", "formula": "Tax for the brackets below + rate × (income taxed − bracket start)", "format": "money" },
+    "income.perPeriod": { "label": "Income tax per period", "formula": "Income tax for the year ÷ periods in a year, to the cent", "format": "money" },
+
+    "total.taxes": { "label": "Total taxes this paycheck", "formula": "Federal income tax + Social Security + Medicare", "format": "money" },
+    "total.setAside": { "label": "Set aside each period", "formula": "Self-employment tax + income tax per period", "format": "money" },
+    "total.takeHome": { "label": "Take-home pay", "formula": "Gross pay − pre-tax deductions − taxes (or − the set-aside, for a contractor)", "format": "money" }
+  }
+}
