@@ -22,6 +22,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 0.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -166,6 +168,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 0.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -310,6 +314,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 600.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -454,6 +460,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -598,6 +606,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -742,6 +752,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -886,6 +898,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 600.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -1030,6 +1044,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -1174,6 +1190,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -1318,6 +1336,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -1462,6 +1482,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 600.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -1606,6 +1628,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -1750,6 +1774,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -1894,6 +1920,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -2038,6 +2066,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1500.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -2182,6 +2212,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2500.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -2326,6 +2358,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 5000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -2470,6 +2504,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 4000.0,
         "overtimePay": null,
         "overWageBase": true,
@@ -2614,6 +2650,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 60000.0,
         "overtimePay": null,
         "overWageBase": true,
@@ -2758,6 +2796,8 @@
         "incomeTaxEstimate": 36.14,
         "setAside": 135.05,
         "setAsidePercent": 19.292857,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -2872,6 +2912,8 @@
         "incomeTaxEstimate": 31.01,
         "setAside": 172.31,
         "setAsidePercent": 17.231,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -2986,6 +3028,8 @@
         "incomeTaxEstimate": 0.0,
         "setAside": 42.39,
         "setAsidePercent": 14.13,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 300.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -3100,6 +3144,8 @@
         "incomeTaxEstimate": 956.33,
         "setAside": 1530.2,
         "setAsidePercent": 30.604,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 5000.0,
         "overtimePay": null,
         "overWageBase": true,
@@ -3214,6 +3260,8 @@
         "incomeTaxEstimate": 0.0,
         "setAside": 0.0,
         "setAsidePercent": null,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 0.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -3331,6 +3379,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -3478,6 +3528,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -3625,6 +3677,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -3772,6 +3826,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 9500.0,
         "overtimePay": null,
         "overWageBase": true,
@@ -3919,6 +3975,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -4066,6 +4124,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2400.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -4213,6 +4273,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -4360,6 +4422,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 900.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -4507,6 +4571,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1100.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -4654,6 +4720,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1500.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -4801,6 +4869,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 500.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -4948,6 +5018,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -5096,6 +5168,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -5247,6 +5321,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 3000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -5398,6 +5474,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -5547,6 +5625,8 @@
         "incomeTaxEstimate": 69.6,
         "setAside": 210.9,
         "setAsidePercent": 21.09,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -5664,6 +5744,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -5811,6 +5893,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -5958,6 +6042,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -6107,6 +6193,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2500.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -6262,6 +6350,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 3000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -6409,6 +6499,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 300.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -6556,6 +6648,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 4000.0,
         "overtimePay": null,
         "overWageBase": true,
@@ -6705,6 +6799,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -6853,6 +6949,8 @@
         "incomeTaxEstimate": 69.6,
         "setAside": 210.9,
         "setAsidePercent": 21.09,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -6971,6 +7069,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 900.0,
         "overtimePay": 0.0,
         "overWageBase": false,
@@ -7124,6 +7224,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2137.5,
         "overtimePay": 337.5,
         "overWageBase": false,
@@ -7277,6 +7379,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2145.0,
         "overtimePay": 585.0,
         "overWageBase": false,
@@ -7430,6 +7534,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1706.25,
         "overtimePay": 0.0,
         "overWageBase": false,
@@ -7583,6 +7689,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1129.69,
         "overtimePay": 234.89,
         "overWageBase": false,
@@ -7744,6 +7852,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 4200.0,
         "overtimePay": 1800.0,
         "overWageBase": false,
@@ -7897,6 +8007,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 800.0,
         "overtimePay": 0.0,
         "overWageBase": false,
@@ -8050,6 +8162,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 0.0,
         "overtimePay": 0.0,
         "overWageBase": false,
@@ -8203,6 +8317,8 @@
         "incomeTaxEstimate": 198.22,
         "setAside": 452.55,
         "setAsidePercent": 25.141667,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 1800.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -8318,6 +8434,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2307.69,
         "overtimePay": null,
         "overWageBase": false,
@@ -8463,6 +8581,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 3125.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -8608,6 +8728,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 961.54,
         "overtimePay": null,
         "overWageBase": false,
@@ -8753,6 +8875,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 3000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -8902,6 +9026,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 800.0,
         "overtimePay": 0.0,
         "overWageBase": false,
@@ -9052,6 +9178,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 0.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -9197,6 +9325,8 @@
         "incomeTaxEstimate": 627.22,
         "setAside": 1569.19,
         "setAsidePercent": 23.537838,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 6666.67,
         "overtimePay": null,
         "overWageBase": false,
@@ -9313,6 +9443,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2307.69,
         "overtimePay": null,
         "overWageBase": false,
@@ -9467,6 +9599,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2137.5,
         "overtimePay": 337.5,
         "overWageBase": false,
@@ -9628,6 +9762,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 2500.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -9778,6 +9914,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 4000.0,
         "overtimePay": null,
         "overWageBase": true,
@@ -9928,6 +10066,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -10078,6 +10218,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 5000.0,
         "overtimePay": null,
         "overWageBase": false,
@@ -10229,6 +10371,8 @@
         "incomeTaxEstimate": 627.22,
         "setAside": 1569.19,
         "setAsidePercent": 23.537838,
+        "programsTotal": null,
+        "programs": [],
         "grossPay": 6666.67,
         "overtimePay": null,
         "overWageBase": false,
@@ -10353,6 +10497,8 @@
         "incomeTaxEstimate": null,
         "setAside": null,
         "setAsidePercent": null,
+        "programsTotal": 0.0,
+        "programs": [],
         "grossPay": 760.0,
         "overtimePay": 120.0,
         "overWageBase": false,
@@ -10481,6 +10627,815 @@
           {
             "id": "total.takeHome",
             "amount": 652.86,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $61,000 a year, biweekly single, Alaska",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "biweekly",
+        "status": "single",
+        "state": "AK",
+        "annualPay": "61000"
+      },
+      "expected": {
+        "incomeTax": 198.0,
+        "socialSecurity": 145.46,
+        "medicare": 34.02,
+        "totalTax": 377.48,
+        "takeHome": 1956.94,
+        "centsPerDollar": 16,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 11.73,
+        "programs": [
+          {
+            "id": "ui",
+            "amount": 11.73,
+            "overWageBase": true
+          }
+        ],
+        "grossPay": 2346.15,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2346.15,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2346.15,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 60999.9,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 52399.9,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 5139.988,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 197.691846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 197.691846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 198.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 198.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2346.15,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 145.46,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 34.02,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "ak-tax-facts"
+          },
+          {
+            "id": "program.ui.wages",
+            "amount": 2346.15,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "program.ui.amount",
+            "amount": 11.73,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 377.48,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1956.94,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $2,500 semimonthly married, Alaska, 401(k) and section 125 (excluded from UI wages)",
+      "input": {
+        "type": "w2",
+        "pay": "2500",
+        "frequency": "semimonthly",
+        "status": "married",
+        "state": "AK",
+        "pretax": {
+          "k401": "150",
+          "section125": "120"
+        }
+      },
+      "expected": {
+        "incomeTax": 89.0,
+        "socialSecurity": 147.56,
+        "medicare": 34.51,
+        "totalTax": 271.07,
+        "takeHome": 1947.78,
+        "centsPerDollar": 11,
+        "pretaxDeductions": 270.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 11.15,
+        "programs": [
+          {
+            "id": "ui",
+            "amount": 11.15,
+            "overWageBase": false
+          }
+        ],
+        "grossPay": 2500.0,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 270.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2230.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 53520.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 40620.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2132.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 88.833333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 88.833333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 89.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 89.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2380.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 147.56,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 34.51,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "ak-tax-facts"
+          },
+          {
+            "id": "program.ui.wages",
+            "amount": 2230.0,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "program.ui.amount",
+            "amount": 11.15,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 271.07,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1947.78,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $1,100 weekly single, Alaska (UI wage base passed in the year)",
+      "input": {
+        "type": "w2",
+        "pay": "1100",
+        "frequency": "weekly",
+        "status": "single",
+        "state": "AK"
+      },
+      "expected": {
+        "incomeTax": 90.0,
+        "socialSecurity": 68.2,
+        "medicare": 15.95,
+        "totalTax": 174.15,
+        "takeHome": 920.35,
+        "centsPerDollar": 16,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 5.5,
+        "programs": [
+          {
+            "id": "ui",
+            "amount": 5.5,
+            "overWageBase": true
+          }
+        ],
+        "grossPay": 1100.0,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1100.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 57200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 48600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4684.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 90.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 90.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 90.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 90.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1100.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 68.2,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 15.95,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "ak-tax-facts"
+          },
+          {
+            "id": "program.ui.wages",
+            "amount": 1100.0,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "program.ui.amount",
+            "amount": 5.5,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 174.15,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 920.35,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $29.33/hour, 45 hours, weekly single, Alaska",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "weekly",
+        "status": "single",
+        "state": "AK",
+        "hourly": {
+          "rate": "29.33",
+          "hoursPerWeek": "45"
+        }
+      },
+      "expected": {
+        "incomeTax": 137.0,
+        "socialSecurity": 86.38,
+        "medicare": 20.2,
+        "totalTax": 243.58,
+        "takeHome": 1142.63,
+        "centsPerDollar": 17,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 6.97,
+        "programs": [
+          {
+            "id": "ui",
+            "amount": 6.97,
+            "overWageBase": true
+          }
+        ],
+        "grossPay": 1393.18,
+        "overtimePay": 219.98,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1393.18,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 219.98,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1393.18,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 72445.36,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 63845.36,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 57900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 5800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.22,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 7107.9792,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 136.691908,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 136.691908,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 137.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 137.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1393.18,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 86.38,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 20.2,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "ak-tax-facts"
+          },
+          {
+            "id": "program.ui.wages",
+            "amount": 1393.18,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "program.ui.amount",
+            "amount": 6.97,
+            "source": "ak-estax-faq"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 243.58,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1142.63,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "1099 $61,000 a year, monthly single, Alaska (no employee programs)",
+      "input": {
+        "type": "1099",
+        "pay": "",
+        "frequency": "monthly",
+        "status": "single",
+        "state": "AK",
+        "annualPay": "61000"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 3979.84,
+        "centsPerDollar": null,
+        "pretaxDeductions": null,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": 718.25,
+        "incomeTaxEstimate": 385.24,
+        "setAside": 1103.49,
+        "setAsidePercent": 21.708014,
+        "programsTotal": null,
+        "programs": [],
+        "grossPay": 5083.33,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 5083.33,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 60999.96,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 56333.46306,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 6985.349419,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 1633.670429,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 8619.019848,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 718.25,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 4309.509924,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 48090.450076,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 4622.854009,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 385.24,
+            "source": "p15t"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "ak-tax-facts"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 1103.49,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 3979.84,
             "source": null
           }
         ]

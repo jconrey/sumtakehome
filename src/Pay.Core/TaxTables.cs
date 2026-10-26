@@ -39,6 +39,12 @@ public sealed record PretaxRules(PretaxExemption K401, PretaxExemption Hsa, Pret
 /// <summary>A sourced fact about a state, for its "how this state taxes your paycheck" section.</summary>
 public sealed record StateNote(string Text, string Source);
 
+/// <summary>
+/// An employee-paid state payroll program (state insurance withheld from pay): Rate × the program's wages, where its wages
+/// are pay less the pre-tax deductions it Excludes ("k401", "hsa", "section125"). WageBase, if any, is the yearly cap.
+/// </summary>
+public sealed record PayrollProgram(string Id, string Name, double Rate, double? WageBase, IReadOnlySet<string> Excludes, string Source);
+
 /// <summary>Pay in the state for its pages' examples: medians and employment for all occupations (BLS OEWS).</summary>
 public sealed record StateWages(double MedianAnnual, double MedianHourly, double Employment, string Source);
 
@@ -52,7 +58,11 @@ public sealed record StateMinimumWage(double Hourly, string Source, string Cite,
 /// </summary>
 public sealed record StateRules(
     string Code, string Name, string Method, string Source, string Cite, IReadOnlyList<StateNote> Notes,
-    StateWages? Wages = null, StateMinimumWage? MinimumWage = null, StateNote? HourlyNote = null);
+    StateWages? Wages = null, StateMinimumWage? MinimumWage = null, StateNote? HourlyNote = null,
+    IReadOnlyList<PayrollProgram>? Programs = null)
+{
+    public IReadOnlyList<PayrollProgram> Programs { get; init; } = Programs ?? [];
+}
 
 /// <summary>A publication the tax data cites, from data/tax/&lt;year&gt;/sources.json.</summary>
 public sealed record TaxSource(string Title, string Url, string Publisher, DateOnly Retrieved);
@@ -171,7 +181,16 @@ public sealed class TaxTables
                         : null,
                     p.Value.TryGetProperty("hourlyNote", out var hn)
                         ? new StateNote(hn.GetProperty("text").GetString()!, hn.GetProperty("source").GetString()!)
-                        : null))
+                        : null,
+                    p.Value.TryGetProperty("programs", out var programs)
+                        ? programs.EnumerateArray().Select(g => new PayrollProgram(
+                            g.GetProperty("id").GetString()!,
+                            g.GetProperty("name").GetString()!,
+                            g.GetProperty("rate").GetDouble(),
+                            g.TryGetProperty("wageBase", out var wb) ? wb.GetDouble() : null,
+                            g.GetProperty("wages").GetProperty("excludes").EnumerateArray().Select(x => x.GetString()!).ToHashSet(),
+                            g.GetProperty("source").GetString()!)).ToList()
+                        : []))
                 : new Dictionary<string, StateRules>(),
             Sources = root.GetProperty("sources").EnumerateObject()
                 .ToDictionary(p => p.Name, p => new TaxSource(

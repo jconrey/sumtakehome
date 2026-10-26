@@ -28,7 +28,11 @@
         : Model.Example(new PaycheckInput(WorkerType.W2, 0, PayFrequency.Weekly, FilingStatus.Single, Hourly: new HourlyPay(minWage.Hourly, t.OvertimeWeeklyHours)));
     var weeks = t.PayPeriods[PayFrequency.Weekly];
     var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
-    var extraSources = new[] { wages?.Source, minWage?.Source, st.HourlyNote?.Source }.OfType<string>();
+    // A paycheck × the paychecks in a year overstates a program that stops at a yearly wage base, so the example gives
+    // a yearly figure only when no program passes its base.
+    string Yearly(PaycheckResult r) => r.Programs.Any(g => g.OverWageBase) ? "" : $", or about {Dollars(r.TakeHome * exPeriods)} a year";
+    var programSources = st.Programs.Select(g => g.Source);
+    var extraSources = new[] { wages?.Source, minWage?.Source, st.HourlyNote?.Source }.OfType<string>().Concat(programSources);
     var sourcesUsed = new[] { st.Source }.Concat(st.Notes.Select(n => n.Source)).Concat(extraSources)
         .Concat(["p15t", "p15", "p15b", "tc554", "dol-overtime", "estimated"])
         .Distinct().Where(t.Sources.ContainsKey).Select(k => t.Sources[k]);
@@ -85,6 +89,12 @@
     {
         <p>@name doesn't tax wages, so nothing is withheld from your paycheck for state income tax: “@st.Cite” (<a href="@stateSource.Url">@stateSource.Title</a>, @stateSource.Publisher)</p>
     }
+    @foreach (var g in st.Programs)
+    {
+        var gs = t.Sources[g.Source];
+        var excluded = StateModel.ExcludedText(g);
+        <p>@name withholds a state payroll program from paychecks, @g.Name: @Percent(g.Rate) of your wages@(g.WageBase is { } cap ? $" up to {Dollars(cap)} a year" : ""), paid by you as the employee (<a href="@gs.Url">@gs.Title</a>, @gs.Publisher).@(excluded.Length > 0 ? $" {excluded} don't count toward these wages, so they lower it." : "")</p>
+    }
     @foreach (var note in st.Notes)
     {
         <p>@note.Text (<a href="@t.Sources[note.Source].Url">@t.Sources[note.Source].Publisher</a>)</p>
@@ -109,8 +119,12 @@
             <li>Federal income tax: @Money(Ex("federal.adjustedAnnual")) adjusted annual wage in the IRS table gives @Money(Ex("federal.annualTentative")) for the year, ÷ @exPeriods = @Money(Ex("federal.tentative")), rounded to <strong>@Money(ex.IncomeTax!.Value)</strong></li>
             <li>Social Security: @Money(ex.GrossPay) × @Percent(t.SocialSecurityRate) = @Money(ex.SocialSecurity!.Value). Medicare: @Money(ex.GrossPay) × @Percent(t.MedicareRate) = @Money(ex.Medicare!.Value)</li>
             <li>@name income tax: @Money(ex.StateIncomeTax ?? 0)</li>
+            @foreach (var g in ex.Programs)
+            {
+                <li>@g.Name: @Money(ex.GrossPay) × @Percent(g.Rate) = @Money(g.Amount)</li>
+            }
         </ol>
-        <p><strong>@Money(ex.TotalTax!.Value) in taxes, so you take home @Money(ex.TakeHome) a paycheck, or about @Dollars(ex.TakeHome * exPeriods) a year.</strong></p>
+        <p><strong>@Money(ex.TotalTax!.Value) in taxes@(ex.ProgramsTotal is > 0 and var pt ? $" and {Money(pt)} to state programs" : ""), so you take home @Money(ex.TakeHome) a paycheck@(Yearly(ex)).</strong></p>
     </div>
 </section>
 
@@ -139,7 +153,13 @@
     }
 
     <h3>How much is @(wages is null ? "" : $"the typical {name} salary, ")@Dollars(exSalary) a year, after taxes?</h3>
-    <p>Paid every two weeks and filing single with a W-4 that has no changes, about @Money(ex.TakeHome) a paycheck, or about @Dollars(ex.TakeHome * exPeriods) a year. That's @Money(ex.TotalTax!.Value) of each paycheck in taxes: @Money(ex.IncomeTax!.Value) federal income tax, @Money(ex.SocialSecurity!.Value) Social Security and @Money(ex.Medicare!.Value) Medicare@(ex.StateIncomeTax is > 0 and var sit ? $", plus {Money(sit)} {name} income tax" : "").</p>
+    <p>Paid every two weeks and filing single with a W-4 that has no changes, about @Money(ex.TakeHome) a paycheck@(Yearly(ex)). That's @Money(ex.TotalTax!.Value) of each paycheck in taxes: @Money(ex.IncomeTax!.Value) federal income tax, @Money(ex.SocialSecurity!.Value) Social Security and @Money(ex.Medicare!.Value) Medicare@(ex.StateIncomeTax is > 0 and var sit ? $", plus {Money(sit)} {name} income tax" : "").</p>
+
+    @if (st.Programs.Count > 0)
+    {
+        <h3>Does @name take anything else out of my paycheck?</h3>
+        <p>Yes: @string.Join(" and ", st.Programs.Select(g => $"{g.Name}, {Percent(g.Rate)} of your wages" + (g.WageBase is { } c ? $" until they pass {Dollars(c)} for the year" : ""))). On @Dollars(exSalary) a year paid every two weeks, that's @Money(ex.ProgramsTotal ?? 0) a paycheck. It isn't a tax, but it comes out of your pay the same way, and it shows as its own line above.</p>
+    }
 
     @if (minWage is not null && exMinimum is not null)
     {

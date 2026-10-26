@@ -5,14 +5,16 @@ Transcribed separately from the sources, not from data/tax/2026/states/, so a ty
   Estimates, all occupations (00-0000), read from data.bls.gov/oes for each state.
 - Minimum wage in effect for 2026 pay: Florida Department of Commerce ($15.00 from September 30, 2026); Nevada
   Constitution Art. 15 Sec. 16 ($12 from July 1, 2024); South Dakota Department of Labor and Regulation ($11.85 from
-  January 1, 2026); the federal $7.25 elsewhere (U.S. Department of Labor, State Minimum Wage Laws).
-- State income tax method: none for all seven (see federal.py).
+  January 1, 2026); Alaska Department of Labor ($14.00 from July 1, 2026); the federal $7.25 elsewhere (U.S. Department
+  of Labor, State Minimum Wage Laws).
+- State income tax method: none for all eight (see federal.py).
 Run: python tools/test-vectors/states.py > data/test-vectors/states.json
 """
 import json
 
 STATES = {
     # code: (method, median annual, median hourly, employment, minimum wage per hour)
+    "AK": ("none", 61000, 29.33, 325570, 14.00),
     "FL": ("none", 47880, 23.02, 9929860, 15.00),
     "NH": ("none", 55880, 26.87, 683290, 7.25),
     "NV": ("none", 47660, 22.91, 1551540, 12.00),

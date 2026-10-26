@@ -1,0 +1,45 @@
+{
+  "_comment": "Alaska paycheck tax rules for 2026. UPDATE EVERY JANUARY from the sources below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "AK",
+  "name": "Alaska",
+  "method": "none",
+  "source": "ak-tax-facts",
+  "cite": "There is no personal state income tax.",
+  "programs": [
+    {
+      "id": "ui",
+      "name": "Alaska unemployment insurance",
+      "source": "ak-estax-faq",
+      "cite": "2026: wage base $54,200, employee rate 0.50%, employee total $271.00",
+      "rate": 0.005,
+      "wageBase": 54200,
+      "wages": {
+        "source": "ak-estax-handbook",
+        "cite": "Payments for these benefits made by either the employer or employee are excluded from the definition of wages: group-term life insurance, accident or health insurance, participation in a 401(k) retirement plan, short or long-term disability, flexible spending arrangement (FSA), health savings account (HSA). Deductions from an employee's wages to a retirement plan established by the employer are not reportable.",
+        "excludes": [
+          "k401",
+          "hsa",
+          "section125"
+        ]
+      }
+    }
+  ],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "Alaska, all occupations (00-0000), May 2025 (data.bls.gov/oes area 0200000)",
+    "medianAnnual": 61000,
+    "medianHourly": 29.33,
+    "employment": 325570
+  },
+  "minimumWage": {
+    "source": "ak-wage-hour",
+    "cite": "As of July 1, 2026, the Alaska minimum wage is increasing from $13.00 to $14.00 per hour.",
+    "hourly": 14.0,
+    "effective": "2026-07-01"
+  },
+  "hourlyNote": {
+    "source": "ak-wage-hour-summary",
+    "text": "Alaska also requires overtime after 8 hours in a day at employers with four or more employees, which this weekly estimate doesn't include."
+  }
+}

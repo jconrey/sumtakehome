@@ -44,8 +44,14 @@ export function answerText(type, frequency, r, state = null) {
     return `Nothing is withheld from 1099 pay, so from ${money(r.grossPay)} ${period} set aside about `
       + `${money(r.setAside)} for ${taxes}. That leaves ${money(r.takeHome)}.${stateSentence(state)}`;
   }
-  const deductions = r.pretaxDeductions > 0 ? ` and ${money(r.pretaxDeductions)} to pre-tax deductions` : '';
-  return `From ${money(r.grossPay)} ${period}, about ${money(r.totalTax)} goes to ${taxes}${deductions}. `
+  // Where the rest goes besides taxes: "and $X to pre-tax deductions", or ", $X to … and $Y to …".
+  const also = [];
+  if (r.pretaxDeductions > 0) also.push(`${money(r.pretaxDeductions)} to pre-tax deductions`);
+  for (const g of r.programs ?? []) if (g.amount > 0) also.push(`${money(g.amount)} to ${g.name}`);
+  const rest = also.length === 0 ? ''
+    : also.length === 1 ? ` and ${also[0]}`
+      : `, ${also.slice(0, -1).join(', ')} and ${also.at(-1)}`;
+  return `From ${money(r.grossPay)} ${period}, about ${money(r.totalTax)} goes to ${taxes}${rest}. `
     + `You take home ${money(r.takeHome)}.${stateSentence(state)}`;
 }
 
@@ -77,6 +83,7 @@ export function lines(type, r, data, state = null) {
     [`Social Security (${percent(data.socialSecurity.rate)})`, money(r.socialSecurity)],
     [`Medicare (${percent(data.medicare.rate)})`, money(r.medicare)],
     ...stateLine,
+    ...(r.programs ?? []).map((g) => [`${g.name} (${percent(g.rate)})`, money(g.amount)]),
   );
   if (r.pretaxDeductions > 0) out.push(['Pre-tax deductions', money(r.pretaxDeductions)]);
   out.push(['Take-home pay', money(r.takeHome)]);
@@ -94,6 +101,9 @@ export function notes(type, frequency, hourly, r, data, state = null) {
   }
   if (r.overWageBase) out.push(`Social Security stops once your pay for the year passes ${dollars(data.socialSecurity.wageBase)}; this estimate doesn't track pay so far this year.`);
   if (r.overAdditionalMedicare) out.push(`Above ${dollars(data.medicare.additionalThreshold)} for the year, employers also withhold ${percent(data.medicare.additionalRate)} Additional Medicare tax, which isn't included.`);
+  for (const g of r.programs ?? []) {
+    if (g.overWageBase) out.push(`${g.name} stops once your wages for the year pass ${dollars(g.wageBase)}; this estimate doesn't track pay so far this year.`);
+  }
   if (hourly && (frequency === 'semimonthly' || frequency === 'monthly')) out.push("Hourly pay on a twice-a-month or monthly schedule is an average paycheck, since those periods don't hold whole weeks.");
   if (hourly && state?.hourlyNote) out.push(state.hourlyNote.text);
   return out;

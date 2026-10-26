@@ -39,8 +39,17 @@ public static class PaycheckText
             return $"Nothing is withheld from 1099 pay, so from {Money(r.GrossPay)} {period} set aside about "
                 + $"{Money(r.SetAside!.Value)} for {taxes}. That leaves {Money(r.TakeHome)}.{StateSentence(state)}";
         }
-        var deductions = r.PretaxDeductions is > 0 ? $" and {Money(r.PretaxDeductions.Value)} to pre-tax deductions" : "";
-        return $"From {Money(r.GrossPay)} {period}, about {Money(r.TotalTax!.Value)} goes to {taxes}{deductions}. "
+        // Where the rest goes besides taxes: "and $X to pre-tax deductions", or ", $X to … and $Y to …".
+        var also = new List<string>();
+        if (r.PretaxDeductions is > 0) also.Add($"{Money(r.PretaxDeductions.Value)} to pre-tax deductions");
+        also.AddRange(r.Programs.Where(g => g.Amount > 0).Select(g => $"{Money(g.Amount)} to {g.Name}"));
+        var rest = also.Count switch
+        {
+            0 => "",
+            1 => $" and {also[0]}",
+            _ => ", " + string.Join(", ", also.Take(also.Count - 1)) + $" and {also[^1]}",
+        };
+        return $"From {Money(r.GrossPay)} {period}, about {Money(r.TotalTax!.Value)} goes to {taxes}{rest}. "
             + $"You take home {Money(r.TakeHome)}.{StateSentence(state)}";
     }
 
@@ -71,6 +80,7 @@ public static class PaycheckText
         lines.Add(($"Social Security ({Percent(t.SocialSecurityRate)})", Money(r.SocialSecurity!.Value)));
         lines.Add(($"Medicare ({Percent(t.MedicareRate)})", Money(r.Medicare!.Value)));
         if (stateLine is { } s) lines.Add(s);
+        foreach (var g in r.Programs) lines.Add(($"{g.Name} ({Percent(g.Rate)})", Money(g.Amount)));
         if (r.PretaxDeductions is > 0) lines.Add(("Pre-tax deductions", Money(r.PretaxDeductions.Value)));
         lines.Add(("Take-home pay", Money(r.TakeHome)));
         return lines;
@@ -92,6 +102,10 @@ public static class PaycheckText
         }
         if (r.OverWageBase) notes.Add($"Social Security stops once your pay for the year passes {Dollars(t.SocialSecurityWageBase)}; this estimate doesn't track pay so far this year.");
         if (r.OverAdditionalMedicare) notes.Add($"Above {Dollars(t.AdditionalMedicareThreshold)} for the year, employers also withhold {Percent(t.AdditionalMedicareRate)} Additional Medicare tax, which isn't included.");
+        foreach (var g in r.Programs.Where(g => g.OverWageBase))
+        {
+            notes.Add($"{g.Name} stops once your wages for the year pass {Dollars(g.WageBase!.Value)}; this estimate doesn't track pay so far this year.");
+        }
         if (hourly && f is PayFrequency.Semimonthly or PayFrequency.Monthly) notes.Add("Hourly pay on a twice-a-month or monthly schedule is an average paycheck, since those periods don't hold whole weeks.");
         if (hourly && state?.HourlyNote is { } stateNote) notes.Add(stateNote.Text);
         return notes;

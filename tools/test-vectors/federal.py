@@ -33,7 +33,14 @@ the weekly gross x 52 / pay periods, rounded to the cent, and then taxed like an
 
 State: a state code adds the state's income tax. For 2026 the states here have none on wages (Texas Comptroller,
 Florida DOR, Nevada Constitution Art. 10 Sec. 1(9), New Hampshire DRA, South Dakota DOR, Tennessee DOR GEN-34, State
-of Wyoming), so it is zero, cited to the state's source, for employees and contractors alike.
+of Wyoming, Alaska Office of the State Assessor), so it is zero, cited to the state's source, for employees and
+contractors alike.
+State payroll programs (employee-paid state insurance), W-2 only: rate x the program's wages for the paycheck, to the
+cent, where a program's wages are pay less the pre-tax deductions it excludes. Alaska unemployment insurance: 0.50% on
+wages up to $54,200 a year (Alaska DOL Employment Security Tax FAQ, 2026), excluding 401(k), HSA and section 125
+health premiums (Employment Security Tax Handbook, Retirement Plans and Section 125 Cafeteria Plans). Like Social
+Security, the yearly wage base is a note, not tracked: overWageBase when the program's wages for the year pass it.
+Programs aren't taxes: take-home is pay minus deductions, taxes and programs.
 
 The trace ("Show the math") lists every step in order as {id, amount, source}: amounts unrounded unless the step
 itself rounds, source the key of the publication it comes from (None for plain arithmetic).
@@ -68,7 +75,9 @@ TABLES_STEP2_CHECKED = {
 }
 # States with no income tax on wages, and the source key each one cites.
 STATES_NONE = {"TX": "tx-comptroller", "FL": "fl-dor", "NV": "nv-constitution", "NH": "nh-dra", "SD": "sd-dor",
-               "TN": "tn-dor", "WY": "wy-about"}
+               "TN": "tn-dor", "WY": "wy-about", "AK": "ak-tax-facts"}
+# Employee-paid state payroll programs: (id, rate, yearly wage base or None, deductions excluded from its wages, source).
+PROGRAMS = {"AK": [("ui", F("0.005"), 54200, ("k401", "hsa", "section125"), "ak-estax-faq")]}
 # Which taxes each pre-tax deduction is excluded from: (income tax withholding, Social Security and Medicare).
 PRETAX_EXEMPT = {"k401": (True, False), "hsa": (True, True), "section125": (True, True)}
 SS_RATE, SS_BASE = F("0.062"), 184500
@@ -152,7 +161,8 @@ def expected(case):
     annual = pay * periods
     out = {k: None for k in ("incomeTax", "socialSecurity", "medicare", "totalTax", "takeHome", "centsPerDollar",
                              "pretaxDeductions", "stateIncomeTax", "selfEmploymentTax", "incomeTaxEstimate", "setAside",
-                             "setAsidePercent")}
+                             "setAsidePercent", "programsTotal")}
+    out["programs"] = []
     state = case.get("state")
     state_tax = F(0) if state else None  # every state here taxes no wages
     out["grossPay"] = money(pay)
@@ -179,6 +189,13 @@ def expected(case):
         income = half_up(after_credits) + half_up(num(w4.get("step4c")), 2)  # lines 4a-4b
         ss, med = half_up(fica_wages * SS_RATE, 2), half_up(fica_wages * MEDICARE_RATE, 2)
         total = income + ss + med + (state_tax or 0)
+        programs, program_steps = [], []
+        for pid, rate, base, excludes, source in PROGRAMS.get(state, []):
+            wages = pay - min(pay, sum((v for k, v in entered.items() if k in excludes), F(0)))
+            amount = half_up(wages * rate, 2)
+            programs.append({"id": pid, "amount": money(amount), "overWageBase": base is not None and wages * periods > base})
+            program_steps += [step(f"program.{pid}.wages", wages, source), step(f"program.{pid}.amount", amount, source)]
+        programs_total = sum((F(str(x["amount"])) for x in programs), F(0))
         trace += [step("pretax.deductions", deducted),
                   step("federal.wages", income_wages, "p15t"), step("federal.annualWages", annual, "p15t"),
                   step("federal.step4a", num(w4.get("step4a")), "p15t"),
@@ -195,10 +212,13 @@ def expected(case):
                   step("fica.medicare", med, "p15")]
         if state:
             trace.append(step("state.incomeTax", state_tax, STATES_NONE[state]))
-        trace += [step("total.taxes", total), step("total.takeHome", pay - deducted - total)]
+        trace += program_steps
+        take_home = pay - deducted - total - programs_total
+        trace += [step("total.taxes", total), step("total.takeHome", take_home)]
         out.update(incomeTax=money(income), socialSecurity=money(ss), medicare=money(med), totalTax=money(total),
                    stateIncomeTax=money(state_tax),
-                   pretaxDeductions=money(deducted), takeHome=money(pay - deducted - total),
+                   pretaxDeductions=money(deducted), takeHome=money(take_home),
+                   programs=programs, programsTotal=money(programs_total),
                    centsPerDollar=None if pay == 0 else int(half_up(total / pay * 100)))
     else:
         base = annual * SE_FACTOR
@@ -342,6 +362,14 @@ CASES = [
     ("W-2 $5,000 monthly married, Tennessee", case("w2", "5000", "monthly", "married", state="TN")),
     ("1099 $80,000 a year, monthly single, Wyoming", case("1099", "", "monthly", annual="80000", state="WY")),
     ("W-2 $16/hour, 45 hours, weekly single, Nevada", case("w2", "", hourly={"rate": "16", "hoursPerWeek": "45"}, state="NV")),
+    # Alaska: no income tax, but employee unemployment insurance on wages less 401(k), HSA and section 125.
+    ("W-2 $61,000 a year, biweekly single, Alaska", case("w2", "", "biweekly", annual="61000", state="AK")),
+    ("W-2 $2,500 semimonthly married, Alaska, 401(k) and section 125 (excluded from UI wages)",
+     case("w2", "2500", "semimonthly", "married", pretax={"k401": "150", "section125": "120"}, state="AK")),
+    ("W-2 $1,100 weekly single, Alaska (UI wage base passed in the year)", case("w2", "1100", state="AK")),
+    ("W-2 $29.33/hour, 45 hours, weekly single, Alaska",
+     case("w2", "", hourly={"rate": "29.33", "hoursPerWeek": "45"}, state="AK")),
+    ("1099 $61,000 a year, monthly single, Alaska (no employee programs)", case("1099", "", "monthly", annual="61000", state="AK")),
 ]
 
 
