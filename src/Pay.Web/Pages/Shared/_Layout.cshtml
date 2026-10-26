@@ -21,6 +21,12 @@
     <meta property="og:description" content="@description" />
     <meta property="og:url" content="@canonical" />
     <meta property="og:locale" content="en_US" />
+    @* One share image for every page; its source is tools/og-image/og-image.html. X reads the og: tags for the rest. *@
+    <meta property="og:image" content="@(SiteCatalog.BaseUrl)/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SumTakeHome: free paycheck calculators for every state" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     @* Inline so a stored theme applies before first paint (no flash). Storage can throw in private modes. *@
     <script>
