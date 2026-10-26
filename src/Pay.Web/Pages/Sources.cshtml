@@ -1,0 +1,67 @@
+@page "/sources"
+@using Pay.Core
+@inject TaxTables Tables
+@{
+    ViewData["Title"] = "Sources";
+    ViewData["Description"] = $"Every official source behind SumTakeHome's {Tables.Year} paycheck calculators: IRS publications and each state's own agencies, with the date each was last checked.";
+    var t = Tables;
+    var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+
+    // Which state uses each source; a source no state uses is federal, one several states use is shared.
+    IEnumerable<string> KeysOf(StateRules s) =>
+        new[] { s.Source, s.Wages?.Source, s.MinimumWage?.Source, s.HourlyNote?.Source }
+            .Concat(s.Notes.Select(n => n.Source))
+            .Concat(s.Programs.SelectMany(g => new[] { g.Source, g.WagesSource }))
+            .OfType<string>();
+    var usedBy = t.States.Values
+        .SelectMany(s => KeysOf(s).Distinct().Select(k => (Key: k, State: s)))
+        .GroupBy(x => x.Key)
+        .ToDictionary(g => g.Key, g => g.Select(x => x.State).ToList());
+    var federal = t.Sources.Keys.Where(k => !usedBy.ContainsKey(k)).ToList();
+    var shared = usedBy.Where(u => u.Value.Count > 1).Select(u => u.Key).ToList();
+    var states = t.States.Values.OrderBy(s => s.Name)
+        .Select(s => (State: s, Keys: KeysOf(s).Distinct().Where(k => usedBy[k].Count == 1).ToList()))
+        .ToList();
+    var live = SiteCatalog.InGroup("states").Where(c => c.IsLive && c.StateCode is not null).ToDictionary(c => c.StateCode!, c => c.Url);
+}
+
+<article class="prose">
+    <h1>Sources</h1>
+    <p>Every number in SumTakeHome's @t.Year calculators comes from one of these official sources. Each figure in the tax data names its source, and the site can't be published if one doesn't. The date is when the figures were last checked against the source; they're checked again each January. How the figures are used is on the <a href="/methodology">methodology</a> page.</p>
+
+    <h2>Federal</h2>
+    <ul class="source-list">
+        @foreach (var key in federal)
+        {
+            var s = t.Sources[key];
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher. Checked @s.Retrieved.ToString("MMMM d, yyyy", en).</li>
+        }
+    </ul>
+
+    @if (shared.Count > 0)
+    {
+        <h2>Used for several states</h2>
+        <ul class="source-list">
+            @foreach (var key in shared)
+            {
+                var s = t.Sources[key];
+                <li><a href="@s.Url">@s.Title</a>, @s.Publisher. Used for @string.Join(", ", usedBy[key].Select(x => x.Name).Order()). Checked @s.Retrieved.ToString("MMMM d, yyyy", en).</li>
+            }
+        </ul>
+    }
+
+    <h2>States</h2>
+    @foreach (var (state, keys) in states)
+    {
+        <h3>@(live.TryGetValue(state.Code, out var url) ? Html.Raw($"<a href=\"{url}\">{System.Net.WebUtility.HtmlEncode(state.Name)}</a>") : state.Name)</h3>
+        <ul class="source-list">
+            @foreach (var key in keys)
+            {
+                var s = t.Sources[key];
+                <li><a href="@s.Url">@s.Title</a>, @s.Publisher. Checked @s.Retrieved.ToString("MMMM d, yyyy", en).</li>
+            }
+        </ul>
+    }
+
+    <p>Spot a number that doesn't match its source? <a href="/contact">Tell us</a>. Corrections are listed in the <a href="/changelog">changelog</a>.</p>
+</article>

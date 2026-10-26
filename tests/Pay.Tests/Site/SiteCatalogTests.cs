@@ -67,7 +67,7 @@ public partial class SiteCatalogTests
     {
         var paths = SiteCatalog.LivePaths(SiteCatalog.Calculators.Select(c => c with { IsLive = false }).ToList()).ToList();
 
-        Assert.Equal(["/", "/about", "/contact", "/privacy"], paths);
+        Assert.Equal(["/", "/methodology", "/sources", "/changelog", "/about", "/contact", "/privacy"], paths);
     }
 
     [Fact]

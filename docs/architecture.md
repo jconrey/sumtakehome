@@ -223,7 +223,7 @@ Accuracy is enforced by three layers of tests plus a yearly human review, and ev
 4. Send the changed files to the reviewer and record `reviewedBy`.
 5. Publish, and log every change on the changelog page.
 
-**What readers see:** the tax year and last-updated date on every page, a methodology page, linked sources, the reviewer's name and credential, a "report an error" link to the site's contact email, and a short disclaimer that results are estimates.
+**What readers see:** the tax year and last-updated date on every page, a methodology page (`/methodology`), linked sources (`/sources`, generated from `sources.json`), the reviewer's name and credential, a "report an error" link to the site's contact email, a changelog (`/changelog`, from `Site/Changelog.cs`), and a short disclaimer that results are estimates. The reviewer byline waits until a credentialed reviewer signs off; nothing on the site implies one before then.
 
 ## Launch phases and build order
 

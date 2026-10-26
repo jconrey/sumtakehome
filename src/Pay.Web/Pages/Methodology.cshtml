@@ -1,0 +1,77 @@
+@page "/methodology"
+@using Pay.Core
+@using static Pay.Web.Site.NumberText
+@inject TaxTables Tables
+@{
+    ViewData["Title"] = "How the paycheck calculator works";
+    ViewData["Description"] = $"How SumTakeHome works out a {Tables.Year} paycheck: IRS Publication 15-T withholding, Social Security, Medicare, deductions, state taxes, and how it's checked.";
+    var t = Tables;
+    var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+    var lastChecked = t.Sources.Values.Max(s => s.Retrieved);
+    var std = t.Standard.Line1g;
+    var live = SiteCatalog.InGroup("states").Where(c => c.IsLive && c.StateCode is not null && t.States.ContainsKey(c.StateCode)).ToList();
+    var noIncomeTax = live.Where(c => t.States[c.StateCode!].Method == "none").ToList();
+    var withPrograms = live.Where(c => t.States[c.StateCode!].Programs.Count > 0).ToList();
+    string Lowers(bool yes) => yes ? "Yes" : "No";
+    string Source(string key) => t.Sources.TryGetValue(key, out var s) ? $"<a href=\"{s.Url}\">{System.Net.WebUtility.HtmlEncode(s.Title)}</a>" : "";
+}
+
+<article class="prose">
+    <h1>How the paycheck calculator works</h1>
+    <p>Every calculator on SumTakeHome works out one paycheck the way an employer's payroll does, using @t.Year figures from the IRS and each state's own agencies. The figures were last checked against their sources on @lastChecked.ToString("MMMM d, yyyy", en); each one is listed on the <a href="/sources">sources</a> page. Results are estimates, not tax advice: what you owe is settled when you file.</p>
+
+    <h2>The steps, in order</h2>
+    <p>"Show the math" under every result lists these same steps with your numbers.</p>
+    <ol>
+        <li><strong>Gross pay.</strong> A yearly salary is divided by the paychecks in a year (@t.PayPeriods[PayFrequency.Weekly] weekly, @t.PayPeriods[PayFrequency.Biweekly] every two weeks, @t.PayPeriods[PayFrequency.Semimonthly] twice a month, @t.PayPeriods[PayFrequency.Monthly] monthly) and rounded to the cent. Hourly pay is worked out for a week first: hours over @Format(t.OvertimeWeeklyHours, 2) are paid at @Format(t.OvertimeMultiplier, 2)× the rate (@Html.Raw(Source("dol-overtime")), U.S. Department of Labor), then multiplied by the weeks in a year and divided by the paychecks. Twice-a-month and monthly hourly paychecks are therefore an average.</li>
+        <li><strong>Pre-tax deductions</strong> come out next, and each lowers different taxes:
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th scope="col">Deduction</th><th scope="col">Lowers federal income tax</th><th scope="col">Lowers Social Security and Medicare</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">401(k)</th><td>@Lowers(t.Pretax.K401.IncomeTax)</td><td>@Lowers(t.Pretax.K401.SocialSecurityMedicare)</td></tr>
+                        <tr><th scope="row">HSA through payroll</th><td>@Lowers(t.Pretax.Hsa.IncomeTax)</td><td>@Lowers(t.Pretax.Hsa.SocialSecurityMedicare)</td></tr>
+                        <tr><th scope="row">Health premiums (Section 125)</th><td>@Lowers(t.Pretax.Section125.IncomeTax)</td><td>@Lowers(t.Pretax.Section125.SocialSecurityMedicare)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            From @Html.Raw(Source("p15")) and @Html.Raw(Source("p15b")). States can treat them differently; each state's rules say so.
+        </li>
+        <li><strong>Federal income tax withholding</strong> follows the percentage method in @Html.Raw(Source("p15t")) (Worksheet 1A) for a W-4 from 2020 or later. The paycheck becomes a yearly amount; W-4 Step 4(a) other income is added and Step 4(b) deductions subtracted, along with a standard allowance of @Dollars(std[FilingStatus.Single]) (single or head of household) or @Dollars(std[FilingStatus.MarriedJointly]) (married filing jointly), which is zero when the Step 2 box is checked. That amount is looked up in the IRS's annual table (a separate table when the Step 2 box is checked), divided back to one paycheck, reduced by Step 3 credits per paycheck, rounded to the dollar, and any Step 4(c) extra withholding is added.</li>
+        <li><strong>Social Security and Medicare</strong> are @Percent(t.SocialSecurityRate) and @Percent(t.MedicareRate) of your pay after the deductions that lower them, each rounded to the cent (@Html.Raw(Source("p15"))).</li>
+        <li><strong>State income tax</strong> comes from the state's own rules for the year. @(noIncomeTax.Count > 0 ? $"So far the state pages cover states that don't tax wages, where it is zero: " : "")@foreach (var c in noIncomeTax)
+            {
+                <a href="@c.Url">@t.States[c.StateCode!].Name</a>@(c == noIncomeTax[^1] ? "." : ", ")
+            }</li>
+        <li><strong>State payroll programs</strong>, state insurance paid by the employee, come out of take-home pay but aren't taxes. Each has its own rate, its own yearly wage limit and its own rules for which deductions count.@foreach (var c in withPrograms)
+            {
+                foreach (var g in t.States[c.StateCode!].Programs)
+                {
+                    <text> <a href="@c.Url">@g.Name</a>: @Percent(g.Rate) of wages@(g.WageBase is { } wb ? $" up to {Dollars(wb)} a year" : "").</text>
+                }
+            }</li>
+        <li><strong>Take-home pay</strong> is gross pay minus pre-tax deductions, taxes and state payroll programs.</li>
+    </ol>
+
+    <h2>Contractors paid on a 1099</h2>
+    <p>Nothing is withheld from 1099 pay, so the calculator shows what to set aside instead: self-employment tax of @Percent(t.SelfEmploymentSocialSecurityRate) for Social Security (up to @Dollars(t.SocialSecurityWageBase) a year) and @Percent(t.SelfEmploymentMedicareRate) for Medicare on @Percent(t.SelfEmploymentFactor) of net earnings (@Html.Raw(Source("tc554"))), plus an income tax estimate from the same IRS tables after subtracting half the self-employment tax and the standard allowance. The IRS expects estimated payments if you'll owe @Dollars(t.EstimatedTaxThreshold) or more (@Html.Raw(Source("estimated"))).</p>
+
+    <h2>What an estimate leaves out</h2>
+    <ul>
+        <li><strong>Pay so far this year.</strong> One paycheck can't see it, so Social Security's @Dollars(t.SocialSecurityWageBase) wage base, the @Percent(t.AdditionalMedicareRate) Additional Medicare tax above @Dollars(t.AdditionalMedicareThreshold), and state programs' wage limits are shown as notes rather than applied.</li>
+        <li><strong>Local taxes</strong>, such as city or county income taxes.</li>
+        <li><strong>Deductions you don't enter</strong>, such as Roth contributions, union dues or wage garnishments.</li>
+        <li><strong>Bonuses and other supplemental pay</strong>, which employers may withhold on differently.</li>
+        <li><strong>States' own overtime rules</strong>, such as daily overtime, which the weekly overtime model doesn't include. Those state pages say so.</li>
+        <li><strong>For contractors</strong>, the qualified business income deduction.</li>
+    </ul>
+
+    <h2>How the numbers are checked</h2>
+    <ul>
+        <li><strong>Every figure has a source.</strong> Each rate, bracket and limit in the tax data names its publication, and the site can't be published if one doesn't.</li>
+        <li><strong>An independent reference.</strong> A separate program re-types the figures from the publications and works out the expected result for each saved case. Both calculators, the one that renders each page and the one that updates it as you type, must match it to the cent, so a typo in the data or a bug in either one fails the build.</li>
+        <li><strong>The IRS's own tables.</strong> At the middle of each tested bracket, the calculation must give exactly the amount in the IRS's weekly wage-bracket table, for both W-4 Step 2 columns.</li>
+        <li><strong>Once a year</strong>, each January, the new year's figures are checked against the new publications before they're published, and the change is listed in the <a href="/changelog">changelog</a>.</li>
+    </ul>
+    <p>Spot a number that doesn't look right? <a href="/contact">Tell us</a>, with the link from "Copy link to these numbers".</p>
+</article>

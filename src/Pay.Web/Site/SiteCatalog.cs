@@ -61,6 +61,9 @@ public static class SiteCatalog
     {
         yield return "/";
         foreach (var calc in calculators.Where(c => c.IsLive)) yield return calc.Url;
+        yield return "/methodology";
+        yield return "/sources";
+        yield return "/changelog";
         yield return "/about";
         yield return "/contact";
         yield return "/privacy";

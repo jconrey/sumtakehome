@@ -42,8 +42,10 @@ public sealed record StateNote(string Text, string Source);
 /// <summary>
 /// An employee-paid state payroll program (state insurance withheld from pay): Rate × the program's wages, where its wages
 /// are pay less the pre-tax deductions it Excludes ("k401", "hsa", "section125"). WageBase, if any, is the yearly cap.
+/// Source backs the rate and base; WagesSource backs which wages count.
 /// </summary>
-public sealed record PayrollProgram(string Id, string Name, double Rate, double? WageBase, IReadOnlySet<string> Excludes, string Source);
+public sealed record PayrollProgram(
+    string Id, string Name, double Rate, double? WageBase, IReadOnlySet<string> Excludes, string Source, string? WagesSource = null);
 
 /// <summary>Pay in the state for its pages' examples: medians and employment for all occupations (BLS OEWS).</summary>
 public sealed record StateWages(double MedianAnnual, double MedianHourly, double Employment, string Source);
@@ -189,7 +191,8 @@ public sealed class TaxTables
                             g.GetProperty("rate").GetDouble(),
                             g.TryGetProperty("wageBase", out var wb) ? wb.GetDouble() : null,
                             g.GetProperty("wages").GetProperty("excludes").EnumerateArray().Select(x => x.GetString()!).ToHashSet(),
-                            g.GetProperty("source").GetString()!)).ToList()
+                            g.GetProperty("source").GetString()!,
+                            g.GetProperty("wages").TryGetProperty("source", out var ws) ? ws.GetString() : null)).ToList()
                         : []))
                 : new Dictionary<string, StateRules>(),
             Sources = root.GetProperty("sources").EnumerateObject()
