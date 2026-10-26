@@ -26,6 +26,7 @@ The IRS wage-bracket table (Pub 15-T 2026, weekly, Forms W-4 2020 or later) is t
 each bracket the percentage method must give the table's amount, in both the standard and Step 2 checkbox columns.
 Worksheet 2 is a second one: it applies Steps 4(a) and 4(b) to the weekly wage before the table lookup, so those
 entries must land on the table amount for the adjusted wage. main() asserts both.
+Yearly pay: a salary for the year instead of pay per period is divided by the pay periods and rounded to the cent.
 Hourly pay: an hourly rate and hours per week instead of pay. An employee gets time and one-half for hours over 40 in
 a workweek (FLSA, U.S. Department of Labor "Overtime Pay"); a contractor gets the rate for every hour. The paycheck is
 the weekly gross x 52 / pay periods, rounded to the cent, and then taxed like any other pay.
@@ -125,6 +126,8 @@ def gross_pay(case, periods):
     """Pay for the period, and the overtime part of it (None unless an hourly employee)."""
     hourly = case.get("hourly")
     if hourly is None:
+        if "annualPay" in case:
+            return half_up(num(case["annualPay"]) / periods, 2), None
         return num(case["pay"]), None
     rate, hours = num(hourly.get("rate")), num(hourly.get("hoursPerWeek"))
     if case["type"] != "w2":
@@ -208,8 +211,10 @@ def expected(case):
     return out
 
 
-def case(type_, pay, frequency="weekly", status="single", pretax=None, hourly=None, **w4):
+def case(type_, pay, frequency="weekly", status="single", pretax=None, hourly=None, annual=None, **w4):
     c = {"type": type_, "pay": pay, "frequency": frequency, "status": status}
+    if annual is not None:
+        c["annualPay"] = annual
     if hourly:
         c["hourly"] = hourly
     if w4:
@@ -300,6 +305,14 @@ CASES = [
     ("W-2 hourly, blank rate and negative hours", case("w2", "", hourly={"rate": "", "hoursPerWeek": "-10"})),
     ("1099 $40/hour, 45 hours, weekly single (no overtime for contractors)",
      case("1099", "", hourly={"rate": "40", "hoursPerWeek": "45"})),
+    # Yearly pay: salary for the year, divided by the pay periods and rounded to the cent.
+    ("W-2 $60,000 a year, biweekly single", case("w2", "", "biweekly", annual="60000")),
+    ("W-2 $75,000 a year, semimonthly married", case("w2", "", "semimonthly", "married", annual="75000")),
+    ("W-2 $50,000 a year, weekly head of household (rounds to the cent)", case("w2", "", status="headOfHousehold", annual="50000")),
+    ("W-2 yearly pay ignores the pay box", case("w2", "5000", "monthly", annual="36000")),
+    ("W-2 hourly wins over yearly pay", case("w2", "", annual="90000", hourly={"rate": "20", "hoursPerWeek": "40"})),
+    ("W-2 yearly pay blank", case("w2", "", "biweekly", annual="")),
+    ("1099 $80,000 a year, monthly single", case("1099", "", "monthly", annual="80000")),
 ]
 
 

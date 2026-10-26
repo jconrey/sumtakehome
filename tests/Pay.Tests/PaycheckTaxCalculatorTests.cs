@@ -8,7 +8,7 @@ public class PaycheckTaxCalculatorTests
     private const string VectorName = "federal";
     private static readonly TaxTables Tables = TaxTables.Load();
 
-    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status, VectorW4? W4, VectorPretax? Pretax, VectorHourly? Hourly);
+    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status, VectorW4? W4, VectorPretax? Pretax, VectorHourly? Hourly, string? AnnualPay);
 
     /// <summary>Hourly rate and hours per week as typed.</summary>
     public sealed record VectorHourly(string? Rate, string? HoursPerWeek);
@@ -36,28 +36,7 @@ public class PaycheckTaxCalculatorTests
     {
         var file = TestVectors.Load<VectorInput, VectorExpected>(VectorName);
         var vector = file.Cases.Single(c => c.Name == caseName);
-        var i = vector.Input;
-
-        var r = PaycheckTaxCalculator.Calculate(new PaycheckInput(
-            i.Type == "1099" ? WorkerType.Contractor1099 : WorkerType.W2,
-            Number(i.Pay),
-            i.Frequency switch
-            {
-                "biweekly" => PayFrequency.Biweekly,
-                "semimonthly" => PayFrequency.Semimonthly,
-                "monthly" => PayFrequency.Monthly,
-                _ => PayFrequency.Weekly,
-            },
-            i.Status switch
-            {
-                "married" => FilingStatus.MarriedJointly,
-                "headOfHousehold" => FilingStatus.HeadOfHousehold,
-                _ => FilingStatus.Single,
-            },
-            i.W4 is null ? null : new W4(i.W4.Step2 == true, Number(i.W4.Step3), Number(i.W4.Step4a), Number(i.W4.Step4b), Number(i.W4.Step4c)),
-            i.Pretax is null ? null : new PretaxDeductions(Number(i.Pretax.K401), Number(i.Pretax.Hsa), Number(i.Pretax.Section125)),
-            i.Hourly is null ? null : new HourlyPay(Number(i.Hourly.Rate), Number(i.Hourly.HoursPerWeek))),
-            Tables);
+        var r = PaycheckTaxCalculator.Calculate(ToInput(vector.Input), Tables);
 
         var e = vector.Expected;
         var tol = file.Tolerance;
@@ -94,8 +73,30 @@ public class PaycheckTaxCalculatorTests
         Assert.Contains("p15t", Tables.Sources.Keys);
     }
 
+    /// <summary>A vector's input as the engine's input (shared with the page text tests).</summary>
+    public static PaycheckInput ToInput(VectorInput i) => new PaycheckInput(
+        i.Type == "1099" ? WorkerType.Contractor1099 : WorkerType.W2,
+        Number(i.Pay),
+        i.Frequency switch
+        {
+            "biweekly" => PayFrequency.Biweekly,
+            "semimonthly" => PayFrequency.Semimonthly,
+            "monthly" => PayFrequency.Monthly,
+            _ => PayFrequency.Weekly,
+        },
+        i.Status switch
+        {
+            "married" => FilingStatus.MarriedJointly,
+            "headOfHousehold" => FilingStatus.HeadOfHousehold,
+            _ => FilingStatus.Single,
+        },
+        i.W4 is null ? null : new W4(i.W4.Step2 == true, Number(i.W4.Step3), Number(i.W4.Step4a), Number(i.W4.Step4b), Number(i.W4.Step4c)),
+        i.Pretax is null ? null : new PretaxDeductions(Number(i.Pretax.K401), Number(i.Pretax.Hsa), Number(i.Pretax.Section125)),
+        i.Hourly is null ? null : new HourlyPay(Number(i.Hourly.Rate), Number(i.Hourly.HoursPerWeek)),
+        i.AnnualPay is null ? null : Number(i.AnnualPay));
+
     /// <summary>What a form field holds: blank or non-numeric is zero (negatives are left for the engine to clean up).</summary>
-    private static double Number(string? s) =>
+    public static double Number(string? s) =>
         double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : 0;
 
     private static void AssertMoney(double? expected, double? actual, double tolerance)

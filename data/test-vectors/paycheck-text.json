@@ -1,0 +1,115 @@
+{
+  "_comment": "What a paycheck page says, written by hand for a few results from federal.json. Checked against PaycheckText.cs (xUnit) and paycheck-text.js (Node) so live results read the same as the server render. Each case names a federal.json case for its input; hourly says whether the hourly toggle is on.",
+  "cases": [
+    {
+      "federalCase": "W-2 $60,000 a year, biweekly single",
+      "hourly": false,
+      "primaryLabel": "Take-home pay",
+      "primary": "$1,938.15",
+      "answer": "From $2,307.69 every two weeks, about $369.54 goes to federal taxes. You take home $1,938.15.",
+      "shareOfPay": "Federal taxes take 16¢ of each dollar.",
+      "lines": [
+        ["Gross pay", "$2,307.69"],
+        ["Federal income tax", "$193.00"],
+        ["Social Security (6.2%)", "$143.08"],
+        ["Medicare (1.45%)", "$33.46"],
+        ["Take-home pay", "$1,938.15"]
+      ],
+      "notes": ["Federal taxes only: state and local income taxes aren't included."]
+    },
+    {
+      "federalCase": "W-2 $2,500 semimonthly married, all three deductions",
+      "hourly": false,
+      "primaryLabel": "Take-home pay",
+      "primary": "$1,897.20",
+      "answer": "From $2,500.00 twice a month, about $257.30 goes to federal taxes and $345.50 to pre-tax deductions. You take home $1,897.20.",
+      "shareOfPay": "Federal taxes take 10¢ of each dollar.",
+      "lines": [
+        ["Gross pay", "$2,500.00"],
+        ["Federal income tax", "$81.00"],
+        ["Social Security (6.2%)", "$142.88"],
+        ["Medicare (1.45%)", "$33.42"],
+        ["Pre-tax deductions", "$345.50"],
+        ["Take-home pay", "$1,897.20"]
+      ],
+      "notes": ["Federal taxes only: state and local income taxes aren't included."]
+    },
+    {
+      "federalCase": "W-2 $18/hour, 50 hours, semimonthly married",
+      "hourly": true,
+      "primaryLabel": "Take-home pay",
+      "primary": "$1,900.91",
+      "answer": "From $2,145.00 twice a month, about $244.09 goes to federal taxes. You take home $1,900.91.",
+      "shareOfPay": "Federal taxes take 11¢ of each dollar.",
+      "lines": [
+        ["Gross pay", "$2,145.00"],
+        ["Overtime, included above", "$585.00"],
+        ["Federal income tax", "$80.00"],
+        ["Social Security (6.2%)", "$132.99"],
+        ["Medicare (1.45%)", "$31.10"],
+        ["Take-home pay", "$1,900.91"]
+      ],
+      "notes": [
+        "Federal taxes only: state and local income taxes aren't included.",
+        "Hourly pay on a twice-a-month or monthly schedule is an average paycheck, since those periods don't hold whole weeks."
+      ]
+    },
+    {
+      "federalCase": "W-2 $4,000 weekly single (over both thresholds)",
+      "hourly": false,
+      "primaryLabel": "Take-home pay",
+      "primary": "$2,951.00",
+      "answer": "From $4,000.00 a week, about $1,049.00 goes to federal taxes. You take home $2,951.00.",
+      "shareOfPay": "Federal taxes take 26¢ of each dollar.",
+      "lines": [
+        ["Gross pay", "$4,000.00"],
+        ["Federal income tax", "$743.00"],
+        ["Social Security (6.2%)", "$248.00"],
+        ["Medicare (1.45%)", "$58.00"],
+        ["Take-home pay", "$2,951.00"]
+      ],
+      "notes": [
+        "Federal taxes only: state and local income taxes aren't included.",
+        "Social Security stops once your pay for the year passes $184,500; this estimate doesn't track pay so far this year.",
+        "Above $200,000 for the year, employers also withhold 0.9% Additional Medicare tax, which isn't included."
+      ]
+    },
+    {
+      "federalCase": "1099 $5,000 weekly single (SE Social Security capped)",
+      "hourly": false,
+      "primaryLabel": "Set aside for taxes",
+      "primary": "$1,530.20",
+      "answer": "Nothing is withheld from 1099 pay, so from $5,000.00 a week set aside about $1,530.20 for federal taxes. That leaves $3,469.80.",
+      "shareOfPay": "That's 30.6% of your pay.",
+      "lines": [
+        ["Gross pay", "$5,000.00"],
+        ["Self-employment tax", "$573.87"],
+        ["Income tax (estimate)", "$956.33"],
+        ["Set aside", "$1,530.20"],
+        ["Left after setting aside", "$3,469.80"]
+      ],
+      "notes": [
+        "Federal taxes only: state and local income taxes aren't included.",
+        "The Social Security part of self-employment tax stops at $184,500 of earnings for the year; this estimate includes that.",
+        "Above $200,000 for the year there's also 0.9% Additional Medicare tax, which isn't included.",
+        "The qualified business income deduction, which can lower income tax, isn't included."
+      ]
+    },
+    {
+      "federalCase": "W-2 zero pay",
+      "hourly": false,
+      "primaryLabel": "Take-home pay",
+      "primary": "$0.00",
+      "answer": "Enter your pay to see your take-home pay.",
+      "shareOfPay": "",
+      "lines": [
+        ["Gross pay", "$0.00"],
+        ["Federal income tax", "$0.00"],
+        ["Social Security (6.2%)", "$0.00"],
+        ["Medicare (1.45%)", "$0.00"],
+        ["Take-home pay", "$0.00"]
+      ],
+      "notes": ["Federal taxes only: state and local income taxes aren't included."]
+    }
+  ]
+}

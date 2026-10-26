@@ -1,14 +1,256 @@
 @page "/"
+@model Pay.Web.Pages.IndexModel
+@using System.Text.Json
+@using Pay.Core
+@using static Pay.Web.Site.NumberText
+@using T = Pay.Web.Site.PaycheckText
 @{
-    ViewData["Title"] = SiteCatalog.SiteName;
-}
-@* Placeholder until the national paycheck calculator is built here (Phase 1, build order step 6). *@
+    var t = Model.Tables;
+    var r = Model.Result;
+    var input = Model.Input;
+    var year = t.Year;
+    ViewData["Title"] = $"Paycheck Calculator {year}: take-home pay after taxes";
+    ViewData["Description"] = $"Free {year} paycheck calculator: federal income tax, Social Security and Medicare from salary or hourly pay, with your W-4 and the math shown.";
 
-<header class="home-head">
+    // Worked example, computed by the engine: a $60,000 salary paid every two weeks, single, W-4 with no changes.
+    const double ExSalary = 60000;
+    var ex = Model.Calculate(new PaycheckInput(WorkerType.W2, 0, PayFrequency.Biweekly, FilingStatus.Single, AnnualPay: ExSalary));
+    double Ex(string id) => ex.Trace.Single(s => s.Id == id).Amount;
+    var exPeriods = t.PayPeriods[PayFrequency.Biweekly];
+    var exHourly = Model.Calculate(new PaycheckInput(WorkerType.W2, 0, PayFrequency.Weekly, FilingStatus.Single, Hourly: new HourlyPay(20, 45)));
+    var ex1099 = Model.Calculate(new PaycheckInput(WorkerType.Contractor1099, 0, PayFrequency.Biweekly, FilingStatus.Single, AnnualPay: ExSalary));
+    var seShare = t.SelfEmploymentFactor * (t.SelfEmploymentSocialSecurityRate + t.SelfEmploymentMedicareRate);
+    var sourcesUsed = new[] { "p15t", "p15", "p15b", "tc554", "dol-overtime", "estimated" }.Where(t.Sources.ContainsKey).Select(k => t.Sources[k]);
+}
+
+@section StructuredData {
+    <script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = "Paycheck calculator",
+            ["url"] = SiteCatalog.BaseUrl + "/",
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </script>
+}
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
     <h1>Paycheck calculator</h1>
-    <p class="promise">See your take-home pay after federal, Social Security, Medicare, state and local taxes, with the math and the sources shown.</p>
+    <p class="promise">Enter your salary or hourly pay to see your take-home pay after federal income tax, Social Security and Medicare, with the math shown. @year figures from the IRS.</p>
 </header>
 
+@* 2–3. Calculator and results *@
+<section class="calculator" data-calculator="paycheck" aria-label="Paycheck calculator">
+    <form class="calc-form" method="get" novalidate>
+        <fieldset class="shape-toggle mode-toggle">
+            <legend>How are you paid?</legend>
+            <label><input type="radio" name="type" value="w2" checked="@(!Model.Is1099)" /> Employee (W-2): taxes are withheld</label>
+            <label><input type="radio" name="type" value="1099" checked="@Model.Is1099" /> Contractor (1099): nothing is withheld</label>
+        </fieldset>
+
+        <fieldset class="shape-toggle mode-toggle">
+            <legend>Salary or hourly?</legend>
+            <label><input type="radio" name="basis" value="salary" checked="@(!Model.IsHourly)" /> Salary</label>
+            <label><input type="radio" name="basis" value="hourly" checked="@Model.IsHourly" /> Hourly</label>
+        </fieldset>
+
+        <div class="field-grid">
+            <label class="field" data-basis="salary">
+                <span>Pay before taxes</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="salary" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Salary" /></span>
+            </label>
+            <label class="field" data-basis="salary">
+                <span>That amount is</span>
+                <select name="per">
+                    <option value="year" selected="@(Model.Per == "year")">Per year</option>
+                    <option value="paycheck" selected="@(Model.Per == "paycheck")">Per paycheck</option>
+                </select>
+            </label>
+            <label class="field" data-basis="hourly">
+                <span>Hourly rate</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" /></span>
+            </label>
+            <label class="field" data-basis="hourly">
+                <span>Hours per week</span>
+                <span class="input-unit"><input name="hours" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Hours" /></span>
+                <small data-only="w2">Hours over @Format(t.OvertimeWeeklyHours, 2) are paid at @Format(t.OvertimeMultiplier, 2)× (federal overtime).</small>
+            </label>
+            <label class="field">
+                <span>How often you're paid</span>
+                <select name="frequency">
+                    @foreach (var (value, _, label) in IndexModel.Frequencies)
+                    {
+                        <option value="@value" selected="@(Model.Frequency == value)">@label</option>
+                    }
+                </select>
+            </label>
+            <label class="field">
+                <span>Filing status (W-4 Step 1(c))</span>
+                <select name="status">
+                    @foreach (var (value, _, label) in IndexModel.Statuses)
+                    {
+                        <option value="@value" selected="@(Model.Status == value)">@label</option>
+                    }
+                </select>
+            </label>
+        </div>
+
+        <details class="adjustments" data-only="w2" open="@Model.HasAdjustments">
+            <summary>W-4 and pre-tax deductions <span>(optional)</span></summary>
+            <div class="field-grid">
+                <label class="field field--wide check-field">
+                    <input type="checkbox" name="step2" value="1" checked="@Model.IsStep2Checked" />
+                    <span>W-4 Step 2 box checked (two jobs, or married with a working spouse)</span>
+                </label>
+                <label class="field">
+                    <span>Step 3: credits for dependents, per year</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step3" type="number" inputmode="decimal" min="0" step="1" value="@Model.Step3" /></span>
+                </label>
+                <label class="field">
+                    <span>Step 4(a): other income, per year</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step4a" type="number" inputmode="decimal" min="0" step="1" value="@Model.Step4a" /></span>
+                </label>
+                <label class="field">
+                    <span>Step 4(b): deductions, per year</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step4b" type="number" inputmode="decimal" min="0" step="1" value="@Model.Step4b" /></span>
+                    <small>Includes qualified overtime and tips from the W-4's Deductions Worksheet.</small>
+                </label>
+                <label class="field">
+                    <span>Step 4(c): extra withholding, per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step4c" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Step4c" /></span>
+                </label>
+                <label class="field">
+                    <span>401(k), per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="k401" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.K401" /></span>
+                </label>
+                <label class="field">
+                    <span>HSA through payroll, per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="hsa" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Hsa" /></span>
+                </label>
+                <label class="field">
+                    <span>Health, dental, vision premiums, per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="section125" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Section125" /></span>
+                </label>
+            </div>
+        </details>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label" data-out="primaryLabel">@T.PrimaryLabel(input.Type)</p>
+        <p class="result-primary"><span data-out="primary">@T.PrimaryText(input.Type, r)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(input.Type, input.Frequency, r)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(input.Type, r, t))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <p class="results-note" data-out="shareOfPay">@T.ShareOfPayText(input.Type, r)</p>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(input.Type, input.Frequency, Model.IsHourly, r, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">An estimate from the IRS's @year withholding tables, not tax advice. What you owe is settled when you file, so you may get a refund or owe more.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+@* 4. Show the math, from the engine's trace *@
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in T.MathRows(r, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How federal taxes come out of a paycheck, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How federal taxes come out of your paycheck</h2>
+    <p>An employer withholds three federal taxes from each paycheck: income tax, figured from your W-4 with the IRS's percentage method in <a href="@t.Sources["p15t"].Url">Publication 15-T</a>; Social Security at @Percent(t.SocialSecurityRate); and Medicare at @Percent(t.MedicareRate). Pre-tax deductions come out first: a 401(k) lowers income tax but not Social Security and Medicare, while an HSA and health premiums through a cafeteria plan lower all three.</p>
+    <div class="worked-example">
+        <h3>Example: @Dollars(ExSalary) a year, paid every two weeks, single</h3>
+        <ol class="formula">
+            <li>Each paycheck: @Dollars(ExSalary) ÷ @exPeriods = @Money(ex.GrossPay)</li>
+            <li>Back to a year, as payroll does: @Money(ex.GrossPay) × @exPeriods = @Money(Ex("federal.annualWages")); less the line 1g allowance: @Money(Ex("federal.annualWages")) − @Money(Ex("federal.line1g")) = @Money(Ex("federal.adjustedAnnual"))</li>
+            <li>From the IRS table: @Money(Ex("federal.bracketBase")) + @Percent(Ex("federal.bracketRate")) of the amount over @Money(Ex("federal.bracketStart")) = @Money(Ex("federal.annualTentative")) for the year</li>
+            <li>Per paycheck: @Money(Ex("federal.annualTentative")) ÷ @exPeriods = @Money(Ex("federal.tentative")), rounded to <strong>@Money(ex.IncomeTax!.Value)</strong></li>
+            <li>Social Security: @Money(ex.GrossPay) × @Percent(t.SocialSecurityRate) = @Money(ex.SocialSecurity!.Value). Medicare: @Money(ex.GrossPay) × @Percent(t.MedicareRate) = @Money(ex.Medicare!.Value)</li>
+        </ol>
+        <p><strong>@Money(ex.TotalTax!.Value) in federal taxes, so you take home @Money(ex.TakeHome) a paycheck.</strong></p>
+    </div>
+    <p>Hourly pay works the same way once the paycheck is known. An employee earns @Format(t.OvertimeMultiplier, 2)× their rate for hours over @Format(t.OvertimeWeeklyHours, 2) in a workweek: at $20 an hour for 45 hours, that's @Money(exHourly.GrossPay) a week, including @Money(exHourly.OvertimePay!.Value) of overtime.</p>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources, tax year and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Tax year @year. Figures last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>How much is @Dollars(ExSalary) a year after taxes?</h3>
+    <p>Paid every two weeks and filing single with a W-4 that has no changes, about @Money(ex.TakeHome) a paycheck after federal taxes, or about @Dollars(ex.TakeHome * exPeriods) a year. State and local taxes, if your state has them, come out on top of that.</p>
+
+    <h3>How is federal income tax withholding figured?</h3>
+    <p>Your employer turns your paycheck into a yearly amount, adjusts it for your W-4, looks it up in the IRS's annual table and divides back to one paycheck. Step 2 of the W-4 uses a different table, Step 3 credits come off each paycheck, and Step 4 adds other income, subtracts deductions or adds extra withholding. Open "Show the math" above to see each line for your numbers.</p>
+
+    <h3>Is overtime still taxed in @year?</h3>
+    <p>Yes, at least on each paycheck. The new federal deductions for qualified overtime and tips don't change how withholding is figured: overtime is withheld like the rest of your pay, and Social Security and Medicare still apply. You can lower your withholding by entering an estimate of those deductions in Step 4(b) of a new <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4</a>, using its Deductions Worksheet, then putting the same amount in Step 4(b) above.</p>
+
+    <h3>What changes if I'm paid on a 1099?</h3>
+    <p>Nothing is withheld, so you pay the taxes yourself: self-employment tax of @Percent(t.SelfEmploymentSocialSecurityRate + t.SelfEmploymentMedicareRate) on @Percent(t.SelfEmploymentFactor) of your net earnings (about @Format(seShare * 100, 1)% of the total), plus income tax. On @Dollars(ExSalary) a year, setting aside about @Format(ex1099.SetAsidePercent!.Value, 1)% of each payment covers the federal part. The IRS expects <a href="@t.Sources["estimated"].Url">estimated payments</a> during the year if you'll owe @Dollars(t.EstimatedTaxThreshold) or more.</p>
+
+    <h3>Is biweekly the same as twice a month?</h3>
+    <p>No. Every two weeks is @t.PayPeriods[PayFrequency.Biweekly] paychecks a year; twice a month is @t.PayPeriods[PayFrequency.Semimonthly]. The same salary gives a slightly smaller biweekly paycheck, so pick the one on your pay stub.</p>
+
+    <h3>Why is my paycheck different from this estimate?</h3>
+    <p>Most often it's state and local taxes, which this page doesn't include, or deductions you haven't entered, such as insurance or a retirement plan. Social Security also stops for the year once your pay passes @Dollars(t.SocialSecurityWageBase), which a single paycheck can't see. To check your W-4, use the IRS's <a href="https://www.irs.gov/individuals/tax-withholding-estimator">Tax Withholding Estimator</a>.</p>
+</section>
+
+@* 8. State pages and tools *@
 <section id="all-calculators" aria-labelledby="all-heading">
     <h2 id="all-heading" class="visually-hidden">All calculators</h2>
     @foreach (var group in SiteCatalog.Groups)
@@ -32,3 +274,10 @@
         </section>
     }
 </section>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/paycheck-page.js" asp-append-version="true"></script>
+}

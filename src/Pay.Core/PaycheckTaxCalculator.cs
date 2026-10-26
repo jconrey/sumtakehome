@@ -46,9 +46,11 @@ public sealed record HourlyPay(double Rate, double HoursPerWeek);
 /// <param name="W4">Form W-4 entries (W-2 only; a contractor has no W-4). Null means none.</param>
 /// <param name="Pretax">Pre-tax payroll deductions per paycheck (W-2 only). Null means none.</param>
 /// <param name="Hourly">Hourly rate and hours per week, in place of <paramref name="Pay"/>. Null means salaried.</param>
+/// <param name="AnnualPay">Pay for the year, in place of <paramref name="Pay"/> (when not hourly): divided by the pay
+/// periods and rounded to the cent.</param>
 public sealed record PaycheckInput(
     WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null, PretaxDeductions? Pretax = null,
-    HourlyPay? Hourly = null);
+    HourlyPay? Hourly = null, double? AnnualPay = null);
 
 /// <summary>
 /// One step of the math, for "Show the math": a stable id (the page looks up its label and formula in
@@ -213,7 +215,9 @@ public static class PaycheckTaxCalculator
     {
         if (input.Hourly is not { } h)
         {
-            return (Units.NonNegative(input.Pay), null);
+            return input.AnnualPay is { } yearly
+                ? (RoundHalfUp(Units.NonNegative(yearly) / periods, 2), null)
+                : (Units.NonNegative(input.Pay), null);
         }
         var rate = Units.NonNegative(h.Rate);
         var hours = Units.NonNegative(h.HoursPerWeek);

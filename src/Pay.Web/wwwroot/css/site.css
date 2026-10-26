@@ -527,3 +527,21 @@ html.embed body { background: var(--bg); }
   font: .8rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: pre;
 }
+
+/* Paycheck calculator: the optional W-4 and deductions panel, "Show the math" and the sources list */
+.adjustments { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.adjustments summary, .show-math summary { cursor: pointer; font-weight: 650; }
+.adjustments summary span { font-weight: 400; color: var(--ink-muted); }
+.adjustments .field-grid { margin-top: .8rem; }
+.check-field { flex-direction: row; align-items: baseline; gap: .5rem; font-weight: 400; }
+.check-field input { flex: none; }
+.show-math { margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .95rem; background: var(--surface); }
+.show-math .table-wrap { margin-top: .7rem; }
+.show-math td:last-child { text-align: right; white-space: nowrap; font-weight: 650; }
+.show-math td:nth-child(2) { color: var(--ink-muted); font-size: .9rem; }
+@media (max-width: 520px) {
+  /* Phone: drop the "How" column so amounts never force a sideways scroll; the step names say enough. */
+  .show-math th:nth-child(2), .show-math td:nth-child(2) { display: none; }
+}
+.sources { max-width: 46rem; }
+.sources ul { padding-left: 1.2rem; }
