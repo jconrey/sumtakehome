@@ -135,6 +135,16 @@ public class TaxDataTests
     }
 
     [Fact]
+    public void Rejects_an_employee_share_outside_zero_to_one()
+    {
+        var errors = CheckState("wa.json", """
+            { "taxYear": 2026, "code": "WA", "name": "Washington", "method": "none", "source": "p15",
+              "programs": [{ "id": "pfml", "name": "Paid Leave", "source": "p15", "rate": 0.0113, "employeeShare": 71.43, "wages": { "excludes": [] } }] }
+            """);
+        Assert.Contains(errors, e => e.Contains("employeeShare must be"));
+    }
+
+    [Fact]
     public void Rejects_a_program_without_its_wages_rule()
     {
         var errors = CheckState("ak.json", """
@@ -173,7 +183,7 @@ public class TaxDataTests
     public void Load_puts_each_state_under_its_code()
     {
         var states = TaxData.Load(TaxTables.CurrentYear)["states"]!.AsObject();
-        Assert.Equal(["AK", "FL", "NH", "NV", "SD", "TN", "TX", "WY"], states.Select(s => s.Key).Order());
+        Assert.Equal(["AK", "FL", "NH", "NV", "SD", "TN", "TX", "WA", "WY"], states.Select(s => s.Key).Order());
         Assert.Equal("Texas", (string)states["TX"]!["name"]!);
     }
 

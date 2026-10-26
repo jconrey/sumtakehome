@@ -145,9 +145,10 @@ export function computePaycheck(input, data) {
     for (const g of input.state != null ? data.states[input.state].programs ?? [] : []) {
       const excluded = entered.filter((e, i) => g.wages.excludes.includes(['k401', 'hsa', 'section125'][i]));
       const wages = pay - Math.min(pay, sum(excluded));
-      const amount = roundHalfUp(wages * g.rate, 2);
+      const share = g.employeeShare ?? 1;
+      const amount = roundHalfUp(wages * g.rate * share, 2);
       programs.push({
-        id: g.id, name: g.name, rate: g.rate, amount, wageBase: g.wageBase ?? null,
+        id: g.id, name: g.name, rate: g.rate * share, amount, wageBase: g.wageBase ?? null,
         overWageBase: g.wageBase != null && wages * periods > g.wageBase,
       });
       programSteps.push(step(`program.${g.id}.wages`, wages, g.source), step(`program.${g.id}.amount`, amount, g.source));

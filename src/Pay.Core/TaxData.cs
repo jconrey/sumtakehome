@@ -204,6 +204,11 @@ public static class TaxData
                 {
                     errors.Add($"{path}: programs[{i}] needs a rate");
                 }
+                if (g?["employeeShare"] is { } share
+                    && (share is not JsonValue sv || !sv.TryGetValue<double>(out var sd) || sd <= 0 || sd > 1))
+                {
+                    errors.Add($"{path}: programs[{i}] employeeShare must be a number above 0 and at most 1");
+                }
                 if (g?["wages"]?["excludes"] is not JsonArray excludes)
                 {
                     errors.Add($"{path}: programs[{i}] needs wages.excludes (the pre-tax deductions it leaves out, or [])");

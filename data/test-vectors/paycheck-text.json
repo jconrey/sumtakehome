@@ -421,6 +421,101 @@
       "notes": [
         "Local taxes, if any, aren't included."
       ]
+    },
+    {
+      "federalCase": "W-2 $62,990 a year, biweekly single, Washington",
+      "hourly": false,
+      "state": "WA",
+      "primaryLabel": "Take-home pay",
+      "primary": "$1,996.75",
+      "answer": "From $2,422.69 every two weeks, about $392.34 goes to taxes, $19.55 to Paid Family and Medical Leave and $14.05 to WA Cares. You take home $1,996.75. Washington has no state income tax.",
+      "shareOfPay": "Taxes take 16¢ of each dollar.",
+      "lines": [
+        [
+          "Gross pay",
+          "$2,422.69"
+        ],
+        [
+          "Federal income tax",
+          "$207.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$150.21"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$35.13"
+        ],
+        [
+          "Washington income tax",
+          "$0.00"
+        ],
+        [
+          "Paid Family and Medical Leave (0.81%)",
+          "$19.55"
+        ],
+        [
+          "WA Cares (0.58%)",
+          "$14.05"
+        ],
+        [
+          "Take-home pay",
+          "$1,996.75"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included."
+      ]
+    },
+    {
+      "federalCase": "W-2 $8,000 biweekly single, Washington (Paid Leave cap passed; WA Cares has none)",
+      "hourly": false,
+      "state": "WA",
+      "primaryLabel": "Take-home pay",
+      "primary": "$5,790.03",
+      "answer": "From $8,000.00 every two weeks, about $2,099.00 goes to taxes, $64.57 to Paid Family and Medical Leave and $46.40 to WA Cares. You take home $5,790.03. Washington has no state income tax.",
+      "shareOfPay": "Taxes take 26¢ of each dollar.",
+      "lines": [
+        [
+          "Gross pay",
+          "$8,000.00"
+        ],
+        [
+          "Federal income tax",
+          "$1,487.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$496.00"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$116.00"
+        ],
+        [
+          "Washington income tax",
+          "$0.00"
+        ],
+        [
+          "Paid Family and Medical Leave (0.81%)",
+          "$64.57"
+        ],
+        [
+          "WA Cares (0.58%)",
+          "$46.40"
+        ],
+        [
+          "Take-home pay",
+          "$5,790.03"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included.",
+        "Social Security stops once your pay for the year passes $184,500; this estimate doesn't track pay so far this year.",
+        "Above $200,000 for the year, employers also withhold 0.9% Additional Medicare tax, which isn't included.",
+        "Paid Family and Medical Leave stops once your wages for the year pass $184,500; this estimate doesn't track pay so far this year."
+      ]
     }
   ]
 }

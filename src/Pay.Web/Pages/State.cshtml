@@ -89,11 +89,17 @@
     {
         <p>@name doesn't tax wages, so nothing is withheld from your paycheck for state income tax: “@st.Cite” (<a href="@stateSource.Url">@stateSource.Title</a>, @stateSource.Publisher)</p>
     }
-    @foreach (var g in st.Programs)
+    @if (st.Programs.Count > 0)
     {
-        var gs = t.Sources[g.Source];
-        var excluded = StateModel.ExcludedText(g);
-        <p>@name withholds a state payroll program from paychecks, @g.Name: @Percent(g.Rate) of your wages@(g.WageBase is { } cap ? $" up to {Dollars(cap)} a year" : ""), paid by you as the employee (<a href="@gs.Url">@gs.Title</a>, @gs.Publisher).@(excluded.Length > 0 ? $" {excluded} don't count toward these wages, so they lower it." : "")</p>
+        <p>@name does withhold @(st.Programs.Count == 1 ? "a state payroll program" : "state payroll programs") from paychecks, paid by you as the employee:</p>
+        <ul>
+            @foreach (var g in st.Programs)
+            {
+                var gs = t.Sources[g.Source];
+                var excluded = StateModel.ExcludedText(g);
+                <li><strong>@g.Name</strong>: @StateModel.RateText(g) (<a href="@gs.Url">@gs.Title</a>, @gs.Publisher).@(excluded.Length > 0 ? $" {excluded} don't count toward these wages, so they lower it." : " Pre-tax deductions don't lower it.")</li>
+            }
+        </ul>
     }
     @foreach (var note in st.Notes)
     {
@@ -159,7 +165,7 @@
     @if (st.Programs.Count > 0)
     {
         <h3>Does @name take anything else out of my paycheck?</h3>
-        <p>Yes: @string.Join(" and ", st.Programs.Select(g => $"{g.Name}, {Percent(g.Rate)} of your wages" + (g.WageBase is { } c ? $" until they pass {Dollars(c)} for the year" : ""))). On @Dollars(exSalary) a year paid every two weeks, that's @Money(ex.ProgramsTotal ?? 0) a paycheck. It isn't a tax, but it comes out of your pay the same way, and it shows as its own line above.</p>
+        <p>Yes: @string.Join("; and ", st.Programs.Select(g => $"{g.Name}, {Percent(g.Rate * g.EmployeeShare)} of your wages" + (g.WageBase is { } c ? $" up to {Dollars(c)} a year" : ""))). On @Dollars(exSalary) a year paid every two weeks, that's @Money(ex.ProgramsTotal ?? 0) a paycheck. @(st.Programs.Count == 1 ? "It isn't a tax, but it comes out of your pay the same way, and it shows as its own line above." : "They aren't taxes, but they come out of your pay the same way, and each shows as its own line above.")</p>
     }
 
     @if (minWage is not null && exMinimum is not null)

@@ -47,7 +47,7 @@
             {
                 foreach (var g in t.States[c.StateCode!].Programs)
                 {
-                    <text> <a href="@c.Url">@g.Name</a>: @Percent(g.Rate) of wages@(g.WageBase is { } wb ? $" up to {Dollars(wb)} a year" : "").</text>
+                    <text> <a href="@c.Url">@g.Name</a> (@t.States[c.StateCode!].Name): @Pay.Web.Pages.StateModel.RateText(g).</text>
                 }
             }</li>
         <li><strong>Take-home pay</strong> is gross pay minus pre-tax deductions, taxes and state payroll programs.</li>

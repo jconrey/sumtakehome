@@ -1,0 +1,60 @@
+{
+  "_comment": "Washington paycheck tax rules for 2026. UPDATE EVERY JANUARY from the sources below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "WA",
+  "name": "Washington",
+  "method": "none",
+  "source": "wa-dor-income-tax",
+  "cite": "Washington does not currently have an individual income tax.",
+  "notes": [
+    {
+      "text": "Beginning Jan. 1, 2028, a new 9.9% income tax will apply to individuals and married couples filing jointly with annual adjusted gross income exceeding $1 million. It doesn't affect 2026 paychecks.",
+      "source": "wa-dor-income-tax"
+    },
+    {
+      "text": "Employers may pay some or all of the employee share of the Paid Leave and WA Cares premiums instead of withholding it, and employees with an approved WA Cares exemption pay no WA Cares premium.",
+      "source": "wa-esd-toolkit"
+    }
+  ],
+  "programs": [
+    {
+      "id": "pfml",
+      "name": "Paid Family and Medical Leave",
+      "source": "wa-esd-toolkit",
+      "cite": "For 2026, the premium rate is 1.13 percent of each employee's gross wages (excluding tips), up to the Social Security cap. Gross wages x 0.0113 x 0.7143 = Employee Share (round to two decimals). In 2026 the social security cap is $184,500.",
+      "rate": 0.0113,
+      "employeeShare": 0.7143,
+      "wageBase": 184500,
+      "wages": {
+        "source": "wa-esd-toolkit",
+        "cite": "Paid Leave and WA Cares use the same definition of gross wages and hours. Wages do not include: tips; payments from an employer benefit to the employee that is not part of their standard compensation; supplemental benefit payments; payments provided to cover a past or future cost incurred by the worker as a result of the worker's expected job functions. (Pre-tax deductions such as 401(k) and Section 125 are not excluded.)",
+        "excludes": []
+      }
+    },
+    {
+      "id": "wacares",
+      "name": "WA Cares",
+      "source": "wa-esd-toolkit",
+      "cite": "Employees are responsible for the full WA Cares premium. For 2025 and 2026, the rate is 0.58 percent of each employee's gross wages. The Social Security cap does not apply. Gross wages x 0.0058 = total premium (round to two decimals).",
+      "rate": 0.0058,
+      "wages": {
+        "source": "wa-esd-toolkit",
+        "cite": "Paid Leave and WA Cares use the same definition of gross wages and hours. Wages do not include: tips; payments from an employer benefit to the employee that is not part of their standard compensation; supplemental benefit payments; payments provided to cover a past or future cost incurred by the worker as a result of the worker's expected job functions. (Pre-tax deductions such as 401(k) and Section 125 are not excluded.)",
+        "excludes": []
+      }
+    }
+  ],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "Washington, all occupations (00-0000), May 2025 (data.bls.gov/oes area 5300000)",
+    "medianAnnual": 62990,
+    "medianHourly": 30.28,
+    "employment": 3550970
+  },
+  "minimumWage": {
+    "source": "wa-lni-minimum-wage",
+    "cite": "Washington's minimum wage will rise 2.8 percent next year, to $17.13 an hour. It takes effect Jan. 1, 2026.",
+    "hourly": 17.13,
+    "effective": "2026-01-01"
+  }
+}

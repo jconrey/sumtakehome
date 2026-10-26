@@ -40,6 +40,9 @@ cent, where a program's wages are pay less the pre-tax deductions it excludes. A
 wages up to $54,200 a year (Alaska DOL Employment Security Tax FAQ, 2026), excluding 401(k), HSA and section 125
 health premiums (Employment Security Tax Handbook, Retirement Plans and Section 125 Cafeteria Plans). Like Social
 Security, the yearly wage base is a note, not tracked: overWageBase when the program's wages for the year pass it.
+Washington (ESD Employer Wage Reporting and Premiums Toolkit v25.1, June 2026), on gross wages with no pre-tax
+deduction excluded: Paid Family and Medical Leave, gross wages x 0.0113 x 0.7143 (the employee share) up to the
+$184,500 Social Security cap; WA Cares, gross wages x 0.0058, no cap.
 Programs aren't taxes: take-home is pay minus deductions, taxes and programs.
 
 The trace ("Show the math") lists every step in order as {id, amount, source}: amounts unrounded unless the step
@@ -75,9 +78,11 @@ TABLES_STEP2_CHECKED = {
 }
 # States with no income tax on wages, and the source key each one cites.
 STATES_NONE = {"TX": "tx-comptroller", "FL": "fl-dor", "NV": "nv-constitution", "NH": "nh-dra", "SD": "sd-dor",
-               "TN": "tn-dor", "WY": "wy-about", "AK": "ak-tax-facts"}
+               "TN": "tn-dor", "WY": "wy-about", "AK": "ak-tax-facts", "WA": "wa-dor-income-tax"}
 # Employee-paid state payroll programs: (id, rate, yearly wage base or None, deductions excluded from its wages, source).
-PROGRAMS = {"AK": [("ui", F("0.005"), 54200, ("k401", "hsa", "section125"), "ak-estax-faq")]}
+PROGRAMS = {"AK": [("ui", F("0.005"), 54200, ("k401", "hsa", "section125"), "ak-estax-faq")],
+            "WA": [("pfml", F("0.0113") * F("0.7143"), 184500, (), "wa-esd-toolkit"),
+                   ("wacares", F("0.0058"), None, (), "wa-esd-toolkit")]}
 # Which taxes each pre-tax deduction is excluded from: (income tax withholding, Social Security and Medicare).
 PRETAX_EXEMPT = {"k401": (True, False), "hsa": (True, True), "section125": (True, True)}
 SS_RATE, SS_BASE = F("0.062"), 184500
@@ -370,6 +375,14 @@ CASES = [
     ("W-2 $29.33/hour, 45 hours, weekly single, Alaska",
      case("w2", "", hourly={"rate": "29.33", "hoursPerWeek": "45"}, state="AK")),
     ("1099 $61,000 a year, monthly single, Alaska (no employee programs)", case("1099", "", "monthly", annual="61000", state="AK")),
+    # Washington: no income tax; Paid Family and Medical Leave and WA Cares on gross wages (deductions don't lower them).
+    ("W-2 $62,990 a year, biweekly single, Washington", case("w2", "", "biweekly", annual="62990", state="WA")),
+    ("W-2 $2,500 semimonthly married, Washington, 401(k) and section 125 (premiums still on gross)",
+     case("w2", "2500", "semimonthly", "married", pretax={"k401": "150", "section125": "120"}, state="WA")),
+    ("W-2 $8,000 biweekly single, Washington (Paid Leave cap passed; WA Cares has none)", case("w2", "8000", "biweekly", state="WA")),
+    ("W-2 $17.13/hour, 40 hours, weekly single, Washington",
+     case("w2", "", hourly={"rate": "17.13", "hoursPerWeek": "40"}, state="WA")),
+    ("1099 $62,990 a year, monthly single, Washington (no employee programs)", case("1099", "", "monthly", annual="62990", state="WA")),
 ]
 
 
