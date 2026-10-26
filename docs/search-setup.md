@@ -121,5 +121,38 @@ requested. Remove the TXT value only if Joe asks; Google re-checks it, so leave 
 
 ## Status
 
-Not started. (Update this section at the end of each session: date, what's set up, what's tracked, what's waiting on
-Joe.)
+(Update this section at the end of each session: date, what's set up, what's tracked, what's waiting on Joe.)
+
+### October 26, 2026: phase 1 mostly done
+
+- **Search Console:** Domain property `sc-domain:sumtakehome.com`, verified October 26, 2026 by DNS TXT record, under
+  the same Google account that owns `sumtakeoff.com`.
+- **DNS:** added `google-site-verification=OGKCB9ncrOnxJakgic_8hInj9UUSqcUmxkML4Z74GHE` to the apex TXT set in the
+  Azure zone (TTL 3600). The SPF, `NETORGFT21255933.onmicrosoft.com` and `_rgkic58x829hgl9n0sit4cmr26vu1al` values and
+  the MX records were unchanged afterwards. Leave the Google value in place.
+- **Sitemap:** `https://sumtakehome.com/sitemap.xml` submitted October 26: status Success, 16 discovered pages.
+- **Request indexing:** done for `/`, `/alaska-paycheck-calculator` and `/florida-paycheck-calculator`. Google's daily
+  quota stopped it at `/nevada-paycheck-calculator`.
+- **Waiting on Joe (October 27 or later):** request indexing for Nevada, New Hampshire, South Dakota, Tennessee, Texas,
+  Washington and Wyoming. Bing Webmaster Tools import is still his call.
+- **Ahrefs plan:** Lite, billed monthly; 200,000 API units a month, resetting on the 16th. About 100,000 were left on
+  October 26 after this session's 660-unit volume lookup.
+- **Ahrefs project:** "Sumtakehome", ID `10594097` (`sumtakehome.com/`, subdomains, http and https), created October 26.
+  Verified October 26 by connecting Search Console (joe.conrey@gmail.com) in the project's settings. Ahrefs had no
+  Search Console data yet that day; check `gsc-pages` in the first readout.
+- **Rank tracking:** 26 keywords, United States, English, listed with volumes in `docs/keywords/tracked.csv`. Each is
+  tagged `live` plus its page's slug (`home` for `/`). The hourly variants for Alaska, New Hampshire, South Dakota and
+  Wyoming were left out because Ahrefs shows zero U.S. searches for them; recheck them in January.
+- **Competitors:** smartasset.com, paycheckcity.com, paycheckmanager.com and adp.com (whole domains), added October 26.
+  Found with `serp-overview` on the Texas, Florida and Tennessee terms. joinotto.com (#1 for Tennessee) was a candidate
+  and was left out.
+- **Site audit:** first crawl October 26, run weekly on Mondays at 6:00 AM (GMT-4). Health score 100, 0 errors, 19
+  internal pages. Six issues:
+  - Open Graph tags incomplete (16 pages; no `og:image`) and X card missing (16 pages; no `twitter:card`). Both are
+    real but minor; a fix would be its own PR.
+  - Title too long (9 warnings): the state pages, 71 to 79 characters, in the format `CLAUDE.md` sets. The search term
+    leads the title, so truncation only loses the suffix. It's Joe's call whether to shorten it.
+  - 3XX redirect (3), HTTP to HTTPS (2) and redirect chain (1): the `http` and `www` hosts, intentional. The chain
+    is `http://www` to `https://www` to the apex.
+- **Next:** request indexing for the seven remaining state pages (quota resets daily); first readout (phase 3) in one
+  to two weeks, around November 9.
