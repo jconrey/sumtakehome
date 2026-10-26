@@ -94,6 +94,27 @@
       }
     }
   },
+  "pretax": {
+    "_comment": "Which taxes each pre-tax payroll deduction is excluded from: true means the amount isn't wages for that tax. Read by both engines; states get their own flags.",
+    "k401": {
+      "source": "p15",
+      "cite": "Section 15, Special Rules for Various Types of Services and Payments, Retirement and pension plans, item 2: elective employee contributions and deferrals to a 401(k) are generally exempt from income tax withholding; social security and Medicare taxable",
+      "incomeTax": true,
+      "socialSecurityMedicare": false
+    },
+    "hsa": {
+      "source": "p15",
+      "cite": "Section 5, Health savings accounts (HSAs): HSA contributions made under a salary reduction arrangement in a section 125 cafeteria plan aren't wages and aren't subject to employment taxes or withholding",
+      "incomeTax": true,
+      "socialSecurityMedicare": true
+    },
+    "section125": {
+      "source": "p15b",
+      "cite": "Table 2-1, Accident and health benefits: exempt from income tax withholding and from social security and Medicare (Pub 15 section 15, Cafeteria plan benefits: a nontaxable benefit chosen under the plan is treated as if provided outside it)",
+      "incomeTax": true,
+      "socialSecurityMedicare": true
+    }
+  },
   "estimatedTax": {
     "source": "estimated",
     "cite": "Individuals, including sole proprietors, generally have to make estimated tax payments if they expect to owe tax of $1,000 or more",
