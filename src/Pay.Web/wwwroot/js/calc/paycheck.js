@@ -59,7 +59,10 @@ function tableSteps(prefix, [atLeast, tentative, rate], adjusted) {
  */
 function grossPay(input, periods, data) {
   const h = input.hourly;
-  if (h == null) return { pay: nonNegative(input.pay), overtimePay: null };
+  if (h == null) {
+    if (input.annualPay != null) return { pay: roundHalfUp(nonNegative(input.annualPay) / periods, 2), overtimePay: null };
+    return { pay: nonNegative(input.pay), overtimePay: null };
+  }
   const rate = nonNegative(h.rate);
   const hours = nonNegative(h.hoursPerWeek);
   const weeks = data.payPeriods.weekly;
@@ -77,7 +80,8 @@ function grossPay(input, periods, data) {
 
 /**
  * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold', w4?:W4, pretax?:Pretax, hourly?:{rate:number|string, hoursPerWeek:number|string}}} input
- *   hourly replaces pay: an hourly rate and the hours in a typical week.
+ *   hourly replaces pay: an hourly rate and the hours in a typical week. annualPay (number|string) replaces pay with
+ *   pay for the year, divided by the pay periods; hourly wins if both are given.
  * @param {object} data the year's merged tax data (TaxTables.ClientJson)
  */
 export function computePaycheck(input, data) {
