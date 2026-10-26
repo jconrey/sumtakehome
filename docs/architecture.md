@@ -104,14 +104,14 @@ The JavaScript module exports a pure `computePaycheck` with the same inputs, out
 1. **Gross pay.** Salary divided by pay periods, or hours × rate with overtime. Overtime rules come from data: federal over 40 hours a week, plus state rules such as California's daily overtime.
 2. **Pre-tax deductions.** 401(k), HSA and Section 125 health premiums. Each reduces different taxes: a 401(k) lowers income tax but not FICA, while Section 125 lowers both. States differ, so treatment is a per-state flag.
 3. **Annualize.** Per-period taxable wages × pay periods, as IRS Publication 15-T's percentage method requires.
-4. **Federal income tax withholding.** Publication 15-T's percentage method for the 2020+ W-4: filing status, the Step 2 multiple-jobs box, Step 3 credits, Step 4 adjustments. Then divide back to the pay period.
+4. **Federal income tax withholding.** Publication 15-T's percentage method (Worksheet 1A) for the 2020+ W-4: Step 4(a) other income is added and Step 4(b) deductions subtracted from annual wages; a checked Step 2 box sets line 1g to zero and uses the Step 2 checkbox schedules; Step 3 credits come off per period. The tax for the period is rounded to the dollar, then the Step 4(c) extra is added as entered.
 5. **FICA.** Social Security up to the annual wage base, Medicare, and Additional Medicare withholding above the threshold. Every rate and limit is data.
 6. **State income tax.** Dispatched by the state's method type (next section).
 7. **State payroll programs.** Employee shares of disability and paid-leave programs, such as California SDI.
 8. **Local taxes.** County, city or school-district taxes where the state has them, such as Indiana county taxes.
 9. **Net pay and trace.** Net equals gross minus everything above. Round only where the official method rounds, using SumTakeoff's RoundHalfUp in both languages.
 
-**Open question:** confirm how the 2026 Publication 15-T and W-4 treat the 2025 federal law's overtime and tip deductions before launch.
+**Overtime and tips (2025 law, P.L. 119-21).** Settled October 2026 from the 2026 Publication 15-T and Form W-4: withholding does not treat overtime or tips differently. Worksheet 1A has no line for them, and they stay subject to Social Security and Medicare. The new deductions (qualified tips up to $25,000, the "and-a-half" portion of overtime up to $12,500 or $25,000 married filing jointly, car loan interest, and $6,000 for seniors, with income limits) reach withholding only when the employee enters them in Step 4(b) through the W-4's Deductions Worksheet. So the engine needs no overtime or tip math; pages should say plainly that "no tax on overtime" changes a paycheck only through an updated W-4. A later helper can estimate Step 4(b) from the worksheet, with its caps and limits as sourced data.
 
 ## Tax-data model
 

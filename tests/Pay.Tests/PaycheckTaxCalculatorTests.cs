@@ -8,7 +8,10 @@ public class PaycheckTaxCalculatorTests
     private const string VectorName = "federal";
     private static readonly TaxTables Tables = TaxTables.Load();
 
-    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status);
+    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status, VectorW4? W4);
+
+    /// <summary>Form W-4 entries as typed (strings, so blank and non-numeric entries are tested too).</summary>
+    public sealed record VectorW4(bool? Step2, string? Step3, string? Step4a, string? Step4b, string? Step4c);
 
     public sealed record VectorExpected(
         double? IncomeTax, double? SocialSecurity, double? Medicare, double? TotalTax, double? TakeHome, int? CentsPerDollar,
@@ -27,7 +30,7 @@ public class PaycheckTaxCalculatorTests
 
         var r = PaycheckTaxCalculator.Calculate(new PaycheckInput(
             i.Type == "1099" ? WorkerType.Contractor1099 : WorkerType.W2,
-            double.TryParse(i.Pay, NumberStyles.Float, CultureInfo.InvariantCulture, out var pay) ? pay : 0,
+            Number(i.Pay),
             i.Frequency switch
             {
                 "biweekly" => PayFrequency.Biweekly,
@@ -40,7 +43,9 @@ public class PaycheckTaxCalculatorTests
                 "married" => FilingStatus.MarriedJointly,
                 "headOfHousehold" => FilingStatus.HeadOfHousehold,
                 _ => FilingStatus.Single,
-            }), Tables);
+            },
+            i.W4 is null ? null : new W4(i.W4.Step2 == true, Number(i.W4.Step3), Number(i.W4.Step4a), Number(i.W4.Step4b), Number(i.W4.Step4c))),
+            Tables);
 
         var e = vector.Expected;
         var tol = file.Tolerance;
@@ -62,9 +67,15 @@ public class PaycheckTaxCalculatorTests
     public void Tax_data_is_for_the_year_the_page_says()
     {
         Assert.Equal(TaxTables.CurrentYear, Tables.Year);
-        Assert.All(Tables.Schedules.Values, rows => Assert.Equal(8, rows.Count));
+        Assert.All(Tables.Standard.Schedules.Values, rows => Assert.Equal(8, rows.Count));
+        Assert.All(Tables.Step2Checked.Schedules.Values, rows => Assert.Equal(8, rows.Count));
+        Assert.All(Tables.Step2Checked.Line1g.Values, amount => Assert.Equal(0, amount));
         Assert.Contains("p15t", Tables.Sources.Keys);
     }
+
+    /// <summary>What a form field holds: blank or non-numeric is zero (negatives are left for the engine to clean up).</summary>
+    private static double Number(string? s) =>
+        double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : 0;
 
     private static void AssertMoney(double? expected, double? actual, double tolerance)
     {

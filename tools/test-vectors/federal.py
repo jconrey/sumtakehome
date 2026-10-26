@@ -3,16 +3,21 @@
 Written from the 2026 IRS publications, not from the C# or JS code or from data/tax/2026/: the tables below are
 a separate transcription of Pub 15-T (2026), so a typo in the data file makes the tests fail. Exact fractions.
 
-W-2 (employee): federal income tax withholding by Pub 15-T Worksheet 1A with a 2020-or-later Form W-4 and no
-adjustments (Step 2 not checked, nothing in Steps 3-4), rounded to the nearest dollar (halves up); Social Security
-6.2% and Medicare 1.45% of the paycheck (Pub 15), each rounded to the cent. No year-to-date: notes flag yearly pay
+W-2 (employee): federal income tax withholding by Pub 15-T Worksheet 1A with a 2020-or-later Form W-4: Step 4(a)
+other income added and Step 4(b) deductions subtracted from annual wages (lines 1d-1i), line 1g zero and the Step 2
+checkbox schedules when the Step 2 box is checked, Step 3 credits taken off per period (lines 3a-3c). The tax for the
+period (line 3c) is rounded to the nearest dollar (halves up, Pub 15-T "Rounding"), then the Step 4(c) extra amount
+is added as entered, to the cent (lines 4a-4b). Social Security 6.2% and Medicare 1.45% of the paycheck (Pub 15),
+each rounded to the cent; the W-4 doesn't change them. No year-to-date: notes flag yearly pay
 over the Social Security wage base ($184,500) or the Additional Medicare threshold ($200,000).
 1099 (contractor): nothing withheld. Self-employment tax on 92.35% of yearly net (12.4% up to the wage base, 2.9%
 on all; IRS Topic 554), plus an income tax estimate on yearly net minus half the SE tax, through the same 2026
-schedules; per pay period and rounded to the cent. No QBI deduction, no Additional Medicare.
+schedules; per pay period and rounded to the cent. No QBI deduction, no Additional Medicare. W-4 entries don't apply.
 
-The IRS wage-bracket table (Pub 15-T 2026, weekly, Forms W-4 2020 or later, standard withholding) is the outside
-check: at the middle of each bracket the percentage method must give the table's amount. main() asserts it.
+The IRS wage-bracket table (Pub 15-T 2026, weekly, Forms W-4 2020 or later) is the outside check: at the middle of
+each bracket the percentage method must give the table's amount, in both the standard and Step 2 checkbox columns.
+Worksheet 2 is a second one: it applies Steps 4(a) and 4(b) to the weekly wage before the table lookup, so those
+entries must land on the table amount for the adjusted wage. main() asserts both.
 Run: python tools/test-vectors/federal.py > data/test-vectors/federal.json
 """
 import json
@@ -20,6 +25,7 @@ from fractions import Fraction as F
 
 PERIODS = {"weekly": 52, "biweekly": 26, "semimonthly": 24, "monthly": 12}
 LINE_1G = {"single": 8600, "married": 12900, "headOfHousehold": 8600}
+LINE_1G_STEP2_CHECKED = 0  # Worksheet 1A line 1g: "If the box in Step 2 of Form W-4 is checked, enter -0-."
 # Pub 15-T 2026, Annual Percentage Method, STANDARD schedules: (at least, tentative amount, percent over "at least").
 TABLES = {
     "single": [(0, "0", 0), (7500, "0", 10), (19900, "1240", 12), (57900, "5800", 22), (113200, "17966", 24),
@@ -29,15 +35,30 @@ TABLES = {
     "headOfHousehold": [(0, "0", 0), (15550, "0", 10), (33250, "1770", 12), (83000, "7740", 22), (121250, "16155", 24),
                         (217300, "39207", 32), (271750, "56631", 35), (656150, "191171", 37)],
 }
+# Pub 15-T 2026, Annual Percentage Method, Form W-4 Step 2 Checkbox schedules (same columns).
+TABLES_STEP2_CHECKED = {
+    "single": [(0, "0", 0), (8050, "0", 10), (14250, "620", 12), (33250, "2900", 22), (60900, "8983", 24),
+               (108938, "20512", 32), (136163, "29224", 35), (328350, "96489.63", 37)],
+    "married": [(0, "0", 0), (16100, "0", 10), (28500, "1240", 12), (66500, "5800", 22), (121800, "17966", 24),
+                (217875, "41024", 32), (272325, "58448", 35), (400450, "103291.75", 37)],
+    "headOfHousehold": [(0, "0", 0), (12075, "0", 10), (20925, "885", 12), (45800, "3870", 22), (64925, "8077.50", 24),
+                        (112950, "19603.50", 32), (140175, "28315.50", 35), (332375, "95585.50", 37)],
+}
 SS_RATE, SS_BASE = F("0.062"), 184500
 MEDICARE_RATE, ADDITIONAL_THRESHOLD = F("0.0145"), 200000
 SE_FACTOR, SE_SS, SE_MEDICARE = F("0.9235"), F("0.124"), F("0.029")
 
-# Pub 15-T 2026 weekly wage-bracket rows containing these wages (standard withholding, Forms W-4 2020 or later).
+# Pub 15-T 2026 weekly wage-bracket rows containing these wages (Forms W-4 2020 or later), standard withholding.
 IRS_WEEKLY = {
     ("single", 600): 30, ("single", 700): 42, ("single", 1000): 78, ("single", 1200): 102,
     ("married", 600): 0, ("married", 700): 8, ("married", 1000): 38, ("married", 1200): 60,
     ("headOfHousehold", 600): 14, ("headOfHousehold", 700): 24, ("headOfHousehold", 1000): 57, ("headOfHousehold", 1200): 81,
+}
+# The same rows, Form W-4 Step 2 Checkbox withholding column.
+IRS_WEEKLY_STEP2_CHECKED = {
+    ("single", 600): 51, ("single", 700): 69, ("single", 1000): 135, ("single", 1200): 180,
+    ("married", 600): 30, ("married", 700): 42, ("married", 1000): 78, ("married", 1200): 102,
+    ("headOfHousehold", 600): 41, ("headOfHousehold", 700): 53, ("headOfHousehold", 1000): 101, ("headOfHousehold", 1200): 145,
 }
 
 
@@ -46,8 +67,9 @@ def half_up(x, places=0):
     return F(int(x * q + F(1, 2)), q) if x >= 0 else -half_up(-x, places)
 
 
-def annual_table_tax(status, adjusted):
-    at_least, tentative, pct = [row for row in TABLES[status] if adjusted >= row[0]][-1]
+def annual_table_tax(status, adjusted, step2=False):
+    tables = TABLES_STEP2_CHECKED if step2 else TABLES
+    at_least, tentative, pct = [row for row in tables[status] if adjusted >= row[0]][-1]
     return F(tentative) + F(pct, 100) * (adjusted - at_least)
 
 
@@ -71,8 +93,13 @@ def expected(case):
     out["overWageBase"] = annual > SS_BASE
     out["overAdditionalMedicare"] = annual > ADDITIONAL_THRESHOLD
     if case["type"] == "w2":
-        adjusted = max(F(0), annual - LINE_1G[status])
-        income = half_up(annual_table_tax(status, adjusted) / periods)
+        w4 = case.get("w4", {})
+        step2 = bool(w4.get("step2"))
+        line_1g = LINE_1G_STEP2_CHECKED if step2 else LINE_1G[status]
+        adjusted = max(F(0), annual + num(w4.get("step4a")) - (num(w4.get("step4b")) + line_1g))  # lines 1c-1i
+        tentative = annual_table_tax(status, adjusted, step2) / periods  # line 2h
+        after_credits = max(F(0), tentative - num(w4.get("step3")) / periods)  # lines 3a-3c
+        income = half_up(after_credits) + half_up(num(w4.get("step4c")), 2)  # lines 4a-4b
         ss, med = half_up(pay * SS_RATE, 2), half_up(pay * MEDICARE_RATE, 2)
         total = income + ss + med
         out.update(incomeTax=money(income), socialSecurity=money(ss), medicare=money(med), totalTax=money(total),
@@ -91,8 +118,11 @@ def expected(case):
     return out
 
 
-def case(type_, pay, frequency="weekly", status="single"):
-    return {"type": type_, "pay": pay, "frequency": frequency, "status": status}
+def case(type_, pay, frequency="weekly", status="single", **w4):
+    c = {"type": type_, "pay": pay, "frequency": frequency, "status": status}
+    if w4:
+        c["w4"] = w4
+    return c
 
 
 CASES = [
@@ -120,6 +150,31 @@ CASES = [
     ("1099 $300 weekly single (no income tax)", case("1099", "300")),
     ("1099 $5,000 weekly single (SE Social Security capped)", case("1099", "5000")),
     ("1099 zero pay", case("1099", "0")),
+    # Form W-4 Step 2 box checked (multiple jobs or spouse works).
+    ("W-2 $1,000 weekly single, Step 2 checked", case("w2", "1000", step2=True)),
+    ("W-2 $700 weekly married, Step 2 checked", case("w2", "700", status="married", step2=True)),
+    ("W-2 $1,200 weekly head of household, Step 2 checked", case("w2", "1200", status="headOfHousehold", step2=True)),
+    ("W-2 $9,500 semimonthly married, Step 2 checked (32% bracket)", case("w2", "9500", "semimonthly", "married", step2=True)),
+    # Step 3 credits ($2,200 per child under 17, $500 per other dependent on the 2026 form).
+    ("W-2 $1,000 weekly single, Step 3 $2,200", case("w2", "1000", step3="2200")),
+    ("W-2 $2,400 biweekly married, Step 3 $2,700", case("w2", "2400", "biweekly", "married", step3="2700")),
+    ("W-2 $700 weekly single, Step 3 more than the tax", case("w2", "700", step3="6600")),
+    # Step 4(a) other income and 4(b) deductions.
+    ("W-2 $900 weekly single, Step 4(a) $5,200", case("w2", "900", step4a="5200")),
+    ("W-2 $1,100 weekly single, Step 4(b) $5,200", case("w2", "1100", step4b="5200")),
+    ("W-2 $1,500 weekly married, Step 4(b) $25,000 (overtime and tips)", case("w2", "1500", status="married", step4b="25000")),
+    ("W-2 $500 weekly single, Step 4(b) more than wages", case("w2", "500", step4b="40000")),
+    # Step 4(c) extra withholding, added as entered.
+    ("W-2 $1,000 weekly single, Step 4(c) $20", case("w2", "1000", step4c="20")),
+    ("W-2 $700 weekly single, Step 3 more than the tax, Step 4(c) $12.34", case("w2", "700", step3="6600", step4c="12.34")),
+    # Everything at once.
+    ("W-2 $3,000 biweekly head of household, every W-4 step",
+     case("w2", "3000", "biweekly", "headOfHousehold", step2=True, step3="2200", step4a="3000", step4b="6000", step4c="15")),
+    # Blank or negative entries count as zero.
+    ("W-2 $1,000 weekly single, blank and negative W-4 entries",
+     case("w2", "1000", step2=False, step3="", step4a="-500", step4b="abc", step4c="-5")),
+    # A contractor has no W-4: entries are ignored.
+    ("1099 $1,000 weekly single, W-4 entries ignored", case("1099", "1000", step2=True, step3="2200", step4c="50")),
 ]
 
 
@@ -128,6 +183,14 @@ def main():
     for (status, wage), irs in IRS_WEEKLY.items():
         got = expected(case("w2", str(wage), "weekly", status))["incomeTax"]
         assert got == irs, f"{status} ${wage}: percentage method {got}, IRS wage bracket {irs}"
+    for (status, wage), irs in IRS_WEEKLY_STEP2_CHECKED.items():
+        got = expected(case("w2", str(wage), "weekly", status, step2=True))["incomeTax"]
+        assert got == irs, f"{status} ${wage} Step 2 checked: percentage method {got}, IRS wage bracket {irs}"
+    # Worksheet 2 lines 1c-1h: Steps 4(a) and 4(b) move the weekly wage by the entry / 52 before the lookup.
+    for (status, wage), irs in IRS_WEEKLY.items():
+        for pay, w4 in ((wage - 100, {"step4a": "5200"}), (wage + 100, {"step4b": "5200"})):
+            got = expected(case("w2", str(pay), "weekly", status, **w4))["incomeTax"]
+            assert got == irs, f"{status} ${pay} {w4}: percentage method {got}, IRS wage bracket at ${wage} {irs}"
     out = {"tolerance": 0.005, "cases": []}
     for name, c in CASES:
         out["cases"].append({"name": name, "input": c, "expected": expected(c)})
