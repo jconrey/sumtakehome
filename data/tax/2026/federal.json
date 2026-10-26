@@ -11,46 +11,87 @@
   },
   "withholding": {
     "source": "p15t",
-    "cite": "Section 1: Worksheet 1A and the 2026 Annual Percentage Method Tables, STANDARD Withholding Rate Schedules (Form W-4 from 2020 or later, Step 2 box not checked)",
-    "_rows": "Each row is [A at least, C tentative amount to withhold, D percentage]; the percentage applies to the amount over A (column E equals column A in every 2026 row).",
-    "line1g": {
-      "source": "p15t",
-      "cite": "Worksheet 1A, line 1g (Step 2 box not checked)",
-      "single": 8600,
-      "married": 12900,
-      "headOfHousehold": 8600
+    "cite": "Section 1: Worksheet 1A and the 2026 Annual Percentage Method Tables (Form W-4 from 2020 or later)",
+    "_rows": "Each schedule row is [A at least, C tentative amount to withhold, D percentage]; the percentage applies to the amount over A (column E equals column A in every 2026 row).",
+    "standard": {
+      "cite": "STANDARD Withholding Rate Schedules, and Worksheet 1A line 1g when the box in Step 2 of Form W-4 is not checked",
+      "line1g": {
+        "single": 8600,
+        "married": 12900,
+        "headOfHousehold": 8600
+      },
+      "schedules": {
+        "single": [
+          [0, 0, 0],
+          [7500, 0, 0.10],
+          [19900, 1240, 0.12],
+          [57900, 5800, 0.22],
+          [113200, 17966, 0.24],
+          [209275, 41024, 0.32],
+          [263725, 58448, 0.35],
+          [648100, 192979.25, 0.37]
+        ],
+        "married": [
+          [0, 0, 0],
+          [19300, 0, 0.10],
+          [44100, 2480, 0.12],
+          [120100, 11600, 0.22],
+          [230700, 35932, 0.24],
+          [422850, 82048, 0.32],
+          [531750, 116896, 0.35],
+          [788000, 206583.50, 0.37]
+        ],
+        "headOfHousehold": [
+          [0, 0, 0],
+          [15550, 0, 0.10],
+          [33250, 1770, 0.12],
+          [83000, 7740, 0.22],
+          [121250, 16155, 0.24],
+          [217300, 39207, 0.32],
+          [271750, 56631, 0.35],
+          [656150, 191171, 0.37]
+        ]
+      }
     },
-    "schedules": {
-      "single": [
-        [0, 0, 0],
-        [7500, 0, 0.10],
-        [19900, 1240, 0.12],
-        [57900, 5800, 0.22],
-        [113200, 17966, 0.24],
-        [209275, 41024, 0.32],
-        [263725, 58448, 0.35],
-        [648100, 192979.25, 0.37]
-      ],
-      "married": [
-        [0, 0, 0],
-        [19300, 0, 0.10],
-        [44100, 2480, 0.12],
-        [120100, 11600, 0.22],
-        [230700, 35932, 0.24],
-        [422850, 82048, 0.32],
-        [531750, 116896, 0.35],
-        [788000, 206583.50, 0.37]
-      ],
-      "headOfHousehold": [
-        [0, 0, 0],
-        [15550, 0, 0.10],
-        [33250, 1770, 0.12],
-        [83000, 7740, 0.22],
-        [121250, 16155, 0.24],
-        [217300, 39207, 0.32],
-        [271750, 56631, 0.35],
-        [656150, 191171, 0.37]
-      ]
+    "step2Checked": {
+      "cite": "Form W-4, Step 2, Checkbox, Withholding Rate Schedules, and Worksheet 1A line 1g (\"If the box in Step 2 of Form W-4 is checked, enter -0-\")",
+      "line1g": {
+        "single": 0,
+        "married": 0,
+        "headOfHousehold": 0
+      },
+      "schedules": {
+        "single": [
+          [0, 0, 0],
+          [8050, 0, 0.10],
+          [14250, 620, 0.12],
+          [33250, 2900, 0.22],
+          [60900, 8983, 0.24],
+          [108938, 20512, 0.32],
+          [136163, 29224, 0.35],
+          [328350, 96489.63, 0.37]
+        ],
+        "married": [
+          [0, 0, 0],
+          [16100, 0, 0.10],
+          [28500, 1240, 0.12],
+          [66500, 5800, 0.22],
+          [121800, 17966, 0.24],
+          [217875, 41024, 0.32],
+          [272325, 58448, 0.35],
+          [400450, 103291.75, 0.37]
+        ],
+        "headOfHousehold": [
+          [0, 0, 0],
+          [12075, 0, 0.10],
+          [20925, 885, 0.12],
+          [45800, 3870, 0.22],
+          [64925, 8077.50, 0.24],
+          [112950, 19603.50, 0.32],
+          [140175, 28315.50, 0.35],
+          [332375, 95585.50, 0.37]
+        ]
+      }
     }
   },
   "estimatedTax": {

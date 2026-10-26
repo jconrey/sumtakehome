@@ -11,20 +11,35 @@ export function roundHalfUp(v, places) {
   return Math.sign(v) * Math.floor(Math.abs(v) * factor * (1 + 1e-12) + 0.5) / factor;
 }
 
+/** Negative, blank or non-numeric input counts as zero (mirror of Units.NonNegative). */
+function nonNegative(v) {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+/** The Pub 15-T schedules for a Form W-4 whose Step 2 box is checked or not. */
+function schedulesFor(data, step2Checked) {
+  return step2Checked ? data.withholding.step2Checked : data.withholding.standard;
+}
+
 /** Tentative yearly amount from the annual table: C + D × (amount − A) for the row where amount ≥ A. */
-export function annualTableTax(data, status, adjusted) {
-  const rows = data.withholding.schedules[STATUS_KEYS[status] ?? 'single'];
+export function annualTableTax(data, status, adjusted, step2Checked = false) {
+  const rows = schedulesFor(data, step2Checked).schedules[STATUS_KEYS[status] ?? 'single'];
   const [atLeast, tentative, rate] = rows.filter((r) => adjusted >= r[0]).at(-1);
   return tentative + rate * (adjusted - atLeast);
 }
 
 /**
- * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold'}} input
+ * Form W-4 entries (W-2 only), as written on the form: step3, step4a and step4b are yearly, step4c is per pay period.
+ * @typedef {{step2?:boolean, step3?:number|string, step4a?:number|string, step4b?:number|string, step4c?:number|string}} W4
+ */
+
+/**
+ * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold', w4?:W4}} input
  * @param {object} data the year's merged tax data (TaxTables.ClientJson)
  */
 export function computePaycheck(input, data) {
-  const n = Number(input.pay);
-  const pay = Number.isFinite(n) && n > 0 ? n : 0;
+  const pay = nonNegative(input.pay);
   const periods = data.payPeriods[input.frequency] ?? data.payPeriods.weekly;
   const status = STATUS_KEYS[input.status] ?? 'single';
   const annual = pay * periods;
@@ -36,8 +51,16 @@ export function computePaycheck(input, data) {
   };
 
   if (input.type !== '1099') {
-    const adjusted = Math.max(0, annual - data.withholding.line1g[status]);
-    const incomeTax = roundHalfUp(annualTableTax(data, status, adjusted) / periods, 0);
+    const w4 = input.w4 ?? {};
+    const step2 = w4.step2 === true;
+    // Worksheet 1A lines 1c-1i: the Adjusted Annual Wage Amount.
+    const adjusted = Math.max(0, annual + nonNegative(w4.step4a)
+      - (nonNegative(w4.step4b) + schedulesFor(data, step2).line1g[status]));
+    // Lines 2a-2h, then 3a-3c: the tentative amount per period less the Step 3 credits per period.
+    const tentative = annualTableTax(data, status, adjusted, step2) / periods;
+    const afterCredits = Math.max(0, tentative - nonNegative(w4.step3) / periods);
+    // Lines 4a-4b: round the tax for the period (Pub 15-T "Rounding"), then add the extra the employee asked for.
+    const incomeTax = roundHalfUp(afterCredits, 0) + roundHalfUp(nonNegative(w4.step4c), 2);
     const socialSecurity = roundHalfUp(pay * data.socialSecurity.rate, 2);
     const medicare = roundHalfUp(pay * data.medicare.rate, 2);
     const totalTax = roundHalfUp(incomeTax + socialSecurity + medicare, 2);
@@ -51,7 +74,7 @@ export function computePaycheck(input, data) {
   const se = data.selfEmployment;
   const seBase = annual * se.netEarningsFactor;
   const seAnnual = Math.min(seBase, data.socialSecurity.wageBase) * se.socialSecurityRate + seBase * se.medicareRate;
-  const taxable = Math.max(0, annual - seAnnual * se.deductibleShare - data.withholding.line1g[status]);
+  const taxable = Math.max(0, annual - seAnnual * se.deductibleShare - data.withholding.standard.line1g[status]);
   const selfEmploymentTax = roundHalfUp(seAnnual / periods, 2);
   const incomeTaxEstimate = roundHalfUp(annualTableTax(data, status, taxable) / periods, 2);
   const setAside = roundHalfUp(selfEmploymentTax + incomeTaxEstimate, 2);

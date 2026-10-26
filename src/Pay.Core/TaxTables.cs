@@ -22,6 +22,14 @@ public enum PayFrequency
 /// <summary>One row of a Pub 15-T annual percentage-method table: at least A, withhold C plus D of the amount over A.</summary>
 public sealed record TaxRow(double AtLeast, double Tentative, double Rate);
 
+/// <summary>
+/// One set of Pub 15-T annual percentage-method tables: the Worksheet 1A line 1g amount and the rate schedules, for a
+/// Form W-4 whose Step 2 box is either checked or not.
+/// </summary>
+public sealed record WithholdingSchedules(
+    IReadOnlyDictionary<FilingStatus, double> Line1g,
+    IReadOnlyDictionary<FilingStatus, IReadOnlyList<TaxRow>> Schedules);
+
 /// <summary>A publication the tax data cites, from data/tax/&lt;year&gt;/sources.json.</summary>
 public sealed record TaxSource(string Title, string Url, string Publisher, DateOnly Retrieved);
 
@@ -37,8 +45,10 @@ public sealed class TaxTables
     /// <summary>The merged JSON the page inlines for paycheck.js.</summary>
     public string ClientJson { get; private init; } = "";
     public IReadOnlyDictionary<PayFrequency, int> PayPeriods { get; private init; } = null!;
-    public IReadOnlyDictionary<FilingStatus, double> Line1g { get; private init; } = null!;
-    public IReadOnlyDictionary<FilingStatus, IReadOnlyList<TaxRow>> Schedules { get; private init; } = null!;
+    /// <summary>STANDARD schedules: the Form W-4 Step 2 box is not checked.</summary>
+    public WithholdingSchedules Standard { get; private init; } = null!;
+    /// <summary>Form W-4, Step 2, Checkbox schedules: the box is checked (line 1g is zero).</summary>
+    public WithholdingSchedules Step2Checked { get; private init; } = null!;
     public double SocialSecurityRate { get; private init; }
     public double SocialSecurityWageBase { get; private init; }
     public double MedicareRate { get; private init; }
@@ -73,6 +83,11 @@ public sealed class TaxTables
             _ => "single",
         };
 
+        static WithholdingSchedules Schedules(JsonElement set) => new(
+            Enum.GetValues<FilingStatus>().ToDictionary(s => s, s => set.GetProperty("line1g").GetProperty(Key(s)).GetDouble()),
+            Enum.GetValues<FilingStatus>().ToDictionary(s => s, s => (IReadOnlyList<TaxRow>)set.GetProperty("schedules").GetProperty(Key(s))
+                .EnumerateArray().Select(r => new TaxRow(r[0].GetDouble(), r[1].GetDouble(), r[2].GetDouble())).ToList()));
+
         return new TaxTables
         {
             Year = root.GetProperty("taxYear").GetInt32(),
@@ -84,9 +99,8 @@ public sealed class TaxTables
                 [PayFrequency.Semimonthly] = periods.GetProperty("semimonthly").GetInt32(),
                 [PayFrequency.Monthly] = periods.GetProperty("monthly").GetInt32(),
             },
-            Line1g = Enum.GetValues<FilingStatus>().ToDictionary(s => s, s => w.GetProperty("line1g").GetProperty(Key(s)).GetDouble()),
-            Schedules = Enum.GetValues<FilingStatus>().ToDictionary(s => s, s => (IReadOnlyList<TaxRow>)w.GetProperty("schedules").GetProperty(Key(s))
-                .EnumerateArray().Select(r => new TaxRow(r[0].GetDouble(), r[1].GetDouble(), r[2].GetDouble())).ToList()),
+            Standard = Schedules(w.GetProperty("standard")),
+            Step2Checked = Schedules(w.GetProperty("step2Checked")),
             SocialSecurityRate = ss.GetProperty("rate").GetDouble(),
             SocialSecurityWageBase = ss.GetProperty("wageBase").GetDouble(),
             MedicareRate = med.GetProperty("rate").GetDouble(),
@@ -106,10 +120,12 @@ public sealed class TaxTables
         };
     }
 
+    public WithholdingSchedules For(bool step2Checked) => step2Checked ? Step2Checked : Standard;
+
     /// <summary>Tentative yearly amount from the annual table: C + D × (amount − A) for the row where amount ≥ A.</summary>
-    public double AnnualTableTax(FilingStatus status, double adjustedAnnual)
+    public double AnnualTableTax(FilingStatus status, double adjustedAnnual, bool step2Checked = false)
     {
-        var row = Schedules[status].Last(r => adjustedAnnual >= r.AtLeast);
+        var row = For(step2Checked).Schedules[status].Last(r => adjustedAnnual >= r.AtLeast);
         return row.Tentative + row.Rate * (adjustedAnnual - row.AtLeast);
     }
 }
