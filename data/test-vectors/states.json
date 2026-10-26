@@ -1,0 +1,53 @@
+{
+  "states": {
+    "FL": {
+      "method": "none",
+      "medianAnnual": 47880,
+      "medianHourly": 23.02,
+      "employment": 9929860,
+      "minimumWage": 15.0
+    },
+    "NH": {
+      "method": "none",
+      "medianAnnual": 55880,
+      "medianHourly": 26.87,
+      "employment": 683290,
+      "minimumWage": 7.25
+    },
+    "NV": {
+      "method": "none",
+      "medianAnnual": 47660,
+      "medianHourly": 22.91,
+      "employment": 1551540,
+      "minimumWage": 12.0
+    },
+    "SD": {
+      "method": "none",
+      "medianAnnual": 47080,
+      "medianHourly": 22.63,
+      "employment": 457380,
+      "minimumWage": 11.85
+    },
+    "TN": {
+      "method": "none",
+      "medianAnnual": 47380,
+      "medianHourly": 22.78,
+      "employment": 3278760,
+      "minimumWage": 7.25
+    },
+    "TX": {
+      "method": "none",
+      "medianAnnual": 48620,
+      "medianHourly": 23.38,
+      "employment": 14071160,
+      "minimumWage": 7.25
+    },
+    "WY": {
+      "method": "none",
+      "medianAnnual": 50270,
+      "medianHourly": 24.17,
+      "employment": 280740,
+      "minimumWage": 7.25
+    }
+  }
+}

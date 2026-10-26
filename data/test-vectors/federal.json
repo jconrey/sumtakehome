@@ -10326,6 +10326,165 @@
           }
         ]
       }
+    },
+    {
+      "name": "W-2 $16/hour, 45 hours, weekly single, Nevada",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "weekly",
+        "status": "single",
+        "state": "NV",
+        "hourly": {
+          "rate": "16",
+          "hoursPerWeek": "45"
+        }
+      },
+      "expected": {
+        "incomeTax": 49.0,
+        "socialSecurity": 47.12,
+        "medicare": 11.02,
+        "totalTax": 107.14,
+        "takeHome": 652.86,
+        "centsPerDollar": 14,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "grossPay": 760.0,
+        "overtimePay": 120.0,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 760.0,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 120.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 760.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 39520.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 30920.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2562.4,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 49.276923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 49.276923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 49.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 49.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 760.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 47.12,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 11.02,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "nv-constitution"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 107.14,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 652.86,
+            "source": null
+          }
+        ]
+      }
     }
   ]
 }

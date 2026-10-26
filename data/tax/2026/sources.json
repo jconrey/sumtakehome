@@ -79,6 +79,42 @@
       "url": "https://www.wyo.gov/about-wyoming",
       "publisher": "State of Wyoming",
       "retrieved": "2026-10-25"
+    },
+    "bls-oews-2025": {
+      "title": "May 2025 State Occupational Employment and Wage Estimates",
+      "url": "https://www.bls.gov/oes/2025/may/oessrcst.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "retrieved": "2026-10-25"
+    },
+    "dol-state-minimum-wage": {
+      "title": "State Minimum Wage Laws (updated July 1, 2026)",
+      "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "retrieved": "2026-10-25"
+    },
+    "fl-commerce-minimum-wage": {
+      "title": "Florida Minimum Wage",
+      "url": "https://floridajobs.org/florida-minimum-wage",
+      "publisher": "Florida Department of Commerce",
+      "retrieved": "2026-10-25"
+    },
+    "nv-constitution-minimum-wage": {
+      "title": "Constitution of the State of Nevada, Article 15, Section 16",
+      "url": "https://www.leg.state.nv.us/const/nvconst.html",
+      "publisher": "Nevada Legislature",
+      "retrieved": "2026-10-25"
+    },
+    "nv-nrs-608-018": {
+      "title": "NRS 608.018, Compensation for overtime",
+      "url": "https://www.leg.state.nv.us/nrs/NRS-608.html",
+      "publisher": "Nevada Legislature",
+      "retrieved": "2026-10-25"
+    },
+    "sd-dlr-minimum-wage": {
+      "title": "Minimum Wage",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
+      "publisher": "South Dakota Department of Labor and Regulation",
+      "retrieved": "2026-10-25"
     }
   }
 }

@@ -6,5 +6,18 @@
   "method": "none",
   "source": "fl-dor",
   "cite": "The State of Florida does not have a personal income tax.",
-  "programs": []
+  "programs": [],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "Florida, all occupations (00-0000), May 2025 (data.bls.gov/oes area 1200000)",
+    "medianAnnual": 47880,
+    "medianHourly": 23.02,
+    "employment": 9929860
+  },
+  "minimumWage": {
+    "source": "fl-commerce-minimum-wage",
+    "cite": "On September 30, 2026, Florida's minimum wage will increase to $15.00 per hour. The $15.00 per hour will be effective from September 30, 2026, to December 31, 2027.",
+    "hourly": 15.0,
+    "effective": "2026-09-30"
+  }
 }

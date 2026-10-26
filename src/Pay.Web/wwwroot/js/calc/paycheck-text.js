@@ -95,6 +95,7 @@ export function notes(type, frequency, hourly, r, data, state = null) {
   if (r.overWageBase) out.push(`Social Security stops once your pay for the year passes ${dollars(data.socialSecurity.wageBase)}; this estimate doesn't track pay so far this year.`);
   if (r.overAdditionalMedicare) out.push(`Above ${dollars(data.medicare.additionalThreshold)} for the year, employers also withhold ${percent(data.medicare.additionalRate)} Additional Medicare tax, which isn't included.`);
   if (hourly && (frequency === 'semimonthly' || frequency === 'monthly')) out.push("Hourly pay on a twice-a-month or monthly schedule is an average paycheck, since those periods don't hold whole weeks.");
+  if (hourly && state?.hourlyNote) out.push(state.hourlyNote.text);
   return out;
 }
 

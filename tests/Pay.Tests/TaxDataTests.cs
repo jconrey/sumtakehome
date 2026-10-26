@@ -124,6 +124,31 @@ public class TaxDataTests
     }
 
     [Fact]
+    public void Rejects_an_hourly_note_without_a_source()
+    {
+        var errors = CheckState("tx.json", """{ "taxYear": 2026, "code": "TX", "name": "Texas", "method": "none", "source": "p15", "hourlyNote": { "text": "x" } }""");
+        Assert.Contains(errors, e => e.Contains("hourlyNote needs text and a source"));
+    }
+
+    [Fact]
+    public void State_figures_match_the_independent_reference()
+    {
+        var tables = TaxTables.Load();
+        var path = Path.Combine(AppContext.BaseDirectory, "test-vectors", "states.json");
+        var reference = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!["states"]!.AsObject();
+        Assert.Equal(reference.Select(s => s.Key).Order(), tables.States.Keys.Order());
+        foreach (var (code, r) in reference)
+        {
+            var s = tables.States[code];
+            Assert.Equal((string)r!["method"]!, s.Method);
+            Assert.Equal((double)r["medianAnnual"]!, s.Wages!.MedianAnnual);
+            Assert.Equal((double)r["medianHourly"]!, s.Wages.MedianHourly);
+            Assert.Equal((double)r["employment"]!, s.Wages.Employment);
+            Assert.Equal((double)r["minimumWage"]!, s.MinimumWage!.Hourly);
+        }
+    }
+
+    [Fact]
     public void Load_puts_each_state_under_its_code()
     {
         var states = TaxData.Load(TaxTables.CurrentYear)["states"]!.AsObject();

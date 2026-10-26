@@ -93,6 +93,7 @@ public static class PaycheckText
         if (r.OverWageBase) notes.Add($"Social Security stops once your pay for the year passes {Dollars(t.SocialSecurityWageBase)}; this estimate doesn't track pay so far this year.");
         if (r.OverAdditionalMedicare) notes.Add($"Above {Dollars(t.AdditionalMedicareThreshold)} for the year, employers also withhold {Percent(t.AdditionalMedicareRate)} Additional Medicare tax, which isn't included.");
         if (hourly && f is PayFrequency.Semimonthly or PayFrequency.Monthly) notes.Add("Hourly pay on a twice-a-month or monthly schedule is an average paycheck, since those periods don't hold whole weeks.");
+        if (hourly && state?.HourlyNote is { } stateNote) notes.Add(stateNote.Text);
         return notes;
     }
 

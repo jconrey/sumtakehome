@@ -289,6 +289,49 @@
         "Local taxes, if any, aren't included.",
         "The qualified business income deduction, which can lower income tax, isn't included."
       ]
+    },
+    {
+      "federalCase": "W-2 $16/hour, 45 hours, weekly single, Nevada",
+      "hourly": true,
+      "state": "NV",
+      "primaryLabel": "Take-home pay",
+      "primary": "$652.86",
+      "answer": "From $760.00 a week, about $107.14 goes to taxes. You take home $652.86. Nevada has no state income tax.",
+      "shareOfPay": "Taxes take 14¢ of each dollar.",
+      "lines": [
+        [
+          "Gross pay",
+          "$760.00"
+        ],
+        [
+          "Overtime, included above",
+          "$120.00"
+        ],
+        [
+          "Federal income tax",
+          "$49.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$47.12"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$11.02"
+        ],
+        [
+          "Nevada income tax",
+          "$0.00"
+        ],
+        [
+          "Take-home pay",
+          "$652.86"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included.",
+        "Nevada also requires overtime after 8 hours in a workday for employees paid less than 1½ times its minimum wage, which this weekly estimate doesn't include."
+      ]
     }
   ]
 }

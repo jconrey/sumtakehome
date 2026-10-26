@@ -12,5 +12,17 @@
       "text": "New Hampshire's Interest and Dividends Tax, which never applied to wages, was repealed for taxable periods beginning after December 31, 2024.",
       "source": "nh-dra"
     }
-  ]
+  ],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "New Hampshire, all occupations (00-0000), May 2025 (data.bls.gov/oes area 3300000)",
+    "medianAnnual": 55880,
+    "medianHourly": 26.87,
+    "employment": 683290
+  },
+  "minimumWage": {
+    "source": "dol-state-minimum-wage",
+    "cite": "New Hampshire: basic minimum rate $7.25 per hour; the New Hampshire minimum wage equals the federal minimum wage when set below the federal rate.",
+    "hourly": 7.25
+  }
 }

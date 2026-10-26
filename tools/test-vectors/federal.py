@@ -341,6 +341,7 @@ CASES = [
     ("W-2 $1,000 weekly head of household, South Dakota", case("w2", "1000", status="headOfHousehold", state="SD")),
     ("W-2 $5,000 monthly married, Tennessee", case("w2", "5000", "monthly", "married", state="TN")),
     ("1099 $80,000 a year, monthly single, Wyoming", case("1099", "", "monthly", annual="80000", state="WY")),
+    ("W-2 $16/hour, 45 hours, weekly single, Nevada", case("w2", "", hourly={"rate": "16", "hoursPerWeek": "45"}, state="NV")),
 ]
 
 

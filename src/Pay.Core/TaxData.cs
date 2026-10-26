@@ -185,6 +185,11 @@ public static class TaxData
         {
             errors.Add($"{path}: names no source");
         }
+        if (root["hourlyNote"] is { } hourlyNote
+            && (string.IsNullOrWhiteSpace(Text(hourlyNote["text"])) || hourlyNote["source"] is null))
+        {
+            errors.Add($"{path}: hourlyNote needs text and a source");
+        }
         if (root["notes"] is JsonArray notes)
         {
             for (var i = 0; i < notes.Count; i++)
