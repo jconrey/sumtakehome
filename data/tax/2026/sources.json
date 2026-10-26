@@ -37,6 +37,48 @@
       "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
       "publisher": "Internal Revenue Service",
       "retrieved": "2026-10-25"
+    },
+    "tx-comptroller": {
+      "title": "Texas Is Open for Small Business (Fiscal Notes, 2025)",
+      "url": "https://comptroller.texas.gov/economy/fiscal-notes/industry/2025/small-biz-info/",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "retrieved": "2026-10-25"
+    },
+    "fl-dor": {
+      "title": "Report Tax Violations",
+      "url": "https://floridarevenue.com/taxes/compliance/Pages/violations.aspx",
+      "publisher": "Florida Department of Revenue",
+      "retrieved": "2026-10-25"
+    },
+    "nv-constitution": {
+      "title": "Constitution of the State of Nevada, Article 10, Section 1, subsection 9",
+      "url": "https://www.leg.state.nv.us/const/nvconst.html",
+      "publisher": "Nevada Legislature",
+      "retrieved": "2026-10-25"
+    },
+    "nh-dra": {
+      "title": "Interest & Dividends Tax",
+      "url": "https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax",
+      "publisher": "New Hampshire Department of Revenue Administration",
+      "retrieved": "2026-10-25"
+    },
+    "sd-dor": {
+      "title": "Taxes (individuals)",
+      "url": "https://dor.sd.gov/individuals/taxes/",
+      "publisher": "South Dakota Department of Revenue",
+      "retrieved": "2026-10-25"
+    },
+    "tn-dor": {
+      "title": "GEN-34 - Income Tax Withholding",
+      "url": "https://revenue.support.tn.gov/hc/en-us/articles/360057595051-GEN-34-Income-Tax-Withholding",
+      "publisher": "Tennessee Department of Revenue",
+      "retrieved": "2026-10-25"
+    },
+    "wy-about": {
+      "title": "About Wyoming",
+      "url": "https://www.wyo.gov/about-wyoming",
+      "publisher": "State of Wyoming",
+      "retrieved": "2026-10-25"
     }
   }
 }

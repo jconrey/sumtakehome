@@ -37,6 +37,18 @@ export function annualTableTax(data, status, adjusted, step2Checked = false) {
 /** One step of "Show the math": id (labels live in TraceLabels.json), amount, and its source key or null. */
 const step = (id, amount, source = null) => ({ id, amount, source });
 
+/**
+ * The state's income tax for the period, as a trace step citing the state's source; null with no state. Method "none"
+ * is zero. Mirror of PaycheckTaxCalculator.StateTax.
+ */
+function stateTax(input, data) {
+  if (input.state == null) return null;
+  const rules = data.states?.[input.state];
+  if (!rules) throw new Error(`No ${data.taxYear} tax data for state ${input.state}.`);
+  if (rules.method === 'none') return step('state.incomeTax', 0, rules.source);
+  throw new Error(`State method ${rules.method} (${input.state}) isn't built yet.`);
+}
+
 /** Worksheet 1A lines 2b-2g as trace steps: the row's A, C and D, and C + D × (amount − A). */
 function tableSteps(prefix, [atLeast, tentative, rate], adjusted) {
   return [
@@ -81,7 +93,8 @@ function grossPay(input, periods, data) {
 /**
  * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold', w4?:W4, pretax?:Pretax, hourly?:{rate:number|string, hoursPerWeek:number|string}}} input
  *   hourly replaces pay: an hourly rate and the hours in a typical week. annualPay (number|string) replaces pay with
- *   pay for the year, divided by the pay periods; hourly wins if both are given.
+ *   pay for the year, divided by the pay periods; hourly wins if both are given. state ('TX') adds that state's
+ *   income tax.
  * @param {object} data the year's merged tax data (TaxTables.ClientJson)
  */
 export function computePaycheck(input, data) {
@@ -92,11 +105,14 @@ export function computePaycheck(input, data) {
   const base = {
     grossPay: pay, overtimePay,
     incomeTax: null, socialSecurity: null, medicare: null, totalTax: null, centsPerDollar: null, pretaxDeductions: null,
+    stateIncomeTax: null,
     selfEmploymentTax: null, incomeTaxEstimate: null, setAside: null, setAsidePercent: null,
     overWageBase: annual > data.socialSecurity.wageBase,
     overAdditionalMedicare: annual > data.medicare.additionalThreshold,
   };
   const trace = [step('gross.pay', pay)];
+  const state = stateTax(input, data);
+  if (state) base.stateIncomeTax = state.amount;
   if (overtimePay != null) trace.push(step('gross.overtime', overtimePay, 'dol-overtime'));
 
   if (input.type !== '1099') {
@@ -122,7 +138,7 @@ export function computePaycheck(input, data) {
     const incomeTax = roundHalfUp(afterCredits, 0) + roundHalfUp(nonNegative(w4.step4c), 2);
     const socialSecurity = roundHalfUp(ficaWages * data.socialSecurity.rate, 2);
     const medicare = roundHalfUp(ficaWages * data.medicare.rate, 2);
-    const totalTax = roundHalfUp(incomeTax + socialSecurity + medicare, 2);
+    const totalTax = roundHalfUp(incomeTax + socialSecurity + medicare + (state?.amount ?? 0), 2);
     const takeHome = roundHalfUp(pay - deducted - totalTax, 2);
     trace.push(
       step('pretax.deductions', deducted),
@@ -142,6 +158,7 @@ export function computePaycheck(input, data) {
       step('fica.wages', ficaWages, 'p15'),
       step('fica.socialSecurity', socialSecurity, 'p15'),
       step('fica.medicare', medicare, 'p15'),
+      ...(state ? [state] : []),
       step('total.taxes', totalTax),
       step('total.takeHome', takeHome),
     );
@@ -160,7 +177,7 @@ export function computePaycheck(input, data) {
   const taxable = Math.max(0, annual - seAnnual * se.deductibleShare - data.withholding.standard.line1g[status]);
   const selfEmploymentTax = roundHalfUp(seAnnual / periods, 2);
   const incomeTaxEstimate = roundHalfUp(annualTableTax(data, status, taxable) / periods, 2);
-  const setAside = roundHalfUp(selfEmploymentTax + incomeTaxEstimate, 2);
+  const setAside = roundHalfUp(selfEmploymentTax + incomeTaxEstimate + (state?.amount ?? 0), 2);
   const takeHome = roundHalfUp(pay - setAside, 2);
   trace.push(
     step('se.annualNet', annual, 'tc554'),
@@ -174,6 +191,7 @@ export function computePaycheck(input, data) {
     step('income.adjustedAnnual', taxable, 'p15t'),
     ...tableSteps('income', tableRow(data, status, taxable), taxable),
     step('income.perPeriod', incomeTaxEstimate, 'p15t'),
+    ...(state ? [state] : []),
     step('total.setAside', setAside),
     step('total.takeHome', takeHome),
   );

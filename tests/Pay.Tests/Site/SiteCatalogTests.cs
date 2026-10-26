@@ -39,6 +39,30 @@ public partial class SiteCatalogTests
     }
 
     [Fact]
+    public void Every_state_page_names_its_state_and_live_ones_have_tax_data()
+    {
+        var tables = Pay.Core.TaxTables.Load();
+        foreach (var calc in SiteCatalog.InGroup("states"))
+        {
+            Assert.NotNull(calc.StateCode);
+            if (!calc.IsLive) continue;
+            Assert.True(tables.States.TryGetValue(calc.StateCode!, out var state), $"{calc.Url} is live but {calc.StateCode} has no tax data");
+            Assert.Equal(calc.Name, $"{state!.Name} paycheck calculator");
+        }
+    }
+
+    [Fact]
+    public void State_page_descriptions_fit_in_search_results()
+    {
+        var tables = Pay.Core.TaxTables.Load();
+        foreach (var state in tables.States.Values)
+        {
+            var description = Pay.Web.Pages.StateModel.Description(state, tables.Year);
+            Assert.True(description.Length < 160, $"{state.Code}: {description.Length} characters");
+        }
+    }
+
+    [Fact]
     public void Planned_pages_stay_out_of_the_sitemap()
     {
         var paths = SiteCatalog.LivePaths(SiteCatalog.Calculators.Select(c => c with { IsLive = false }).ToList()).ToList();

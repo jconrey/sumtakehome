@@ -1,0 +1,10 @@
+{
+  "_comment": "Texas paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "TX",
+  "name": "Texas",
+  "method": "none",
+  "source": "tx-comptroller",
+  "cite": "Texas has no state income tax.",
+  "programs": []
+}

@@ -48,9 +48,10 @@ public sealed record HourlyPay(double Rate, double HoursPerWeek);
 /// <param name="Hourly">Hourly rate and hours per week, in place of <paramref name="Pay"/>. Null means salaried.</param>
 /// <param name="AnnualPay">Pay for the year, in place of <paramref name="Pay"/> (when not hourly): divided by the pay
 /// periods and rounded to the cent.</param>
+/// <param name="State">State code ("TX") to add that state's income tax; null for federal only.</param>
 public sealed record PaycheckInput(
     WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null, PretaxDeductions? Pretax = null,
-    HourlyPay? Hourly = null, double? AnnualPay = null);
+    HourlyPay? Hourly = null, double? AnnualPay = null, string? State = null);
 
 /// <summary>
 /// One step of the math, for "Show the math": a stable id (the page looks up its label and formula in
@@ -61,7 +62,8 @@ public sealed record TraceStep(string Id, double Amount, string? Source);
 
 /// <summary>
 /// Per pay period. GrossPay is the pay entered, or the hourly pay worked out; OvertimePay is its overtime part (hourly
-/// employees only). W-2 fills IncomeTax, SocialSecurity, Medicare, TotalTax, CentsPerDollar and PretaxDeductions (the
+/// employees only). StateIncomeTax is filled when a state is given (both worker types) and is part of TotalTax or
+/// SetAside. W-2 fills IncomeTax, SocialSecurity, Medicare, TotalTax, CentsPerDollar and PretaxDeductions (the
 /// deductions taken, capped at the pay); 1099 fills SelfEmploymentTax, IncomeTaxEstimate, SetAside and SetAsidePercent.
 /// TakeHome is pay minus deductions and taxes (W-2) or minus the set-aside (1099). The notes flag yearly Social Security
 /// and Medicare wages over the wage base or the Additional Medicare threshold, which per-paycheck math can't follow
@@ -76,6 +78,7 @@ public sealed record PaycheckResult(
     double? TotalTax,
     int? CentsPerDollar,
     double? PretaxDeductions,
+    double? StateIncomeTax,
     double? SelfEmploymentTax,
     double? IncomeTaxEstimate,
     double? SetAside,
@@ -105,6 +108,7 @@ public static class PaycheckTaxCalculator
         var overBase = annual > t.SocialSecurityWageBase;
         var overAdditional = annual > t.AdditionalMedicareThreshold;
         var trace = new List<TraceStep> { new("gross.pay", pay, null) };
+        var state = StateTax(input, t);
         if (overtimePay is { } ot)
         {
             trace.Add(new("gross.overtime", ot, "dol-overtime"));
@@ -139,7 +143,7 @@ public static class PaycheckTaxCalculator
             var incomeTax = RoundHalfUp(afterCredits, 0) + RoundHalfUp(Units.NonNegative(w4.Step4cExtra), 2);
             var ss = RoundHalfUp(ficaWages * t.SocialSecurityRate, 2);
             var medicare = RoundHalfUp(ficaWages * t.MedicareRate, 2);
-            var total = RoundHalfUp(incomeTax + ss + medicare, 2);
+            var total = RoundHalfUp(incomeTax + ss + medicare + (state?.Amount ?? 0), 2);
             int? cents = pay > 0 ? (int)RoundHalfUp(total / pay * 100, 0) : null;
             var takeHome = RoundHalfUp(pay - deducted - total, 2);
             trace.AddRange(
@@ -161,10 +165,11 @@ public static class PaycheckTaxCalculator
                 new("fica.wages", ficaWages, "p15"),
                 new("fica.socialSecurity", ss, "p15"),
                 new("fica.medicare", medicare, "p15"),
+                .. state is { } st ? [st] : Array.Empty<TraceStep>(),
                 new("total.taxes", total, null),
                 new("total.takeHome", takeHome, null),
             ]);
-            return new PaycheckResult(pay, overtimePay, incomeTax, ss, medicare, total, cents, RoundHalfUp(deducted, 2), null, null, null, null,
+            return new PaycheckResult(pay, overtimePay, incomeTax, ss, medicare, total, cents, RoundHalfUp(deducted, 2), state?.Amount, null, null, null, null,
                 takeHome, overBase, overAdditional, trace);
         }
 
@@ -174,7 +179,7 @@ public static class PaycheckTaxCalculator
         var taxable = Math.Max(0, annual - seAnnual * t.SelfEmploymentDeductibleShare - t.Standard.Line1g[input.Status]);
         var se = RoundHalfUp(seAnnual / periods, 2);
         var income = RoundHalfUp(t.AnnualTableTax(input.Status, taxable) / periods, 2);
-        var aside = RoundHalfUp(se + income, 2);
+        var aside = RoundHalfUp(se + income + (state?.Amount ?? 0), 2);
         double? percent = pay > 0 ? aside / pay * 100 : null;
         var contractorTakeHome = RoundHalfUp(pay - aside, 2);
         trace.AddRange(
@@ -190,11 +195,27 @@ public static class PaycheckTaxCalculator
             new("income.adjustedAnnual", taxable, "p15t"),
             .. TableSteps("income", t.Row(input.Status, taxable), taxable),
             new("income.perPeriod", income, "p15t"),
+            .. state is { } st1099 ? [st1099] : Array.Empty<TraceStep>(),
             new("total.setAside", aside, null),
             new("total.takeHome", contractorTakeHome, null),
         ]);
-        return new PaycheckResult(pay, overtimePay, null, null, null, null, null, null, se, income, aside, percent,
+        return new PaycheckResult(pay, overtimePay, null, null, null, null, null, null, state?.Amount, se, income, aside, percent,
             contractorTakeHome, overBase, overAdditional, trace);
+    }
+
+    /// <summary>
+    /// The state's income tax for the period, as a trace step citing the state's source; null with no state. Method
+    /// "none" is zero. Other methods arrive with the states that use them.
+    /// </summary>
+    private static TraceStep? StateTax(PaycheckInput input, TaxTables t)
+    {
+        if (input.State is not { } code) return null;
+        if (!t.States.TryGetValue(code, out var rules)) throw new ArgumentException($"No {t.Year} tax data for state {code}.", nameof(input));
+        return rules.Method switch
+        {
+            "none" => new TraceStep("state.incomeTax", 0, rules.Source),
+            _ => throw new NotSupportedException($"State method {rules.Method} ({code}) isn't built yet."),
+        };
     }
 
     /// <summary>Worksheet 1A lines 2b-2g as trace steps: the row's A, C and D, and C + D × (amount − A).</summary>

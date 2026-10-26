@@ -4,7 +4,8 @@ namespace Pay.Web.Site;
 public sealed record Group(string Slug, string Name, string Blurb);
 
 /// <param name="IsLive">False until the page is built. Planned pages show as "coming soon" and are left out of the sitemap.</param>
-public sealed record CalculatorPage(string GroupSlug, string Slug, string Name, string Summary, bool IsLive)
+/// <param name="StateCode">For a state page, the state's code in the tax data ("TX").</param>
+public sealed record CalculatorPage(string GroupSlug, string Slug, string Name, string Summary, bool IsLive, string? StateCode = null)
 {
     /// <summary>Flat URLs: /texas-paycheck-calculator, /overtime-calculator.</summary>
     public string Url => "/" + Slug;
@@ -29,15 +30,15 @@ public static class SiteCatalog
     public static readonly IReadOnlyList<CalculatorPage> Calculators =
     [
         // Phase 1: the nine states with no state income tax on wages (docs: Architecture & Tax-Data Model).
-        new("states", "alaska-paycheck-calculator", "Alaska paycheck calculator", "Alaska take-home pay: no state income tax.", IsLive: false),
-        new("states", "florida-paycheck-calculator", "Florida paycheck calculator", "Florida take-home pay: no state income tax.", IsLive: false),
-        new("states", "nevada-paycheck-calculator", "Nevada paycheck calculator", "Nevada take-home pay: no state income tax.", IsLive: false),
-        new("states", "new-hampshire-paycheck-calculator", "New Hampshire paycheck calculator", "New Hampshire take-home pay: no state tax on wages.", IsLive: false),
-        new("states", "south-dakota-paycheck-calculator", "South Dakota paycheck calculator", "South Dakota take-home pay: no state income tax.", IsLive: false),
-        new("states", "tennessee-paycheck-calculator", "Tennessee paycheck calculator", "Tennessee take-home pay: no state income tax.", IsLive: false),
-        new("states", "texas-paycheck-calculator", "Texas paycheck calculator", "Texas take-home pay: no state income tax.", IsLive: false),
-        new("states", "washington-paycheck-calculator", "Washington paycheck calculator", "Washington take-home pay: no state income tax, with paid leave premiums.", IsLive: false),
-        new("states", "wyoming-paycheck-calculator", "Wyoming paycheck calculator", "Wyoming take-home pay: no state income tax.", IsLive: false),
+        new("states", "alaska-paycheck-calculator", "Alaska paycheck calculator", "Alaska take-home pay: no state income tax.", IsLive: false, StateCode: "AK"),
+        new("states", "florida-paycheck-calculator", "Florida paycheck calculator", "Florida take-home pay: no state income tax.", IsLive: true, StateCode: "FL"),
+        new("states", "nevada-paycheck-calculator", "Nevada paycheck calculator", "Nevada take-home pay: no state income tax.", IsLive: true, StateCode: "NV"),
+        new("states", "new-hampshire-paycheck-calculator", "New Hampshire paycheck calculator", "New Hampshire take-home pay: no state tax on wages.", IsLive: true, StateCode: "NH"),
+        new("states", "south-dakota-paycheck-calculator", "South Dakota paycheck calculator", "South Dakota take-home pay: no state income tax.", IsLive: true, StateCode: "SD"),
+        new("states", "tennessee-paycheck-calculator", "Tennessee paycheck calculator", "Tennessee take-home pay: no state income tax.", IsLive: true, StateCode: "TN"),
+        new("states", "texas-paycheck-calculator", "Texas paycheck calculator", "Texas take-home pay: no state income tax.", IsLive: true, StateCode: "TX"),
+        new("states", "washington-paycheck-calculator", "Washington paycheck calculator", "Washington take-home pay: no state income tax, with paid leave premiums.", IsLive: false, StateCode: "WA"),
+        new("states", "wyoming-paycheck-calculator", "Wyoming paycheck calculator", "Wyoming take-home pay: no state income tax.", IsLive: true, StateCode: "WY"),
 
         new("tools", "salary-to-hourly-calculator", "Salary to hourly calculator", "Hourly rate from a yearly salary, and salary from an hourly rate.", IsLive: false),
         new("tools", "overtime-calculator", "Overtime calculator", "Overtime pay at time and a half or double time, by week.", IsLive: false),

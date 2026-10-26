@@ -17,12 +17,13 @@ for (const c of vectors.cases) {
     const { input } = federal.cases.find((f) => f.name === c.federalCase);
     const r = computePaycheck(input, data);
     const type = input.type === '1099' ? '1099' : 'w2';
+    const state = c.state ? data.states[c.state] : null;
     assert.equal(text.primaryLabel(type), c.primaryLabel);
     assert.equal(text.primaryText(type, r), c.primary);
-    assert.equal(text.answerText(type, input.frequency, r), c.answer);
-    assert.equal(text.shareOfPayText(type, r), c.shareOfPay);
-    assert.deepEqual(text.lines(type, r, data), c.lines);
-    assert.deepEqual(text.notes(type, input.frequency, c.hourly, r, data), c.notes);
+    assert.equal(text.answerText(type, input.frequency, r, state), c.answer);
+    assert.equal(text.shareOfPayText(type, r, state), c.shareOfPay);
+    assert.deepEqual(text.lines(type, r, data, state), c.lines);
+    assert.deepEqual(text.notes(type, input.frequency, c.hourly, r, data, state), c.notes);
     assert.equal(text.mathRows(r, labels).length, r.trace.length);
   });
 }

@@ -1,0 +1,10 @@
+{
+  "_comment": "Florida paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "FL",
+  "name": "Florida",
+  "method": "none",
+  "source": "fl-dor",
+  "cite": "The State of Florida does not have a personal income tax.",
+  "programs": []
+}

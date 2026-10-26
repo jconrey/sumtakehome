@@ -1,0 +1,142 @@
+@page "/{state}-paycheck-calculator"
+@model Pay.Web.Pages.StateModel
+@using System.Text.Json
+@using Pay.Core
+@using static Pay.Web.Site.NumberText
+@{
+    var t = Model.Tables;
+    var st = Model.State!;
+    var name = st.Name;
+    var year = t.Year;
+    var page = Model.PageInfo;
+    var stateSource = t.Sources[st.Source];
+    ViewData["Title"] = StateModel.Title(st, year);
+    ViewData["Description"] = StateModel.Description(st, year);
+
+    // Worked examples, computed by the engine with this state: $60,000 a year paid every two weeks, single.
+    const double ExSalary = 60000;
+    var ex = Model.Example(new PaycheckInput(WorkerType.W2, 0, PayFrequency.Biweekly, FilingStatus.Single, AnnualPay: ExSalary));
+    double Ex(string id) => ex.Trace.Single(s => s.Id == id).Amount;
+    var exPeriods = t.PayPeriods[PayFrequency.Biweekly];
+    var exHourly = Model.Example(new PaycheckInput(WorkerType.W2, 0, PayFrequency.Weekly, FilingStatus.Single, Hourly: new HourlyPay(20, 45)));
+    var ex1099 = Model.Example(new PaycheckInput(WorkerType.Contractor1099, 0, PayFrequency.Biweekly, FilingStatus.Single, AnnualPay: ExSalary));
+    var noteSources = st.Notes.Select(n => n.Source);
+    var sourcesUsed = new[] { st.Source }.Concat(noteSources).Concat(["p15t", "p15", "p15b", "tc554", "dol-overtime", "estimated"])
+        .Distinct().Where(t.Sources.ContainsKey).Select(k => t.Sources[k]);
+    var otherStates = SiteCatalog.InGroup("states").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>@name</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>@name paycheck calculator</h1>
+    <p class="promise">Enter your salary or hourly pay to see your @name take-home pay after federal income tax, Social Security and Medicare@(st.Method == "none" ? $". {name} has no state income tax" : $" and {name} taxes"). @year figures, with the math shown.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<partial name="_PaycheckCalculator" model="Model" />
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How this state taxes a paycheck, generated from its data file, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How @name taxes your paycheck</h2>
+    @if (st.Method == "none")
+    {
+        <p>@name doesn't tax wages, so nothing is withheld from your paycheck for state income tax: “@st.Cite” (<a href="@stateSource.Url">@stateSource.Title</a>, @stateSource.Publisher)</p>
+    }
+    @foreach (var note in st.Notes)
+    {
+        <p>@note.Text (<a href="@t.Sources[note.Source].Url">@t.Sources[note.Source].Publisher</a>)</p>
+    }
+    <p>Federal taxes come out the same as in any state: income tax figured from your W-4 with the IRS's percentage method in <a href="@t.Sources["p15t"].Url">Publication 15-T</a>, Social Security at @Percent(t.SocialSecurityRate) and Medicare at @Percent(t.MedicareRate). Pre-tax deductions come out first: a 401(k) lowers income tax but not Social Security and Medicare, while an HSA and health premiums through a cafeteria plan lower all three.</p>
+    <div class="worked-example">
+        <h3>Example: @Dollars(ExSalary) a year in @name, paid every two weeks, single</h3>
+        <ol class="formula">
+            <li>Each paycheck: @Dollars(ExSalary) ÷ @exPeriods = @Money(ex.GrossPay)</li>
+            <li>Federal income tax: @Money(Ex("federal.adjustedAnnual")) adjusted annual wage in the IRS table gives @Money(Ex("federal.annualTentative")) for the year, ÷ @exPeriods = @Money(Ex("federal.tentative")), rounded to <strong>@Money(ex.IncomeTax!.Value)</strong></li>
+            <li>Social Security: @Money(ex.GrossPay) × @Percent(t.SocialSecurityRate) = @Money(ex.SocialSecurity!.Value). Medicare: @Money(ex.GrossPay) × @Percent(t.MedicareRate) = @Money(ex.Medicare!.Value)</li>
+            <li>@name income tax: @Money(ex.StateIncomeTax ?? 0)</li>
+        </ol>
+        <p><strong>@Money(ex.TotalTax!.Value) in taxes, so you take home @Money(ex.TakeHome) a paycheck, or about @Dollars(ex.TakeHome * exPeriods) a year.</strong></p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources, tax year and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Tax year @year. Figures last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>Does @name have a state income tax?</h3>
+    @if (st.Method == "none")
+    {
+        <p>Not on wages: “@st.Cite” (<a href="@stateSource.Url">@stateSource.Title</a>, @stateSource.Publisher). Your employer withholds only federal taxes, so your @name paycheck is your pay minus federal income tax, Social Security, Medicare and any deductions you've chosen.</p>
+    }
+
+    <h3>How much is @Dollars(ExSalary) a year after taxes in @name?</h3>
+    <p>Paid every two weeks and filing single with a W-4 that has no changes, about @Money(ex.TakeHome) a paycheck, or about @Dollars(ex.TakeHome * exPeriods) a year. That's @Money(ex.TotalTax!.Value) of each paycheck in taxes: @Money(ex.IncomeTax!.Value) federal income tax, @Money(ex.SocialSecurity!.Value) Social Security and @Money(ex.Medicare!.Value) Medicare.</p>
+
+    <h3>Is overtime taxed in @name?</h3>
+    <p>Federal taxes apply to overtime like the rest of your pay@(st.Method == "none" ? $", and {name} has no state income tax on it" : ""). At $20 an hour for 45 hours a week, an employee earns @Money(exHourly.GrossPay) a week, including @Money(exHourly.OvertimePay!.Value) of overtime, and takes home @Money(exHourly.TakeHome). The new federal deductions for qualified overtime and tips lower withholding only if you enter them in Step 4(b) of a new <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4</a>.</p>
+
+    <h3>What if I'm paid on a 1099 in @name?</h3>
+    <p>Nothing is withheld, so you pay self-employment tax and federal income tax yourself@(st.Method == "none" ? $", with no {name} income tax on top" : ""). On @Dollars(ExSalary) a year, setting aside about @Format(ex1099.SetAsidePercent!.Value, 1)% of each payment covers it. The IRS expects <a href="@t.Sources["estimated"].Url">estimated payments</a> during the year if you'll owe @Dollars(t.EstimatedTaxThreshold) or more.</p>
+
+    <h3>Is biweekly the same as twice a month?</h3>
+    <p>No. Every two weeks is @t.PayPeriods[PayFrequency.Biweekly] paychecks a year; twice a month is @t.PayPeriods[PayFrequency.Semimonthly]. The same salary gives a slightly smaller biweekly paycheck, so pick the one on your pay stub.</p>
+
+    <h3>Why is my paycheck different from this estimate?</h3>
+    <p>Most often it's deductions you haven't entered, such as insurance or a retirement plan, or local taxes, which this page doesn't include. Social Security also stops for the year once your pay passes @Dollars(t.SocialSecurityWageBase), which a single paycheck can't see. To check your W-4, use the IRS's <a href="https://www.irs.gov/individuals/tax-withholding-estimator">Tax Withholding Estimator</a>.</p>
+</section>
+
+@* 8. Other states and the national calculator *@
+<partial name="_RelatedCalculators" model="@otherStates" />
+<p><a href="/">National paycheck calculator</a> (federal taxes only)</p>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/paycheck-page.js" asp-append-version="true"></script>
+}

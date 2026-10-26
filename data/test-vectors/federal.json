@@ -17,6 +17,7 @@
         "takeHome": 0.0,
         "centsPerDollar": null,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -160,6 +161,7 @@
         "takeHome": 0.0,
         "centsPerDollar": null,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -303,6 +305,7 @@
         "takeHome": 524.1,
         "centsPerDollar": 13,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -446,6 +449,7 @@
         "takeHome": 604.45,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -589,6 +593,7 @@
         "takeHome": 845.5,
         "centsPerDollar": 15,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -732,6 +737,7 @@
         "takeHome": 1006.2,
         "centsPerDollar": 16,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -875,6 +881,7 @@
         "takeHome": 554.1,
         "centsPerDollar": 8,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -1018,6 +1025,7 @@
         "takeHome": 638.45,
         "centsPerDollar": 9,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -1161,6 +1169,7 @@
         "takeHome": 885.5,
         "centsPerDollar": 11,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -1304,6 +1313,7 @@
         "takeHome": 1048.2,
         "centsPerDollar": 13,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -1447,6 +1457,7 @@
         "takeHome": 540.1,
         "centsPerDollar": 10,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -1590,6 +1601,7 @@
         "takeHome": 622.45,
         "centsPerDollar": 11,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -1733,6 +1745,7 @@
         "takeHome": 866.5,
         "centsPerDollar": 13,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -1876,6 +1889,7 @@
         "takeHome": 1027.2,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -2019,6 +2033,7 @@
         "takeHome": 1289.25,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -2162,6 +2177,7 @@
         "takeHome": 2190.75,
         "centsPerDollar": 12,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -2305,6 +2321,7 @@
         "takeHome": 4288.5,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -2448,6 +2465,7 @@
         "takeHome": 2951.0,
         "centsPerDollar": 26,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -2591,6 +2609,7 @@
         "takeHome": 37377.0,
         "centsPerDollar": 38,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -2734,6 +2753,7 @@
         "takeHome": 564.95,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 98.91,
         "incomeTaxEstimate": 36.14,
         "setAside": 135.05,
@@ -2847,6 +2867,7 @@
         "takeHome": 827.69,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 141.3,
         "incomeTaxEstimate": 31.01,
         "setAside": 172.31,
@@ -2960,6 +2981,7 @@
         "takeHome": 257.61,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 42.39,
         "incomeTaxEstimate": 0.0,
         "setAside": 42.39,
@@ -3073,6 +3095,7 @@
         "takeHome": 3469.8,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 573.87,
         "incomeTaxEstimate": 956.33,
         "setAside": 1530.2,
@@ -3186,6 +3209,7 @@
         "takeHome": 0.0,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 0.0,
         "incomeTaxEstimate": 0.0,
         "setAside": 0.0,
@@ -3302,6 +3326,7 @@
         "takeHome": 788.5,
         "centsPerDollar": 21,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -3448,6 +3473,7 @@
         "takeHome": 604.45,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -3594,6 +3620,7 @@
         "takeHome": 963.2,
         "centsPerDollar": 20,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -3740,6 +3767,7 @@
         "takeHome": 6929.25,
         "centsPerDollar": 27,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -3886,6 +3914,7 @@
         "takeHome": 887.5,
         "centsPerDollar": 11,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -4032,6 +4061,7 @@
         "takeHome": 2200.4,
         "centsPerDollar": 8,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -4178,6 +4208,7 @@
         "takeHome": 646.45,
         "centsPerDollar": 8,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -4324,6 +4355,7 @@
         "takeHome": 753.15,
         "centsPerDollar": 16,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -4470,6 +4502,7 @@
         "takeHome": 937.85,
         "centsPerDollar": 15,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -4616,6 +4649,7 @@
         "takeHome": 1345.25,
         "centsPerDollar": 10,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -4762,6 +4796,7 @@
         "takeHome": 461.75,
         "centsPerDollar": 8,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -4908,6 +4943,7 @@
         "takeHome": 825.5,
         "centsPerDollar": 17,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -5055,6 +5091,7 @@
         "takeHome": 634.11,
         "centsPerDollar": 9,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -5205,6 +5242,7 @@
         "takeHome": 2436.5,
         "centsPerDollar": 19,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -5355,6 +5393,7 @@
         "takeHome": 845.5,
         "centsPerDollar": 15,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -5503,6 +5542,7 @@
         "takeHome": 789.1,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 141.3,
         "incomeTaxEstimate": 69.6,
         "setAside": 210.9,
@@ -5619,6 +5659,7 @@
         "takeHome": 757.5,
         "centsPerDollar": 14,
         "pretaxDeductions": 100.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -5765,6 +5806,7 @@
         "takeHome": 805.32,
         "centsPerDollar": 14,
         "pretaxDeductions": 50.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -5911,6 +5953,7 @@
         "takeHome": 813.56,
         "centsPerDollar": 15,
         "pretaxDeductions": 40.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -6059,6 +6102,7 @@
         "takeHome": 1897.2,
         "centsPerDollar": 10,
         "pretaxDeductions": 345.5,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -6213,6 +6257,7 @@
         "takeHome": 2140.15,
         "centsPerDollar": 15,
         "pretaxDeductions": 400.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -6359,6 +6404,7 @@
         "takeHome": 0.0,
         "centsPerDollar": 0,
         "pretaxDeductions": 300.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -6505,6 +6551,7 @@
         "takeHome": 2814.3,
         "centsPerDollar": 25,
         "pretaxDeductions": 200.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -6653,6 +6700,7 @@
         "takeHome": 845.5,
         "centsPerDollar": 15,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -6800,6 +6848,7 @@
         "takeHome": 789.1,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 141.3,
         "incomeTaxEstimate": 69.6,
         "setAside": 210.9,
@@ -6917,6 +6966,7 @@
         "takeHome": 765.15,
         "centsPerDollar": 15,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -7069,6 +7119,7 @@
         "takeHome": 1800.98,
         "centsPerDollar": 16,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -7221,6 +7272,7 @@
         "takeHome": 1900.91,
         "centsPerDollar": 11,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -7373,6 +7425,7 @@
         "takeHome": 1575.72,
         "centsPerDollar": 8,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -7525,6 +7578,7 @@
         "takeHome": 949.27,
         "centsPerDollar": 16,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -7685,6 +7739,7 @@
         "takeHome": 3440.2,
         "centsPerDollar": 11,
         "pretaxDeductions": 285.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -7837,6 +7892,7 @@
         "takeHome": 684.8,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -7989,6 +8045,7 @@
         "takeHome": 0.0,
         "centsPerDollar": null,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -8141,6 +8198,7 @@
         "takeHome": 1347.45,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 254.33,
         "incomeTaxEstimate": 198.22,
         "setAside": 452.55,
@@ -8255,6 +8313,7 @@
         "takeHome": 1938.15,
         "centsPerDollar": 16,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -8399,6 +8458,7 @@
         "takeHome": 2692.94,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -8543,6 +8603,7 @@
         "takeHome": 834.98,
         "centsPerDollar": 13,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -8687,6 +8748,7 @@
         "takeHome": 2592.5,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -8835,6 +8897,7 @@
         "takeHome": 684.8,
         "centsPerDollar": 14,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -8984,6 +9047,7 @@
         "takeHome": 0.0,
         "centsPerDollar": null,
         "pretaxDeductions": 0.0,
+        "stateIncomeTax": null,
         "selfEmploymentTax": null,
         "incomeTaxEstimate": null,
         "setAside": null,
@@ -9128,6 +9192,7 @@
         "takeHome": 5097.48,
         "centsPerDollar": null,
         "pretaxDeductions": null,
+        "stateIncomeTax": null,
         "selfEmploymentTax": 941.97,
         "incomeTaxEstimate": 627.22,
         "setAside": 1569.19,
@@ -9211,6 +9276,1043 @@
             "id": "income.perPeriod",
             "amount": 627.22,
             "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 1569.19,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 5097.48,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $60,000 a year, biweekly single, Texas",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "biweekly",
+        "status": "single",
+        "state": "TX",
+        "annualPay": "60000"
+      },
+      "expected": {
+        "incomeTax": 193.0,
+        "socialSecurity": 143.08,
+        "medicare": 33.46,
+        "totalTax": 369.54,
+        "takeHome": 1938.15,
+        "centsPerDollar": 16,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "grossPay": 2307.69,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2307.69,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2307.69,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 59999.94,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 51399.94,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 5019.9928,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 193.076646,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 193.076646,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 193.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 193.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2307.69,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 143.08,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 33.46,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "tx-comptroller"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 369.54,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1938.15,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $22.50/hour, 45 hours, biweekly single, Florida",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "biweekly",
+        "status": "single",
+        "state": "FL",
+        "hourly": {
+          "rate": "22.50",
+          "hoursPerWeek": "45"
+        }
+      },
+      "expected": {
+        "incomeTax": 173.0,
+        "socialSecurity": 132.53,
+        "medicare": 30.99,
+        "totalTax": 336.52,
+        "takeHome": 1800.98,
+        "centsPerDollar": 16,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "grossPay": 2137.5,
+        "overtimePay": 337.5,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2137.5,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 337.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2137.5,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 55575.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 46975.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4489.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 172.653846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 172.653846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 173.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 173.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2137.5,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 132.53,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 30.99,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "fl-dor"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 336.52,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1800.98,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $2,500 semimonthly married, Nevada, deductions and W-4",
+      "input": {
+        "type": "w2",
+        "pay": "2500",
+        "frequency": "semimonthly",
+        "status": "married",
+        "state": "NV",
+        "w4": {
+          "step3": "2200"
+        },
+        "pretax": {
+          "k401": "150"
+        }
+      },
+      "expected": {
+        "incomeTax": 9.0,
+        "socialSecurity": 155.0,
+        "medicare": 36.25,
+        "totalTax": 200.25,
+        "takeHome": 2149.75,
+        "centsPerDollar": 8,
+        "pretaxDeductions": 150.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "grossPay": 2500.0,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 150.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2350.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 56400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2420.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 100.833333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 91.666667,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 9.166667,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 9.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 9.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2500.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 155.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 36.25,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "nv-constitution"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 200.25,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2149.75,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $4,000 weekly single, New Hampshire",
+      "input": {
+        "type": "w2",
+        "pay": "4000",
+        "frequency": "weekly",
+        "status": "single",
+        "state": "NH"
+      },
+      "expected": {
+        "incomeTax": 743.0,
+        "socialSecurity": 248.0,
+        "medicare": 58.0,
+        "totalTax": 1049.0,
+        "takeHome": 2951.0,
+        "centsPerDollar": 26,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "grossPay": 4000.0,
+        "overtimePay": null,
+        "overWageBase": true,
+        "overAdditionalMedicare": true,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 4000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 4000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 208000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 199400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 113200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 17966.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.24,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 38654.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 743.346154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 743.346154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 743.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 743.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 4000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 248.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 58.0,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "nh-dra"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 1049.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2951.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $1,000 weekly head of household, South Dakota",
+      "input": {
+        "type": "w2",
+        "pay": "1000",
+        "frequency": "weekly",
+        "status": "headOfHousehold",
+        "state": "SD"
+      },
+      "expected": {
+        "incomeTax": 57.0,
+        "socialSecurity": 62.0,
+        "medicare": 14.5,
+        "totalTax": 133.5,
+        "takeHome": 866.5,
+        "centsPerDollar": 13,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "grossPay": 1000.0,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 33250.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1770.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2988.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 57.461538,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 57.461538,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 57.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 57.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "sd-dor"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 133.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 866.5,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $5,000 monthly married, Tennessee",
+      "input": {
+        "type": "w2",
+        "pay": "5000",
+        "frequency": "monthly",
+        "status": "married",
+        "state": "TN"
+      },
+      "expected": {
+        "incomeTax": 237.0,
+        "socialSecurity": 310.0,
+        "medicare": 72.5,
+        "totalTax": 619.5,
+        "takeHome": 4380.5,
+        "centsPerDollar": 12,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "grossPay": 5000.0,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 5000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 5000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 60000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 47100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 44100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 2480.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2840.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 236.666667,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 236.666667,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 237.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 237.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 5000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 310.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 72.5,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "tn-dor"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 619.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 4380.5,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "1099 $80,000 a year, monthly single, Wyoming",
+      "input": {
+        "type": "1099",
+        "pay": "",
+        "frequency": "monthly",
+        "status": "single",
+        "state": "WY",
+        "annualPay": "80000"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 5097.48,
+        "centsPerDollar": null,
+        "pretaxDeductions": null,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": 941.97,
+        "incomeTaxEstimate": 627.22,
+        "setAside": 1569.19,
+        "setAsidePercent": 23.537838,
+        "grossPay": 6666.67,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 6666.67,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 80000.04,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 73880.03694,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 9161.124581,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 2142.521071,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 11303.645652,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 941.97,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 5651.822826,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 65748.217174,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 57900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 5800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.22,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 7526.607778,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 627.22,
+            "source": "p15t"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "wy-about"
           },
           {
             "id": "total.setAside",

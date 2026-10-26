@@ -15,7 +15,7 @@ public class PaycheckTextTests
     private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
 
     public sealed record TextCase(
-        string FederalCase, bool Hourly, string PrimaryLabel, string Primary, string Answer, string ShareOfPay,
+        string FederalCase, bool Hourly, string? State, string PrimaryLabel, string Primary, string Answer, string ShareOfPay,
         List<List<string>> Lines, List<string> Notes);
 
     private sealed record TextFile(List<TextCase> Cases);
@@ -35,13 +35,14 @@ public class PaycheckTextTests
             .Cases.Single(v => v.Name == federalCase);
         var input = PaycheckTaxCalculatorTests.ToInput(vector.Input);
         var r = PaycheckTaxCalculator.Calculate(input, Tables);
+        var state = c.State is null ? null : Tables.States[c.State];
 
         Assert.Equal(c.PrimaryLabel, PaycheckText.PrimaryLabel(input.Type));
         Assert.Equal(c.Primary, PaycheckText.PrimaryText(input.Type, r));
-        Assert.Equal(c.Answer, PaycheckText.AnswerText(input.Type, input.Frequency, r));
-        Assert.Equal(c.ShareOfPay, PaycheckText.ShareOfPayText(input.Type, r));
-        Assert.Equal(c.Lines.Select(l => (l[0], l[1])), PaycheckText.Lines(input.Type, r, Tables));
-        Assert.Equal(c.Notes, PaycheckText.Notes(input.Type, input.Frequency, c.Hourly, r, Tables));
+        Assert.Equal(c.Answer, PaycheckText.AnswerText(input.Type, input.Frequency, r, state));
+        Assert.Equal(c.ShareOfPay, PaycheckText.ShareOfPayText(input.Type, r, state));
+        Assert.Equal(c.Lines.Select(l => (l[0], l[1])), PaycheckText.Lines(input.Type, r, Tables, state));
+        Assert.Equal(c.Notes, PaycheckText.Notes(input.Type, input.Frequency, c.Hourly, r, Tables, state));
         Assert.Equal(r.Trace.Count, PaycheckText.MathRows(r, Labels).Count);
     }
 

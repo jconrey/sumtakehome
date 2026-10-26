@@ -92,6 +92,45 @@ public class TaxDataTests
         Assert.Contains(errors, e => e.Contains("retrieved is not yyyy-MM-dd"));
     }
 
+    private static IReadOnlyList<string> CheckState(string file, string json) =>
+        TaxData.Validate(2026, new Dictionary<string, string> { ["2026/sources.json"] = Sources, [$"2026/states/{file}"] = json });
+
+    [Fact]
+    public void Accepts_a_state_file()
+    {
+        Assert.Empty(CheckState("tx.json", """{ "taxYear": 2026, "code": "TX", "name": "Texas", "method": "none", "source": "p15", "programs": [] }"""));
+    }
+
+    [Fact]
+    public void Rejects_a_state_code_that_does_not_match_the_file()
+    {
+        var errors = CheckState("tx.json", """{ "taxYear": 2026, "code": "FL", "name": "Texas", "method": "none", "source": "p15" }""");
+        Assert.Contains(errors, e => e.Contains("code must be \"TX\""));
+    }
+
+    [Fact]
+    public void Rejects_an_unknown_state_method()
+    {
+        var errors = CheckState("tx.json", """{ "taxYear": 2026, "code": "TX", "name": "Texas", "method": "zero", "source": "p15" }""");
+        Assert.Contains(errors, e => e.Contains("method must be one of"));
+    }
+
+    [Fact]
+    public void Rejects_a_state_without_a_source_or_with_an_unsourced_note()
+    {
+        var errors = CheckState("tx.json", """{ "taxYear": 2026, "code": "TX", "name": "Texas", "method": "none", "notes": [{ "text": "x" }] }""");
+        Assert.Contains(errors, e => e.Contains("names no source"));
+        Assert.Contains(errors, e => e.Contains("notes[0] needs text and a source"));
+    }
+
+    [Fact]
+    public void Load_puts_each_state_under_its_code()
+    {
+        var states = TaxData.Load(TaxTables.CurrentYear)["states"]!.AsObject();
+        Assert.Equal(["FL", "NH", "NV", "SD", "TN", "TX", "WY"], states.Select(s => s.Key).Order());
+        Assert.Equal("Texas", (string)states["TX"]!["name"]!);
+    }
+
     [Fact]
     public void Rejects_malformed_json()
     {

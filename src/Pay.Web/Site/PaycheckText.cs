@@ -6,7 +6,8 @@ namespace Pay.Web.Site;
 /// <summary>
 /// What a paycheck page says about a result: the big number, the answer as a sentence, the line items, the notes on
 /// what the estimate leaves out, and the rows of "Show the math". The server renders these; paycheck-text.js mirrors
-/// them so live results read the same. Both are checked against data/test-vectors/paycheck-text.json.
+/// them so live results read the same. Both are checked against data/test-vectors/paycheck-text.json. A state page passes
+/// its state's rules; the national page passes none (federal only).
 /// </summary>
 public static class PaycheckText
 {
@@ -24,37 +25,44 @@ public static class PaycheckText
     public static string PrimaryText(WorkerType type, PaycheckResult r) =>
         Money(type == WorkerType.Contractor1099 ? r.SetAside!.Value : r.TakeHome);
 
-    public static string AnswerText(WorkerType type, PayFrequency f, PaycheckResult r)
+    /// <summary>"Texas has no state income tax." for a state that doesn't tax wages; empty otherwise.</summary>
+    private static string StateSentence(StateRules? state) =>
+        state is { Method: "none" } ? $" {state.Name} has no state income tax." : "";
+
+    public static string AnswerText(WorkerType type, PayFrequency f, PaycheckResult r, StateRules? state = null)
     {
         if (r.GrossPay == 0) return "Enter your pay to see your take-home pay.";
         var period = PeriodText(f);
+        var taxes = state is null ? "federal taxes" : "taxes";
         if (type == WorkerType.Contractor1099)
         {
             return $"Nothing is withheld from 1099 pay, so from {Money(r.GrossPay)} {period} set aside about "
-                + $"{Money(r.SetAside!.Value)} for federal taxes. That leaves {Money(r.TakeHome)}.";
+                + $"{Money(r.SetAside!.Value)} for {taxes}. That leaves {Money(r.TakeHome)}.{StateSentence(state)}";
         }
         var deductions = r.PretaxDeductions is > 0 ? $" and {Money(r.PretaxDeductions.Value)} to pre-tax deductions" : "";
-        return $"From {Money(r.GrossPay)} {period}, about {Money(r.TotalTax!.Value)} goes to federal taxes{deductions}. "
-            + $"You take home {Money(r.TakeHome)}.";
+        return $"From {Money(r.GrossPay)} {period}, about {Money(r.TotalTax!.Value)} goes to {taxes}{deductions}. "
+            + $"You take home {Money(r.TakeHome)}.{StateSentence(state)}";
     }
 
     /// <summary>"Federal taxes take 16¢ of each dollar." or "That's 19.3% of your pay."; empty with no pay.</summary>
-    public static string ShareOfPayText(WorkerType type, PaycheckResult r)
+    public static string ShareOfPayText(WorkerType type, PaycheckResult r, StateRules? state = null)
     {
         if (r.GrossPay == 0) return "";
         return type == WorkerType.Contractor1099
             ? $"That's {Format(r.SetAsidePercent!.Value, 1)}% of your pay."
-            : $"Federal taxes take {r.CentsPerDollar}¢ of each dollar.";
+            : $"{(state is null ? "Federal taxes" : "Taxes")} take {r.CentsPerDollar}¢ of each dollar.";
     }
 
-    public static IReadOnlyList<(string Label, string Value)> Lines(WorkerType type, PaycheckResult r, TaxTables t)
+    public static IReadOnlyList<(string Label, string Value)> Lines(WorkerType type, PaycheckResult r, TaxTables t, StateRules? state = null)
     {
+        (string, string)? stateLine = state is null ? null : ($"{state.Name} income tax", Money(r.StateIncomeTax ?? 0));
         var lines = new List<(string, string)> { ("Gross pay", Money(r.GrossPay)) };
         if (r.OvertimePay is > 0) lines.Add(("Overtime, included above", Money(r.OvertimePay.Value)));
         if (type == WorkerType.Contractor1099)
         {
             lines.Add(("Self-employment tax", Money(r.SelfEmploymentTax!.Value)));
             lines.Add(("Income tax (estimate)", Money(r.IncomeTaxEstimate!.Value)));
+            if (stateLine is { } s1099) lines.Add(s1099);
             lines.Add(("Set aside", Money(r.SetAside!.Value)));
             lines.Add(("Left after setting aside", Money(r.TakeHome)));
             return lines;
@@ -62,15 +70,19 @@ public static class PaycheckText
         lines.Add(("Federal income tax", Money(r.IncomeTax!.Value)));
         lines.Add(($"Social Security ({Percent(t.SocialSecurityRate)})", Money(r.SocialSecurity!.Value)));
         lines.Add(($"Medicare ({Percent(t.MedicareRate)})", Money(r.Medicare!.Value)));
+        if (stateLine is { } s) lines.Add(s);
         if (r.PretaxDeductions is > 0) lines.Add(("Pre-tax deductions", Money(r.PretaxDeductions.Value)));
         lines.Add(("Take-home pay", Money(r.TakeHome)));
         return lines;
     }
 
     /// <summary>What the estimate leaves out, for this result.</summary>
-    public static IReadOnlyList<string> Notes(WorkerType type, PayFrequency f, bool hourly, PaycheckResult r, TaxTables t)
+    public static IReadOnlyList<string> Notes(WorkerType type, PayFrequency f, bool hourly, PaycheckResult r, TaxTables t, StateRules? state = null)
     {
-        var notes = new List<string> { "Federal taxes only: state and local income taxes aren't included." };
+        var notes = new List<string>
+        {
+            state is null ? "Federal taxes only: state and local income taxes aren't included." : "Local taxes, if any, aren't included.",
+        };
         if (type == WorkerType.Contractor1099)
         {
             if (r.OverWageBase) notes.Add($"The Social Security part of self-employment tax stops at {Dollars(t.SocialSecurityWageBase)} of earnings for the year; this estimate includes that.");

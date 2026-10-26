@@ -1,0 +1,10 @@
+{
+  "_comment": "South Dakota paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "SD",
+  "name": "South Dakota",
+  "method": "none",
+  "source": "sd-dor",
+  "cite": "South Dakota is one of seven states that does not impose a state income tax.",
+  "programs": []
+}

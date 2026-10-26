@@ -8,7 +8,7 @@ public class PaycheckTaxCalculatorTests
     private const string VectorName = "federal";
     private static readonly TaxTables Tables = TaxTables.Load();
 
-    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status, VectorW4? W4, VectorPretax? Pretax, VectorHourly? Hourly, string? AnnualPay);
+    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status, VectorW4? W4, VectorPretax? Pretax, VectorHourly? Hourly, string? AnnualPay, string? State);
 
     /// <summary>Hourly rate and hours per week as typed.</summary>
     public sealed record VectorHourly(string? Rate, string? HoursPerWeek);
@@ -22,7 +22,7 @@ public class PaycheckTaxCalculatorTests
     public sealed record VectorExpected(
         double GrossPay, double? OvertimePay,
         double? IncomeTax, double? SocialSecurity, double? Medicare, double? TotalTax, double? TakeHome, int? CentsPerDollar,
-        double? PretaxDeductions,
+        double? PretaxDeductions, double? StateIncomeTax,
         double? SelfEmploymentTax, double? IncomeTaxEstimate, double? SetAside, double? SetAsidePercent,
         bool OverWageBase, bool OverAdditionalMedicare, List<VectorStep> Trace);
 
@@ -49,6 +49,7 @@ public class PaycheckTaxCalculatorTests
         AssertMoney(e.TakeHome, r.TakeHome, tol);
         Assert.Equal(e.CentsPerDollar, r.CentsPerDollar);
         AssertMoney(e.PretaxDeductions, r.PretaxDeductions, tol);
+        AssertMoney(e.StateIncomeTax, r.StateIncomeTax, tol);
         AssertMoney(e.SelfEmploymentTax, r.SelfEmploymentTax, tol);
         AssertMoney(e.IncomeTaxEstimate, r.IncomeTaxEstimate, tol);
         AssertMoney(e.SetAside, r.SetAside, tol);
@@ -93,7 +94,8 @@ public class PaycheckTaxCalculatorTests
         i.W4 is null ? null : new W4(i.W4.Step2 == true, Number(i.W4.Step3), Number(i.W4.Step4a), Number(i.W4.Step4b), Number(i.W4.Step4c)),
         i.Pretax is null ? null : new PretaxDeductions(Number(i.Pretax.K401), Number(i.Pretax.Hsa), Number(i.Pretax.Section125)),
         i.Hourly is null ? null : new HourlyPay(Number(i.Hourly.Rate), Number(i.Hourly.HoursPerWeek)),
-        i.AnnualPay is null ? null : Number(i.AnnualPay));
+        i.AnnualPay is null ? null : Number(i.AnnualPay),
+        i.State);
 
     /// <summary>What a form field holds: blank or non-numeric is zero (negatives are left for the engine to clean up).</summary>
     public static double Number(string? s) =>

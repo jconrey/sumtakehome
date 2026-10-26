@@ -31,6 +31,10 @@ Hourly pay: an hourly rate and hours per week instead of pay. An employee gets t
 a workweek (FLSA, U.S. Department of Labor "Overtime Pay"); a contractor gets the rate for every hour. The paycheck is
 the weekly gross x 52 / pay periods, rounded to the cent, and then taxed like any other pay.
 
+State: a state code adds the state's income tax. For 2026 the states here have none on wages (Texas Comptroller,
+Florida DOR, Nevada Constitution Art. 10 Sec. 1(9), New Hampshire DRA, South Dakota DOR, Tennessee DOR GEN-34, State
+of Wyoming), so it is zero, cited to the state's source, for employees and contractors alike.
+
 The trace ("Show the math") lists every step in order as {id, amount, source}: amounts unrounded unless the step
 itself rounds, source the key of the publication it comes from (None for plain arithmetic).
 
@@ -62,6 +66,9 @@ TABLES_STEP2_CHECKED = {
     "headOfHousehold": [(0, "0", 0), (12075, "0", 10), (20925, "885", 12), (45800, "3870", 22), (64925, "8077.50", 24),
                         (112950, "19603.50", 32), (140175, "28315.50", 35), (332375, "95585.50", 37)],
 }
+# States with no income tax on wages, and the source key each one cites.
+STATES_NONE = {"TX": "tx-comptroller", "FL": "fl-dor", "NV": "nv-constitution", "NH": "nh-dra", "SD": "sd-dor",
+               "TN": "tn-dor", "WY": "wy-about"}
 # Which taxes each pre-tax deduction is excluded from: (income tax withholding, Social Security and Medicare).
 PRETAX_EXEMPT = {"k401": (True, False), "hsa": (True, True), "section125": (True, True)}
 SS_RATE, SS_BASE = F("0.062"), 184500
@@ -144,7 +151,10 @@ def expected(case):
     pay, overtime = gross_pay(case, periods)
     annual = pay * periods
     out = {k: None for k in ("incomeTax", "socialSecurity", "medicare", "totalTax", "takeHome", "centsPerDollar",
-                             "pretaxDeductions", "selfEmploymentTax", "incomeTaxEstimate", "setAside", "setAsidePercent")}
+                             "pretaxDeductions", "stateIncomeTax", "selfEmploymentTax", "incomeTaxEstimate", "setAside",
+                             "setAsidePercent")}
+    state = case.get("state")
+    state_tax = F(0) if state else None  # every state here taxes no wages
     out["grossPay"] = money(pay)
     out["overtimePay"] = money(overtime)
     trace = [step("gross.pay", pay)]
@@ -168,7 +178,7 @@ def expected(case):
         after_credits = max(F(0), tentative - num(w4.get("step3")) / periods)  # lines 3a-3c
         income = half_up(after_credits) + half_up(num(w4.get("step4c")), 2)  # lines 4a-4b
         ss, med = half_up(fica_wages * SS_RATE, 2), half_up(fica_wages * MEDICARE_RATE, 2)
-        total = income + ss + med
+        total = income + ss + med + (state_tax or 0)
         trace += [step("pretax.deductions", deducted),
                   step("federal.wages", income_wages, "p15t"), step("federal.annualWages", annual, "p15t"),
                   step("federal.step4a", num(w4.get("step4a")), "p15t"),
@@ -182,9 +192,12 @@ def expected(case):
                   step("federal.step4c", half_up(num(w4.get("step4c")), 2), "p15t"),
                   step("federal.withholding", income, "p15t"),
                   step("fica.wages", fica_wages, "p15"), step("fica.socialSecurity", ss, "p15"),
-                  step("fica.medicare", med, "p15"),
-                  step("total.taxes", total), step("total.takeHome", pay - deducted - total)]
+                  step("fica.medicare", med, "p15")]
+        if state:
+            trace.append(step("state.incomeTax", state_tax, STATES_NONE[state]))
+        trace += [step("total.taxes", total), step("total.takeHome", pay - deducted - total)]
         out.update(incomeTax=money(income), socialSecurity=money(ss), medicare=money(med), totalTax=money(total),
+                   stateIncomeTax=money(state_tax),
                    pretaxDeductions=money(deducted), takeHome=money(pay - deducted - total),
                    centsPerDollar=None if pay == 0 else int(half_up(total / pay * 100)))
     else:
@@ -193,7 +206,7 @@ def expected(case):
         adjusted = max(F(0), annual - se_annual / 2 - LINE_1G[status])
         se = half_up(se_annual / periods, 2)
         income = half_up(annual_table_tax(status, adjusted) / periods, 2)
-        aside = se + income
+        aside = se + income + (state_tax or 0)
         trace += [step("se.annualNet", annual, "tc554"), step("se.base", base, "tc554"),
                   step("se.socialSecurity", min(base, F(SS_BASE)) * SE_SS, "tc554"),
                   step("se.medicare", base * SE_MEDICARE, "tc554"), step("se.annual", se_annual, "tc554"),
@@ -202,17 +215,22 @@ def expected(case):
                   step("income.line1g", LINE_1G[status], "p15t"),
                   step("income.adjustedAnnual", adjusted, "p15t")]
         trace += table_steps("income", status, adjusted)
-        trace += [step("income.perPeriod", income, "p15t"),
-                  step("total.setAside", aside), step("total.takeHome", pay - aside)]
+        trace.append(step("income.perPeriod", income, "p15t"))
+        if state:
+            trace.append(step("state.incomeTax", state_tax, STATES_NONE[state]))
+        trace += [step("total.setAside", aside), step("total.takeHome", pay - aside)]
         out.update(selfEmploymentTax=money(se), incomeTaxEstimate=money(income), setAside=money(aside),
+                   stateIncomeTax=money(state_tax),
                    takeHome=money(pay - aside),
                    setAsidePercent=None if pay == 0 else float(round(aside / pay * 100, 6)))
     out["trace"] = trace
     return out
 
 
-def case(type_, pay, frequency="weekly", status="single", pretax=None, hourly=None, annual=None, **w4):
+def case(type_, pay, frequency="weekly", status="single", pretax=None, hourly=None, annual=None, state=None, **w4):
     c = {"type": type_, "pay": pay, "frequency": frequency, "status": status}
+    if state:
+        c["state"] = state
     if annual is not None:
         c["annualPay"] = annual
     if hourly:
@@ -313,6 +331,16 @@ CASES = [
     ("W-2 hourly wins over yearly pay", case("w2", "", annual="90000", hourly={"rate": "20", "hoursPerWeek": "40"})),
     ("W-2 yearly pay blank", case("w2", "", "biweekly", annual="")),
     ("1099 $80,000 a year, monthly single", case("1099", "", "monthly", annual="80000")),
+    # States with no income tax on wages: zero, cited to the state's own source.
+    ("W-2 $60,000 a year, biweekly single, Texas", case("w2", "", "biweekly", annual="60000", state="TX")),
+    ("W-2 $22.50/hour, 45 hours, biweekly single, Florida",
+     case("w2", "", "biweekly", hourly={"rate": "22.50", "hoursPerWeek": "45"}, state="FL")),
+    ("W-2 $2,500 semimonthly married, Nevada, deductions and W-4",
+     case("w2", "2500", "semimonthly", "married", pretax={"k401": "150"}, state="NV", step3="2200")),
+    ("W-2 $4,000 weekly single, New Hampshire", case("w2", "4000", state="NH")),
+    ("W-2 $1,000 weekly head of household, South Dakota", case("w2", "1000", status="headOfHousehold", state="SD")),
+    ("W-2 $5,000 monthly married, Tennessee", case("w2", "5000", "monthly", "married", state="TN")),
+    ("1099 $80,000 a year, monthly single, Wyoming", case("1099", "", "monthly", annual="80000", state="WY")),
 ]
 
 
