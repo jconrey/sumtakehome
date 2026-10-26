@@ -332,6 +332,95 @@
         "Local taxes, if any, aren't included.",
         "Nevada also requires overtime after 8 hours in a workday for employees paid less than 1½ times its minimum wage, which this weekly estimate doesn't include."
       ]
+    },
+    {
+      "federalCase": "W-2 $61,000 a year, biweekly single, Alaska",
+      "hourly": false,
+      "state": "AK",
+      "primaryLabel": "Take-home pay",
+      "primary": "$1,956.94",
+      "answer": "From $2,346.15 every two weeks, about $377.48 goes to taxes and $11.73 to Alaska unemployment insurance. You take home $1,956.94. Alaska has no state income tax.",
+      "shareOfPay": "Taxes take 16¢ of each dollar.",
+      "lines": [
+        [
+          "Gross pay",
+          "$2,346.15"
+        ],
+        [
+          "Federal income tax",
+          "$198.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$145.46"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$34.02"
+        ],
+        [
+          "Alaska income tax",
+          "$0.00"
+        ],
+        [
+          "Alaska unemployment insurance (0.5%)",
+          "$11.73"
+        ],
+        [
+          "Take-home pay",
+          "$1,956.94"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included.",
+        "Alaska unemployment insurance stops once your wages for the year pass $54,200; this estimate doesn't track pay so far this year."
+      ]
+    },
+    {
+      "federalCase": "W-2 $2,500 semimonthly married, Alaska, 401(k) and section 125 (excluded from UI wages)",
+      "hourly": false,
+      "state": "AK",
+      "primaryLabel": "Take-home pay",
+      "primary": "$1,947.78",
+      "answer": "From $2,500.00 twice a month, about $271.07 goes to taxes, $270.00 to pre-tax deductions and $11.15 to Alaska unemployment insurance. You take home $1,947.78. Alaska has no state income tax.",
+      "shareOfPay": "Taxes take 11¢ of each dollar.",
+      "lines": [
+        [
+          "Gross pay",
+          "$2,500.00"
+        ],
+        [
+          "Federal income tax",
+          "$89.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$147.56"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$34.51"
+        ],
+        [
+          "Alaska income tax",
+          "$0.00"
+        ],
+        [
+          "Alaska unemployment insurance (0.5%)",
+          "$11.15"
+        ],
+        [
+          "Pre-tax deductions",
+          "$270.00"
+        ],
+        [
+          "Take-home pay",
+          "$1,947.78"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included."
+      ]
     }
   ]
 }

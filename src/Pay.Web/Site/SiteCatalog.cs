@@ -30,7 +30,7 @@ public static class SiteCatalog
     public static readonly IReadOnlyList<CalculatorPage> Calculators =
     [
         // Phase 1: the nine states with no state income tax on wages (docs: Architecture & Tax-Data Model).
-        new("states", "alaska-paycheck-calculator", "Alaska paycheck calculator", "Alaska take-home pay: no state income tax.", IsLive: false, StateCode: "AK"),
+        new("states", "alaska-paycheck-calculator", "Alaska paycheck calculator", "Alaska take-home pay: no state income tax, with unemployment insurance.", IsLive: true, StateCode: "AK"),
         new("states", "florida-paycheck-calculator", "Florida paycheck calculator", "Florida take-home pay: no state income tax.", IsLive: true, StateCode: "FL"),
         new("states", "nevada-paycheck-calculator", "Nevada paycheck calculator", "Nevada take-home pay: no state income tax.", IsLive: true, StateCode: "NV"),
         new("states", "new-hampshire-paycheck-calculator", "New Hampshire paycheck calculator", "New Hampshire take-home pay: no state tax on wages.", IsLive: true, StateCode: "NH"),

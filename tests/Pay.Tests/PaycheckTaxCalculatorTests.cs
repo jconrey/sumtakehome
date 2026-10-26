@@ -24,7 +24,10 @@ public class PaycheckTaxCalculatorTests
         double? IncomeTax, double? SocialSecurity, double? Medicare, double? TotalTax, double? TakeHome, int? CentsPerDollar,
         double? PretaxDeductions, double? StateIncomeTax,
         double? SelfEmploymentTax, double? IncomeTaxEstimate, double? SetAside, double? SetAsidePercent,
-        bool OverWageBase, bool OverAdditionalMedicare, List<VectorStep> Trace);
+        bool OverWageBase, bool OverAdditionalMedicare, List<VectorStep> Trace,
+        List<VectorProgram> Programs, double? ProgramsTotal);
+
+    public sealed record VectorProgram(string Id, double Amount, bool OverWageBase);
 
     public sealed record VectorStep(string Id, double Amount, string? Source);
 
@@ -56,6 +59,13 @@ public class PaycheckTaxCalculatorTests
         AssertMoney(e.SetAsidePercent, r.SetAsidePercent, 0.0001);
         Assert.Equal(e.OverWageBase, r.OverWageBase);
         Assert.Equal(e.OverAdditionalMedicare, r.OverAdditionalMedicare);
+        Assert.Equal(e.Programs.Select(g => g.Id), r.Programs.Select(g => g.Id));
+        foreach (var (want, got) in e.Programs.Zip(r.Programs))
+        {
+            AssertMoney(want.Amount, got.Amount, tol);
+            Assert.Equal(want.OverWageBase, got.OverWageBase);
+        }
+        AssertMoney(e.ProgramsTotal, r.ProgramsTotal, tol);
         Assert.Equal(e.Trace.Select(s => s.Id), r.Trace.Select(s => s.Id));
         foreach (var (want, got) in e.Trace.Zip(r.Trace))
         {

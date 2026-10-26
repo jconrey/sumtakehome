@@ -53,6 +53,9 @@ public sealed record PaycheckInput(
     WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null, PretaxDeductions? Pretax = null,
     HourlyPay? Hourly = null, double? AnnualPay = null, string? State = null);
 
+/// <summary>One state payroll program's amount for the paycheck, and whether the year's wages pass its wage base.</summary>
+public sealed record ProgramResult(string Id, string Name, double Rate, double Amount, double? WageBase, bool OverWageBase);
+
 /// <summary>
 /// One step of the math, for "Show the math": a stable id (the page looks up its label and formula in
 /// Pay.Web's TraceLabels.json), the amount (unrounded unless the step itself rounds) and the key of the source it
@@ -67,7 +70,8 @@ public sealed record TraceStep(string Id, double Amount, string? Source);
 /// deductions taken, capped at the pay); 1099 fills SelfEmploymentTax, IncomeTaxEstimate, SetAside and SetAsidePercent.
 /// TakeHome is pay minus deductions and taxes (W-2) or minus the set-aside (1099). The notes flag yearly Social Security
 /// and Medicare wages over the wage base or the Additional Medicare threshold, which per-paycheck math can't follow
-/// without year-to-date pay. Trace lists every step in order.
+/// without year-to-date pay. Programs are the state's employee-paid payroll programs (W-2 with a state), taken out of
+/// take-home but not part of TotalTax; ProgramsTotal is their sum (W-2 only). Trace lists every step in order.
 /// </summary>
 public sealed record PaycheckResult(
     double GrossPay,
@@ -86,7 +90,9 @@ public sealed record PaycheckResult(
     double TakeHome,
     bool OverWageBase,
     bool OverAdditionalMedicare,
-    IReadOnlyList<TraceStep> Trace);
+    IReadOnlyList<TraceStep> Trace,
+    IReadOnlyList<ProgramResult> Programs,
+    double? ProgramsTotal);
 
 /// <summary>
 /// Federal taxes on one paycheck, from the year's IRS tables (<see cref="TaxTables"/>). Hourly pay is figured per
@@ -145,7 +151,20 @@ public static class PaycheckTaxCalculator
             var medicare = RoundHalfUp(ficaWages * t.MedicareRate, 2);
             var total = RoundHalfUp(incomeTax + ss + medicare + (state?.Amount ?? 0), 2);
             int? cents = pay > 0 ? (int)RoundHalfUp(total / pay * 100, 0) : null;
-            var takeHome = RoundHalfUp(pay - deducted - total, 2);
+            // State payroll programs: each on pay less the deductions it excludes.
+            var keyed = new (string Key, double Amount)[] { ("k401", entered[0].Amount), ("hsa", entered[1].Amount), ("section125", entered[2].Amount) };
+            var programs = new List<ProgramResult>();
+            var programSteps = new List<TraceStep>();
+            foreach (var g in input.State is { } sc ? t.States[sc].Programs : [])
+            {
+                var wages = pay - Math.Min(pay, keyed.Where(k => g.Excludes.Contains(k.Key)).Sum(k => k.Amount));
+                var amount = RoundHalfUp(wages * g.Rate, 2);
+                programs.Add(new ProgramResult(g.Id, g.Name, g.Rate, amount, g.WageBase, g.WageBase is { } cap && wages * periods > cap));
+                programSteps.Add(new($"program.{g.Id}.wages", wages, g.Source));
+                programSteps.Add(new($"program.{g.Id}.amount", amount, g.Source));
+            }
+            var programsTotal = RoundHalfUp(programs.Sum(g => g.Amount), 2);
+            var takeHome = RoundHalfUp(pay - deducted - total - programsTotal, 2);
             trace.AddRange(
             [
                 new("pretax.deductions", deducted, null),
@@ -166,11 +185,12 @@ public static class PaycheckTaxCalculator
                 new("fica.socialSecurity", ss, "p15"),
                 new("fica.medicare", medicare, "p15"),
                 .. state is { } st ? [st] : Array.Empty<TraceStep>(),
+                .. programSteps,
                 new("total.taxes", total, null),
                 new("total.takeHome", takeHome, null),
             ]);
             return new PaycheckResult(pay, overtimePay, incomeTax, ss, medicare, total, cents, RoundHalfUp(deducted, 2), state?.Amount, null, null, null, null,
-                takeHome, overBase, overAdditional, trace);
+                takeHome, overBase, overAdditional, trace, programs, programsTotal);
         }
 
         var seBase = annual * t.SelfEmploymentFactor;
@@ -200,7 +220,7 @@ public static class PaycheckTaxCalculator
             new("total.takeHome", contractorTakeHome, null),
         ]);
         return new PaycheckResult(pay, overtimePay, null, null, null, null, null, null, state?.Amount, se, income, aside, percent,
-            contractorTakeHome, overBase, overAdditional, trace);
+            contractorTakeHome, overBase, overAdditional, trace, [], null);
     }
 
     /// <summary>

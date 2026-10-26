@@ -115,6 +115,36 @@
       "url": "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
       "publisher": "South Dakota Department of Labor and Regulation",
       "retrieved": "2026-10-25"
+    },
+    "ak-tax-facts": {
+      "title": "Alaska Tax Facts",
+      "url": "https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts.aspx",
+      "publisher": "Alaska Office of the State Assessor, Division of Community and Regional Affairs",
+      "retrieved": "2026-10-26"
+    },
+    "ak-estax-faq": {
+      "title": "Employment Security Tax FAQ: taxable wage base and rates",
+      "url": "https://www.labor.alaska.gov/estax/faq/w1.htm",
+      "publisher": "Alaska Department of Labor and Workforce Development",
+      "retrieved": "2026-10-26"
+    },
+    "ak-estax-handbook": {
+      "title": "Employment Security Tax Handbook (updated April 2024): Retirement Plans and Section 125 Cafeteria Plans",
+      "url": "https://labor.alaska.gov/estax/documents/taxbook.pdf",
+      "publisher": "Alaska Department of Labor and Workforce Development",
+      "retrieved": "2026-10-26"
+    },
+    "ak-wage-hour": {
+      "title": "Wage and Hour: Alaska minimum wage",
+      "url": "https://labor.alaska.gov/lss/whhome.htm",
+      "publisher": "Alaska Department of Labor and Workforce Development",
+      "retrieved": "2026-10-26"
+    },
+    "ak-wage-hour-summary": {
+      "title": "Summary of Alaska Wage and Hour Act",
+      "url": "https://labor.alaska.gov/lss/forms/Summary_of_Alaska_Wage_and_Hour_Act-01-2025.pdf",
+      "publisher": "Alaska Department of Labor and Workforce Development",
+      "retrieved": "2026-10-26"
     }
   }
 }

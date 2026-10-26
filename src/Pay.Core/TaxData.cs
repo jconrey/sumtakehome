@@ -190,6 +190,30 @@ public static class TaxData
         {
             errors.Add($"{path}: hourlyNote needs text and a source");
         }
+        if (root["programs"] is JsonArray programs)
+        {
+            string[] deductions = ["k401", "hsa", "section125"];
+            for (var i = 0; i < programs.Count; i++)
+            {
+                var g = programs[i];
+                if (string.IsNullOrWhiteSpace(Text(g?["id"])) || string.IsNullOrWhiteSpace(Text(g?["name"])))
+                {
+                    errors.Add($"{path}: programs[{i}] needs an id and a name");
+                }
+                if (g?["rate"] is not JsonValue rate || rate.GetValueKind() != JsonValueKind.Number)
+                {
+                    errors.Add($"{path}: programs[{i}] needs a rate");
+                }
+                if (g?["wages"]?["excludes"] is not JsonArray excludes)
+                {
+                    errors.Add($"{path}: programs[{i}] needs wages.excludes (the pre-tax deductions it leaves out, or [])");
+                }
+                else if (excludes.Select(Text).FirstOrDefault(x => x is null || !deductions.Contains(x)) is { } bad)
+                {
+                    errors.Add($"{path}: programs[{i}] excludes \"{bad}\", which isn't one of {string.Join(", ", deductions)}");
+                }
+            }
+        }
         if (root["notes"] is JsonArray notes)
         {
             for (var i = 0; i < notes.Count; i++)

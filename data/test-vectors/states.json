@@ -1,5 +1,12 @@
 {
   "states": {
+    "AK": {
+      "method": "none",
+      "medianAnnual": 61000,
+      "medianHourly": 29.33,
+      "employment": 325570,
+      "minimumWage": 14.0
+    },
     "FL": {
       "method": "none",
       "medianAnnual": 47880,

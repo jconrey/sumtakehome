@@ -105,7 +105,7 @@ export function computePaycheck(input, data) {
   const base = {
     grossPay: pay, overtimePay,
     incomeTax: null, socialSecurity: null, medicare: null, totalTax: null, centsPerDollar: null, pretaxDeductions: null,
-    stateIncomeTax: null,
+    stateIncomeTax: null, programs: [], programsTotal: null,
     selfEmploymentTax: null, incomeTaxEstimate: null, setAside: null, setAsidePercent: null,
     overWageBase: annual > data.socialSecurity.wageBase,
     overAdditionalMedicare: annual > data.medicare.additionalThreshold,
@@ -139,7 +139,21 @@ export function computePaycheck(input, data) {
     const socialSecurity = roundHalfUp(ficaWages * data.socialSecurity.rate, 2);
     const medicare = roundHalfUp(ficaWages * data.medicare.rate, 2);
     const totalTax = roundHalfUp(incomeTax + socialSecurity + medicare + (state?.amount ?? 0), 2);
-    const takeHome = roundHalfUp(pay - deducted - totalTax, 2);
+    // State payroll programs: each on pay less the deductions it excludes.
+    const programs = [];
+    const programSteps = [];
+    for (const g of input.state != null ? data.states[input.state].programs ?? [] : []) {
+      const excluded = entered.filter((e, i) => g.wages.excludes.includes(['k401', 'hsa', 'section125'][i]));
+      const wages = pay - Math.min(pay, sum(excluded));
+      const amount = roundHalfUp(wages * g.rate, 2);
+      programs.push({
+        id: g.id, name: g.name, rate: g.rate, amount, wageBase: g.wageBase ?? null,
+        overWageBase: g.wageBase != null && wages * periods > g.wageBase,
+      });
+      programSteps.push(step(`program.${g.id}.wages`, wages, g.source), step(`program.${g.id}.amount`, amount, g.source));
+    }
+    const programsTotal = roundHalfUp(programs.reduce((s, g) => s + g.amount, 0), 2);
+    const takeHome = roundHalfUp(pay - deducted - totalTax - programsTotal, 2);
     trace.push(
       step('pretax.deductions', deducted),
       step('federal.wages', incomeWages, 'p15t'),
@@ -159,6 +173,7 @@ export function computePaycheck(input, data) {
       step('fica.socialSecurity', socialSecurity, 'p15'),
       step('fica.medicare', medicare, 'p15'),
       ...(state ? [state] : []),
+      ...programSteps,
       step('total.taxes', totalTax),
       step('total.takeHome', takeHome),
     );
@@ -168,6 +183,8 @@ export function computePaycheck(input, data) {
       pretaxDeductions: roundHalfUp(deducted, 2),
       takeHome,
       trace,
+      programs,
+      programsTotal,
     };
   }
 

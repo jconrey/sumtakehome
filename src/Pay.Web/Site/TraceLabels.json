@@ -25,6 +25,8 @@
     "fica.wages": { "label": "Wages for Social Security and Medicare", "formula": "Gross pay − the pre-tax deductions that lower these taxes", "format": "money" },
     "fica.socialSecurity": { "label": "Social Security", "formula": "Wages for Social Security and Medicare × the Social Security rate, to the cent", "format": "money" },
     "fica.medicare": { "label": "Medicare", "formula": "Wages for Social Security and Medicare × the Medicare rate, to the cent", "format": "money" },
+    "program.ui.wages": { "label": "Wages for unemployment insurance", "formula": "Gross pay − the pre-tax deductions the state leaves out of these wages", "format": "money" },
+    "program.ui.amount": { "label": "Unemployment insurance (your share)", "formula": "Wages for unemployment insurance × the employee rate, to the cent", "format": "money" },
     "state.incomeTax": { "label": "State income tax", "formula": "From the state's own rules for the year; zero where the state doesn't tax wages", "format": "money" },
 
     "se.annualNet": { "label": "Net earnings for the year", "formula": "Pay per period × periods in a year", "format": "money" },
@@ -44,6 +46,6 @@
 
     "total.taxes": { "label": "Total taxes this paycheck", "formula": "Federal income tax + Social Security + Medicare + state income tax", "format": "money" },
     "total.setAside": { "label": "Set aside each period", "formula": "Self-employment tax + income tax per period + state income tax", "format": "money" },
-    "total.takeHome": { "label": "Take-home pay", "formula": "Gross pay − pre-tax deductions − taxes (or − the set-aside, for a contractor)", "format": "money" }
+    "total.takeHome": { "label": "Take-home pay", "formula": "Gross pay − pre-tax deductions − taxes − state payroll programs (or − the set-aside, for a contractor)", "format": "money" }
   }
 }

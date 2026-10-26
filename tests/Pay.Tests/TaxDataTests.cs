@@ -124,6 +124,27 @@ public class TaxDataTests
     }
 
     [Fact]
+    public void Rejects_a_program_without_a_rate_or_with_an_unknown_exclusion()
+    {
+        var errors = CheckState("ak.json", """
+            { "taxYear": 2026, "code": "AK", "name": "Alaska", "method": "none", "source": "p15",
+              "programs": [{ "id": "ui", "name": "UI", "source": "p15", "wages": { "excludes": ["k401", "roth"] } }] }
+            """);
+        Assert.Contains(errors, e => e.Contains("programs[0] needs a rate"));
+        Assert.Contains(errors, e => e.Contains("excludes \"roth\""));
+    }
+
+    [Fact]
+    public void Rejects_a_program_without_its_wages_rule()
+    {
+        var errors = CheckState("ak.json", """
+            { "taxYear": 2026, "code": "AK", "name": "Alaska", "method": "none", "source": "p15",
+              "programs": [{ "id": "ui", "name": "UI", "source": "p15", "rate": 0.005 }] }
+            """);
+        Assert.Contains(errors, e => e.Contains("needs wages.excludes"));
+    }
+
+    [Fact]
     public void Rejects_an_hourly_note_without_a_source()
     {
         var errors = CheckState("tx.json", """{ "taxYear": 2026, "code": "TX", "name": "Texas", "method": "none", "source": "p15", "hourlyNote": { "text": "x" } }""");
@@ -152,7 +173,7 @@ public class TaxDataTests
     public void Load_puts_each_state_under_its_code()
     {
         var states = TaxData.Load(TaxTables.CurrentYear)["states"]!.AsObject();
-        Assert.Equal(["FL", "NH", "NV", "SD", "TN", "TX", "WY"], states.Select(s => s.Key).Order());
+        Assert.Equal(["AK", "FL", "NH", "NV", "SD", "TN", "TX", "WY"], states.Select(s => s.Key).Order());
         Assert.Equal("Texas", (string)states["TX"]!["name"]!);
     }
 

@@ -29,7 +29,23 @@ public class StateModel(TaxTables tables, TraceLabels labels) : PaycheckPageMode
     public static string Title(StateRules state, int year) => $"{state.Name} Paycheck Calculator {year}: take-home pay after taxes";
 
     /// <summary>The meta description, under 160 characters for every state.</summary>
-    public static string Description(StateRules state, int year) => state.Method == "none"
-        ? $"Free {year} {state.Name} paycheck calculator. {state.Name} has no state income tax: see federal tax, Social Security and Medicare on salary or hourly pay."
-        : $"Free {year} {state.Name} paycheck calculator: take-home pay after federal and {state.Name} taxes, from salary or hourly pay.";
+    public static string Description(StateRules state, int year) => (state.Method, state.Programs.Count) switch
+    {
+        ("none", 0) => $"Free {year} {state.Name} paycheck calculator. {state.Name} has no state income tax: see federal tax, Social Security and Medicare on salary or hourly pay.",
+        ("none", _) => $"Free {year} {state.Name} paycheck calculator: no state income tax, but {string.Join(" and ", state.Programs.Select(g => g.Name))} comes out. Salary or hourly.",
+        _ => $"Free {year} {state.Name} paycheck calculator: take-home pay after federal and {state.Name} taxes, from salary or hourly pay.",
+    };
+
+    /// <summary>"401(k), HSA and health premiums through a cafeteria plan": the deductions a program leaves out of its wages.</summary>
+    public static string ExcludedText(PayrollProgram program)
+    {
+        var names = new[] { ("k401", "401(k) contributions"), ("hsa", "HSA contributions"), ("section125", "health premiums through a cafeteria plan") }
+            .Where(d => program.Excludes.Contains(d.Item1)).Select(d => d.Item2).ToList();
+        return names.Count switch
+        {
+            0 => "",
+            1 => names[0],
+            _ => string.Join(", ", names.Take(names.Count - 1)) + " and " + names[^1],
+        };
+    }
 }

@@ -24,6 +24,12 @@ for (const { name, input, expected } of vectors.cases) {
     assert.equal(r.centsPerDollar, expected.centsPerDollar, 'centsPerDollar');
     assert.equal(r.overWageBase, expected.overWageBase, 'overWageBase');
     assert.equal(r.overAdditionalMedicare, expected.overAdditionalMedicare, 'overAdditionalMedicare');
+    assert.deepEqual(r.programs.map((g) => g.id), expected.programs.map((g) => g.id), 'program ids');
+    r.programs.forEach((g, i) => {
+      close(g.amount, expected.programs[i].amount, `${g.id} amount`);
+      assert.equal(g.overWageBase, expected.programs[i].overWageBase, `${g.id} overWageBase`);
+    });
+    close(r.programsTotal, expected.programsTotal, 'programsTotal');
     assert.deepEqual(r.trace.map((s) => s.id), expected.trace.map((s) => s.id), 'trace ids');
     r.trace.forEach((s, i) => {
       assert.equal(s.source, expected.trace[i].source, `${s.id} source`);
