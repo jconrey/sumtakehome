@@ -11440,6 +11440,875 @@
           }
         ]
       }
+    },
+    {
+      "name": "W-2 $62,990 a year, biweekly single, Washington",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "biweekly",
+        "status": "single",
+        "state": "WA",
+        "annualPay": "62990"
+      },
+      "expected": {
+        "incomeTax": 207.0,
+        "socialSecurity": 150.21,
+        "medicare": 35.13,
+        "totalTax": 392.34,
+        "takeHome": 1996.75,
+        "centsPerDollar": 16,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 33.6,
+        "programs": [
+          {
+            "id": "pfml",
+            "amount": 19.55,
+            "overWageBase": false
+          },
+          {
+            "id": "wacares",
+            "amount": 14.05,
+            "overWageBase": false
+          }
+        ],
+        "grossPay": 2422.69,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2422.69,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2422.69,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 62989.94,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 54389.94,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 5378.7928,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 206.876646,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 206.876646,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 207.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 207.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2422.69,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 150.21,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 35.13,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "wa-dor-income-tax"
+          },
+          {
+            "id": "program.pfml.wages",
+            "amount": 2422.69,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.pfml.amount",
+            "amount": 19.55,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.wages",
+            "amount": 2422.69,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.amount",
+            "amount": 14.05,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 392.34,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1996.75,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $2,500 semimonthly married, Washington, 401(k) and section 125 (premiums still on gross)",
+      "input": {
+        "type": "w2",
+        "pay": "2500",
+        "frequency": "semimonthly",
+        "status": "married",
+        "state": "WA",
+        "pretax": {
+          "k401": "150",
+          "section125": "120"
+        }
+      },
+      "expected": {
+        "incomeTax": 89.0,
+        "socialSecurity": 147.56,
+        "medicare": 34.51,
+        "totalTax": 271.07,
+        "takeHome": 1924.25,
+        "centsPerDollar": 11,
+        "pretaxDeductions": 270.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 34.68,
+        "programs": [
+          {
+            "id": "pfml",
+            "amount": 20.18,
+            "overWageBase": false
+          },
+          {
+            "id": "wacares",
+            "amount": 14.5,
+            "overWageBase": false
+          }
+        ],
+        "grossPay": 2500.0,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 270.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2230.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 53520.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 40620.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2132.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 88.833333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 88.833333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 89.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 89.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2380.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 147.56,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 34.51,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "wa-dor-income-tax"
+          },
+          {
+            "id": "program.pfml.wages",
+            "amount": 2500.0,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.pfml.amount",
+            "amount": 20.18,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.wages",
+            "amount": 2500.0,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.amount",
+            "amount": 14.5,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 271.07,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1924.25,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $8,000 biweekly single, Washington (Paid Leave cap passed; WA Cares has none)",
+      "input": {
+        "type": "w2",
+        "pay": "8000",
+        "frequency": "biweekly",
+        "status": "single",
+        "state": "WA"
+      },
+      "expected": {
+        "incomeTax": 1487.0,
+        "socialSecurity": 496.0,
+        "medicare": 116.0,
+        "totalTax": 2099.0,
+        "takeHome": 5790.03,
+        "centsPerDollar": 26,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 110.97,
+        "programs": [
+          {
+            "id": "pfml",
+            "amount": 64.57,
+            "overWageBase": true
+          },
+          {
+            "id": "wacares",
+            "amount": 46.4,
+            "overWageBase": false
+          }
+        ],
+        "grossPay": 8000.0,
+        "overtimePay": null,
+        "overWageBase": true,
+        "overAdditionalMedicare": true,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 8000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 8000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 208000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 199400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 113200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 17966.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.24,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 38654.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 1486.692308,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 1486.692308,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 1487.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 1487.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 8000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 496.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 116.0,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "wa-dor-income-tax"
+          },
+          {
+            "id": "program.pfml.wages",
+            "amount": 8000.0,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.pfml.amount",
+            "amount": 64.57,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.wages",
+            "amount": 8000.0,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.amount",
+            "amount": 46.4,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 2099.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 5790.03,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "W-2 $17.13/hour, 40 hours, weekly single, Washington",
+      "input": {
+        "type": "w2",
+        "pay": "",
+        "frequency": "weekly",
+        "status": "single",
+        "state": "WA",
+        "hourly": {
+          "rate": "17.13",
+          "hoursPerWeek": "40"
+        }
+      },
+      "expected": {
+        "incomeTax": 40.0,
+        "socialSecurity": 42.48,
+        "medicare": 9.94,
+        "totalTax": 92.42,
+        "takeHome": 583.28,
+        "centsPerDollar": 13,
+        "pretaxDeductions": 0.0,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": null,
+        "incomeTaxEstimate": null,
+        "setAside": null,
+        "setAsidePercent": null,
+        "programsTotal": 9.5,
+        "programs": [
+          {
+            "id": "pfml",
+            "amount": 5.53,
+            "overWageBase": false
+          },
+          {
+            "id": "wacares",
+            "amount": 3.97,
+            "overWageBase": false
+          }
+        ],
+        "grossPay": 685.2,
+        "overtimePay": 0.0,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 685.2,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 685.2,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 35630.4,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 27030.4,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2095.648,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 40.300923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 40.300923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 40.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 40.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 685.2,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 42.48,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 9.94,
+            "source": "p15"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "wa-dor-income-tax"
+          },
+          {
+            "id": "program.pfml.wages",
+            "amount": 685.2,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.pfml.amount",
+            "amount": 5.53,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.wages",
+            "amount": 685.2,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "program.wacares.amount",
+            "amount": 3.97,
+            "source": "wa-esd-toolkit"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 92.42,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 583.28,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "1099 $62,990 a year, monthly single, Washington (no employee programs)",
+      "input": {
+        "type": "1099",
+        "pay": "",
+        "frequency": "monthly",
+        "status": "single",
+        "state": "WA",
+        "annualPay": "62990"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 4103.76,
+        "centsPerDollar": null,
+        "pretaxDeductions": null,
+        "stateIncomeTax": 0.0,
+        "selfEmploymentTax": 741.68,
+        "incomeTaxEstimate": 403.73,
+        "setAside": 1145.41,
+        "setAsidePercent": 21.820783,
+        "programsTotal": null,
+        "programs": [],
+        "grossPay": 5249.17,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 5249.17,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 62990.04,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 58171.30194,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 7213.241441,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 1686.967756,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 8900.209197,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 741.68,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 4450.104598,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 49939.935402,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 4844.792248,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 403.73,
+            "source": "p15t"
+          },
+          {
+            "id": "state.incomeTax",
+            "amount": 0.0,
+            "source": "wa-dor-income-tax"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 1145.41,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 4103.76,
+            "source": null
+          }
+        ]
+      }
     }
   ]
 }

@@ -32,9 +32,18 @@ public class StateModel(TaxTables tables, TraceLabels labels) : PaycheckPageMode
     public static string Description(StateRules state, int year) => (state.Method, state.Programs.Count) switch
     {
         ("none", 0) => $"Free {year} {state.Name} paycheck calculator. {state.Name} has no state income tax: see federal tax, Social Security and Medicare on salary or hourly pay.",
-        ("none", _) => $"Free {year} {state.Name} paycheck calculator: no state income tax, but {string.Join(" and ", state.Programs.Select(g => g.Name))} comes out. Salary or hourly.",
+        ("none", var n) => $"Free {year} {state.Name} paycheck calculator: no state income tax, but {string.Join(" and ", state.Programs.Select(g => g.Name))} {(n == 1 ? "comes" : "come")} out. Salary or hourly.",
         _ => $"Free {year} {state.Name} paycheck calculator: take-home pay after federal and {state.Name} taxes, from salary or hourly pay.",
     };
+
+    /// <summary>
+    /// What the employee pays for a program: "0.5% of your wages", or with a shared premium "0.81% of your wages (your
+    /// 71.43% share of a 1.13% premium)", plus " up to $54,200 a year" when it has a wage base.
+    /// </summary>
+    public static string RateText(PayrollProgram g) =>
+        $"{NumberText.Percent(g.Rate * g.EmployeeShare)} of your wages"
+        + (g.EmployeeShare < 1 ? $" (your {NumberText.Percent(g.EmployeeShare)} share of a {NumberText.Percent(g.Rate)} premium)" : "")
+        + (g.WageBase is { } cap ? $" up to {NumberText.Dollars(cap)} a year" : "");
 
     /// <summary>"401(k), HSA and health premiums through a cafeteria plan": the deductions a program leaves out of its wages.</summary>
     public static string ExcludedText(PayrollProgram program)

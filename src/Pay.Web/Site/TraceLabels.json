@@ -27,6 +27,10 @@
     "fica.medicare": { "label": "Medicare", "formula": "Wages for Social Security and Medicare × the Medicare rate, to the cent", "format": "money" },
     "program.ui.wages": { "label": "Wages for unemployment insurance", "formula": "Gross pay − the pre-tax deductions the state leaves out of these wages", "format": "money" },
     "program.ui.amount": { "label": "Unemployment insurance (your share)", "formula": "Wages for unemployment insurance × the employee rate, to the cent", "format": "money" },
+    "program.pfml.wages": { "label": "Wages for Paid Family and Medical Leave", "formula": "Gross pay; pre-tax deductions don't lower these wages", "format": "money" },
+    "program.pfml.amount": { "label": "Paid Family and Medical Leave (your share)", "formula": "Wages × the premium rate × the employee's share, to the cent", "format": "money" },
+    "program.wacares.wages": { "label": "Wages for WA Cares", "formula": "Gross pay; pre-tax deductions don't lower these wages", "format": "money" },
+    "program.wacares.amount": { "label": "WA Cares", "formula": "Wages × the premium rate, to the cent", "format": "money" },
     "state.incomeTax": { "label": "State income tax", "formula": "From the state's own rules for the year; zero where the state doesn't tax wages", "format": "money" },
 
     "se.annualNet": { "label": "Net earnings for the year", "formula": "Pay per period × periods in a year", "format": "money" },

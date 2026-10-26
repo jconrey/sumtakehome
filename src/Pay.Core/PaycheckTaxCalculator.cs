@@ -53,7 +53,10 @@ public sealed record PaycheckInput(
     WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null, PretaxDeductions? Pretax = null,
     HourlyPay? Hourly = null, double? AnnualPay = null, string? State = null);
 
-/// <summary>One state payroll program's amount for the paycheck, and whether the year's wages pass its wage base.</summary>
+/// <summary>
+/// One state payroll program's amount for the paycheck, and whether the year's wages pass its wage base. Rate is what the
+/// employee pays (the program's rate × the employee's share).
+/// </summary>
 public sealed record ProgramResult(string Id, string Name, double Rate, double Amount, double? WageBase, bool OverWageBase);
 
 /// <summary>
@@ -158,8 +161,8 @@ public static class PaycheckTaxCalculator
             foreach (var g in input.State is { } sc ? t.States[sc].Programs : [])
             {
                 var wages = pay - Math.Min(pay, keyed.Where(k => g.Excludes.Contains(k.Key)).Sum(k => k.Amount));
-                var amount = RoundHalfUp(wages * g.Rate, 2);
-                programs.Add(new ProgramResult(g.Id, g.Name, g.Rate, amount, g.WageBase, g.WageBase is { } cap && wages * periods > cap));
+                var amount = RoundHalfUp(wages * g.Rate * g.EmployeeShare, 2);
+                programs.Add(new ProgramResult(g.Id, g.Name, g.Rate * g.EmployeeShare, amount, g.WageBase, g.WageBase is { } cap && wages * periods > cap));
                 programSteps.Add(new($"program.{g.Id}.wages", wages, g.Source));
                 programSteps.Add(new($"program.{g.Id}.amount", amount, g.Source));
             }

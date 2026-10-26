@@ -145,6 +145,24 @@
       "url": "https://labor.alaska.gov/lss/forms/Summary_of_Alaska_Wage_and_Hour_Act-01-2025.pdf",
       "publisher": "Alaska Department of Labor and Workforce Development",
       "retrieved": "2026-10-26"
+    },
+    "wa-dor-income-tax": {
+      "title": "Income tax",
+      "url": "https://dor.wa.gov/taxes-rates/income-tax",
+      "publisher": "Washington State Department of Revenue",
+      "retrieved": "2026-10-26"
+    },
+    "wa-esd-toolkit": {
+      "title": "Employer Wage Reporting and Premiums Toolkit, version 25.1 (June 2026)",
+      "url": "https://paidleave.wa.gov/employer-roles-responsibilities/",
+      "publisher": "Washington State Employment Security Department",
+      "retrieved": "2026-10-26"
+    },
+    "wa-lni-minimum-wage": {
+      "title": "Washington's minimum wage going up to $17.13 an hour in 2026",
+      "url": "https://www.lni.wa.gov/news-events/article/25-27",
+      "publisher": "Washington State Department of Labor & Industries",
+      "retrieved": "2026-10-26"
     }
   }
 }

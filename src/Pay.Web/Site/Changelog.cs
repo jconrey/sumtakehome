@@ -11,6 +11,7 @@ public static class Changelog
 {
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
+        new(new DateOnly(2026, 10, 26), "Added the Washington paycheck calculator: no state income tax, with the employee's Paid Family and Medical Leave and WA Cares premiums from the Employment Security Department."),
         new(new DateOnly(2026, 10, 26), "Added the Alaska paycheck calculator: no state income tax, with the employee's unemployment insurance contribution from the Alaska Department of Labor."),
         new(new DateOnly(2026, 10, 26), "Added paycheck calculators for Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas and Wyoming, each citing the state's own source, with its median pay (BLS, May 2025) and its 2026 minimum wage."),
         new(new DateOnly(2026, 10, 25), "Launched the paycheck calculator with 2026 federal figures: income tax withholding by IRS Publication 15-T with every W-4 step, Social Security and Medicare, 401(k), HSA and health-premium deductions, hourly pay with federal overtime, 1099 set-asides, and the math for every step."),

@@ -42,10 +42,13 @@ public sealed record StateNote(string Text, string Source);
 /// <summary>
 /// An employee-paid state payroll program (state insurance withheld from pay): Rate × the program's wages, where its wages
 /// are pay less the pre-tax deductions it Excludes ("k401", "hsa", "section125"). WageBase, if any, is the yearly cap.
-/// Source backs the rate and base; WagesSource backs which wages count.
+/// Source backs the rate and base; WagesSource backs which wages count. When the source gives a total premium and the
+/// employee's share of it (Washington's Paid Leave), EmployeeShare is that share and the employee pays wages × Rate ×
+/// EmployeeShare; otherwise it is 1.
 /// </summary>
 public sealed record PayrollProgram(
-    string Id, string Name, double Rate, double? WageBase, IReadOnlySet<string> Excludes, string Source, string? WagesSource = null);
+    string Id, string Name, double Rate, double? WageBase, IReadOnlySet<string> Excludes, string Source, string? WagesSource = null,
+    double EmployeeShare = 1);
 
 /// <summary>Pay in the state for its pages' examples: medians and employment for all occupations (BLS OEWS).</summary>
 public sealed record StateWages(double MedianAnnual, double MedianHourly, double Employment, string Source);
@@ -192,7 +195,8 @@ public sealed class TaxTables
                             g.TryGetProperty("wageBase", out var wb) ? wb.GetDouble() : null,
                             g.GetProperty("wages").GetProperty("excludes").EnumerateArray().Select(x => x.GetString()!).ToHashSet(),
                             g.GetProperty("source").GetString()!,
-                            g.GetProperty("wages").TryGetProperty("source", out var ws) ? ws.GetString() : null)).ToList()
+                            g.GetProperty("wages").TryGetProperty("source", out var ws) ? ws.GetString() : null,
+                            g.TryGetProperty("employeeShare", out var share) ? share.GetDouble() : 1)).ToList()
                         : []))
                 : new Dictionary<string, StateRules>(),
             Sources = root.GetProperty("sources").EnumerateObject()

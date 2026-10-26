@@ -49,6 +49,13 @@
       "employment": 14071160,
       "minimumWage": 7.25
     },
+    "WA": {
+      "method": "none",
+      "medianAnnual": 62990,
+      "medianHourly": 30.28,
+      "employment": 3550970,
+      "minimumWage": 17.13
+    },
     "WY": {
       "method": "none",
       "medianAnnual": 50270,

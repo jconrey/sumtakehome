@@ -37,7 +37,7 @@ public static class SiteCatalog
         new("states", "south-dakota-paycheck-calculator", "South Dakota paycheck calculator", "South Dakota take-home pay: no state income tax.", IsLive: true, StateCode: "SD"),
         new("states", "tennessee-paycheck-calculator", "Tennessee paycheck calculator", "Tennessee take-home pay: no state income tax.", IsLive: true, StateCode: "TN"),
         new("states", "texas-paycheck-calculator", "Texas paycheck calculator", "Texas take-home pay: no state income tax.", IsLive: true, StateCode: "TX"),
-        new("states", "washington-paycheck-calculator", "Washington paycheck calculator", "Washington take-home pay: no state income tax, with paid leave premiums.", IsLive: false, StateCode: "WA"),
+        new("states", "washington-paycheck-calculator", "Washington paycheck calculator", "Washington take-home pay: no state income tax, with paid leave and WA Cares premiums.", IsLive: true, StateCode: "WA"),
         new("states", "wyoming-paycheck-calculator", "Wyoming paycheck calculator", "Wyoming take-home pay: no state income tax.", IsLive: true, StateCode: "WY"),
 
         new("tools", "salary-to-hourly-calculator", "Salary to hourly calculator", "Hourly rate from a yearly salary, and salary from an hourly rate.", IsLive: false),
