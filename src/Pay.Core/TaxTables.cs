@@ -56,6 +56,9 @@ public sealed class TaxTables
     /// <summary>Form W-4, Step 2, Checkbox schedules: the box is checked (line 1g is zero).</summary>
     public WithholdingSchedules Step2Checked { get; private init; } = null!;
     public PretaxRules Pretax { get; private init; } = null!;
+    /// <summary>Federal overtime: hours in a workweek after which overtime is due, and its multiple of the regular rate.</summary>
+    public double OvertimeWeeklyHours { get; private init; }
+    public double OvertimeMultiplier { get; private init; }
     public double SocialSecurityRate { get; private init; }
     public double SocialSecurityWageBase { get; private init; }
     public double MedicareRate { get; private init; }
@@ -111,6 +114,8 @@ public sealed class TaxTables
             },
             Standard = Schedules(w.GetProperty("standard")),
             Step2Checked = Schedules(w.GetProperty("step2Checked")),
+            OvertimeWeeklyHours = root.GetProperty("overtime").GetProperty("weeklyHoursThreshold").GetDouble(),
+            OvertimeMultiplier = root.GetProperty("overtime").GetProperty("multiplier").GetDouble(),
             Pretax = new PretaxRules(
                 Exemption(root.GetProperty("pretax").GetProperty("k401")),
                 Exemption(root.GetProperty("pretax").GetProperty("hsa")),

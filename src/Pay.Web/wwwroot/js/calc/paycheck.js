@@ -35,20 +35,40 @@ export function annualTableTax(data, status, adjusted, step2Checked = false) {
  */
 
 /**
+ * Pay for the period, and its overtime part (null unless an hourly employee). Hourly: the week's pay, with hours past
+ * the overtime threshold at the overtime multiple for an employee, times the weeks in a year over the pay periods,
+ * rounded to the cent. Mirror of PaycheckTaxCalculator.GrossPay.
+ */
+function grossPay(input, periods, data) {
+  const h = input.hourly;
+  if (h == null) return { pay: nonNegative(input.pay), overtimePay: null };
+  const rate = nonNegative(h.rate);
+  const hours = nonNegative(h.hoursPerWeek);
+  const weeks = data.payPeriods.weekly;
+  if (input.type === '1099') return { pay: roundHalfUp(rate * hours * weeks / periods, 2), overtimePay: null };
+  const overtimeHours = Math.max(0, hours - data.overtime.weeklyHoursThreshold);
+  const overtimeWeekly = rate * data.overtime.multiplier * overtimeHours;
+  const weekly = rate * (hours - overtimeHours) + overtimeWeekly;
+  return { pay: roundHalfUp(weekly * weeks / periods, 2), overtimePay: roundHalfUp(overtimeWeekly * weeks / periods, 2) };
+}
+
+/**
  * Pre-tax payroll deductions per paycheck (W-2 only). Which taxes each one lowers comes from data.pretax.
  * @typedef {{k401?:number|string, hsa?:number|string, section125?:number|string}} Pretax
  */
 
 /**
- * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold', w4?:W4, pretax?:Pretax}} input
+ * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold', w4?:W4, pretax?:Pretax, hourly?:{rate:number|string, hoursPerWeek:number|string}}} input
+ *   hourly replaces pay: an hourly rate and the hours in a typical week.
  * @param {object} data the year's merged tax data (TaxTables.ClientJson)
  */
 export function computePaycheck(input, data) {
-  const pay = nonNegative(input.pay);
   const periods = data.payPeriods[input.frequency] ?? data.payPeriods.weekly;
+  const { pay, overtimePay } = grossPay(input, periods, data);
   const status = STATUS_KEYS[input.status] ?? 'single';
   let annual = pay * periods;
   const base = {
+    grossPay: pay, overtimePay,
     incomeTax: null, socialSecurity: null, medicare: null, totalTax: null, centsPerDollar: null, pretaxDeductions: null,
     selfEmploymentTax: null, incomeTaxEstimate: null, setAside: null, setAsidePercent: null,
     overWageBase: annual > data.socialSecurity.wageBase,

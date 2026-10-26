@@ -38,20 +38,29 @@ public sealed record PretaxDeductions(double K401 = 0, double Hsa = 0, double Se
     public static readonly PretaxDeductions None = new();
 }
 
-/// <param name="Pay">Gross pay for one pay period (1099: what the client pays, after business expenses).</param>
+/// <summary>Hourly pay: the rate and the hours worked in a typical week.</summary>
+public sealed record HourlyPay(double Rate, double HoursPerWeek);
+
+/// <param name="Pay">Gross pay for one pay period (1099: what the client pays, after business expenses). Ignored when
+/// <paramref name="Hourly"/> is given.</param>
 /// <param name="W4">Form W-4 entries (W-2 only; a contractor has no W-4). Null means none.</param>
 /// <param name="Pretax">Pre-tax payroll deductions per paycheck (W-2 only). Null means none.</param>
+/// <param name="Hourly">Hourly rate and hours per week, in place of <paramref name="Pay"/>. Null means salaried.</param>
 public sealed record PaycheckInput(
-    WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null, PretaxDeductions? Pretax = null);
+    WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null, PretaxDeductions? Pretax = null,
+    HourlyPay? Hourly = null);
 
 /// <summary>
-/// Per pay period. W-2 fills IncomeTax, SocialSecurity, Medicare, TotalTax, CentsPerDollar and PretaxDeductions (the
+/// Per pay period. GrossPay is the pay entered, or the hourly pay worked out; OvertimePay is its overtime part (hourly
+/// employees only). W-2 fills IncomeTax, SocialSecurity, Medicare, TotalTax, CentsPerDollar and PretaxDeductions (the
 /// deductions taken, capped at the pay); 1099 fills SelfEmploymentTax, IncomeTaxEstimate, SetAside and SetAsidePercent.
 /// TakeHome is pay minus deductions and taxes (W-2) or minus the set-aside (1099). The notes flag yearly Social Security
 /// and Medicare wages over the wage base or the Additional Medicare threshold, which per-paycheck math can't follow
 /// without year-to-date pay.
 /// </summary>
 public sealed record PaycheckResult(
+    double GrossPay,
+    double? OvertimePay,
     double? IncomeTax,
     double? SocialSecurity,
     double? Medicare,
@@ -67,7 +76,8 @@ public sealed record PaycheckResult(
     bool OverAdditionalMedicare);
 
 /// <summary>
-/// Federal taxes on one paycheck, from the year's IRS tables (<see cref="TaxTables"/>).
+/// Federal taxes on one paycheck, from the year's IRS tables (<see cref="TaxTables"/>). Hourly pay is figured per
+/// workweek, with overtime past the federal threshold for employees, then spread over the year's pay periods.
 /// W-2: income tax withholding by Pub 15-T Worksheet 1A for a 2020-or-later Form W-4 (<see cref="W4"/>): the tax for
 /// the period is rounded to the dollar, then Step 4(c) is added as entered; Social Security and Medicare from Pub 15,
 /// rounded to the cent, on wages less the pre-tax deductions each tax excludes (<see cref="PretaxRules"/>). 1099: self-employment tax on 92.35% of
@@ -79,8 +89,8 @@ public static class PaycheckTaxCalculator
 {
     public static PaycheckResult Calculate(PaycheckInput input, TaxTables t)
     {
-        var pay = Units.NonNegative(input.Pay);
         var periods = t.PayPeriods[input.Frequency];
+        var (pay, overtimePay) = GrossPay(input, periods, t);
         var annual = pay * periods;
         var overBase = annual > t.SocialSecurityWageBase;
         var overAdditional = annual > t.AdditionalMedicareThreshold;
@@ -116,7 +126,7 @@ public static class PaycheckTaxCalculator
             var medicare = RoundHalfUp(ficaWages * t.MedicareRate, 2);
             var total = RoundHalfUp(incomeTax + ss + medicare, 2);
             int? cents = pay > 0 ? (int)RoundHalfUp(total / pay * 100, 0) : null;
-            return new PaycheckResult(incomeTax, ss, medicare, total, cents, RoundHalfUp(deducted, 2), null, null, null, null,
+            return new PaycheckResult(pay, overtimePay, incomeTax, ss, medicare, total, cents, RoundHalfUp(deducted, 2), null, null, null, null,
                 RoundHalfUp(pay - deducted - total, 2), overBase, overAdditional);
         }
 
@@ -128,8 +138,32 @@ public static class PaycheckTaxCalculator
         var income = RoundHalfUp(t.AnnualTableTax(input.Status, taxable) / periods, 2);
         var aside = RoundHalfUp(se + income, 2);
         double? percent = pay > 0 ? aside / pay * 100 : null;
-        return new PaycheckResult(null, null, null, null, null, null, se, income, aside, percent,
+        return new PaycheckResult(pay, overtimePay, null, null, null, null, null, null, se, income, aside, percent,
             RoundHalfUp(pay - aside, 2), overBase, overAdditional);
+    }
+
+    /// <summary>
+    /// Pay for the period, and its overtime part (null unless an hourly employee). Hourly: the week's pay, with hours past
+    /// the overtime threshold at the overtime multiple for an employee, times the weeks in a year over the pay periods,
+    /// rounded to the cent.
+    /// </summary>
+    private static (double Pay, double? Overtime) GrossPay(PaycheckInput input, int periods, TaxTables t)
+    {
+        if (input.Hourly is not { } h)
+        {
+            return (Units.NonNegative(input.Pay), null);
+        }
+        var rate = Units.NonNegative(h.Rate);
+        var hours = Units.NonNegative(h.HoursPerWeek);
+        var weeks = t.PayPeriods[PayFrequency.Weekly];
+        if (input.Type != WorkerType.W2)
+        {
+            return (RoundHalfUp(rate * hours * weeks / periods, 2), null);
+        }
+        var overtimeHours = Math.Max(0, hours - t.OvertimeWeeklyHours);
+        var overtimeWeekly = rate * t.OvertimeMultiplier * overtimeHours;
+        var weekly = rate * (hours - overtimeHours) + overtimeWeekly;
+        return (RoundHalfUp(weekly * weeks / periods, 2), RoundHalfUp(overtimeWeekly * weeks / periods, 2));
     }
 
     /// <summary>Halves round up (Pub 15-T: 50 cents and over to the next dollar). The tiny nudge absorbs binary noise
