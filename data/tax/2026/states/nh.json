@@ -1,0 +1,28 @@
+{
+  "_comment": "New Hampshire paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "NH",
+  "name": "New Hampshire",
+  "method": "none",
+  "source": "nh-dra",
+  "cite": "The State of New Hampshire does not have an income tax on an individual's reported W-2 wages.",
+  "programs": [],
+  "notes": [
+    {
+      "text": "New Hampshire's Interest and Dividends Tax, which never applied to wages, was repealed for taxable periods beginning after December 31, 2024.",
+      "source": "nh-dra"
+    }
+  ],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "New Hampshire, all occupations (00-0000), May 2025 (data.bls.gov/oes area 3300000)",
+    "medianAnnual": 55880,
+    "medianHourly": 26.87,
+    "employment": 683290
+  },
+  "minimumWage": {
+    "source": "dol-state-minimum-wage",
+    "cite": "New Hampshire: basic minimum rate $7.25 per hour; the New Hampshire minimum wage equals the federal minimum wage when set below the federal rate.",
+    "hourly": 7.25
+  }
+}

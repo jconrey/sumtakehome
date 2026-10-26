@@ -6,14 +6,23 @@ namespace Pay.Core;
 
 /// <summary>
 /// The tax-data files for each year: data/tax/&lt;year&gt;/**/*.json, embedded. Merges a year's files into one JSON
-/// object (each file's top-level sections side by side; sources.json supplies "sources"), which TaxTables reads and
-/// pages inline for the JavaScript. tests/js/tax-data.js merges the same way for the Node tests.
+/// object (each file's top-level sections side by side; sources.json supplies "sources"; each states/&lt;code&gt;.json
+/// becomes states.&lt;CODE&gt;), which TaxTables reads and pages inline for the JavaScript. tests/js/tax-data.js merges the same way for the Node tests.
 /// </summary>
 public static class TaxData
 {
     private const string Prefix = "Pay.Core.tax/";
     private const string SourcesFile = "sources.json";
+    private const string StatesFolder = "states/";
     private static readonly HashSet<string> NotSections = ["_comment", "taxYear"];
+    /// <summary>How a state's file says it taxes wages (see the tax-data model in docs/architecture.md).</summary>
+    public static readonly IReadOnlySet<string> StateMethods = new HashSet<string> { "none", "flat", "brackets", "custom" };
+
+    /// <summary>"2026/states/tx.json" → "TX"; null for any other file.</summary>
+    private static string? StateCode(int year, string path) =>
+        path.StartsWith($"{year}/{StatesFolder}", StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.Ordinal)
+            ? Path.GetFileNameWithoutExtension(path).ToUpperInvariant()
+            : null;
 
     /// <summary>Every embedded file, keyed by its path under data/tax ("2026/federal.json").</summary>
     public static IReadOnlyDictionary<string, string> Files { get; } = ReadEmbeddedFiles();
@@ -33,8 +42,19 @@ public static class TaxData
         }
 
         var merged = new JsonObject { ["taxYear"] = year };
-        foreach (var (_, json) in FilesFor(year, Files))
+        var states = new JsonObject();
+        foreach (var (path, json) in FilesFor(year, Files))
         {
+            if (StateCode(year, path) is { } code)
+            {
+                var state = new JsonObject();
+                foreach (var (key, value) in JsonNode.Parse(json)!.AsObject())
+                {
+                    if (!NotSections.Contains(key)) state[key] = value?.DeepClone();
+                }
+                states[code] = state;
+                continue;
+            }
             foreach (var (key, value) in JsonNode.Parse(json)!.AsObject())
             {
                 if (!NotSections.Contains(key))
@@ -43,13 +63,15 @@ public static class TaxData
                 }
             }
         }
+        merged["states"] = states;
         return merged;
     }
 
     /// <summary>
     /// Everything wrong with a year's files: unparsable JSON, a taxYear that doesn't match the folder, a section
-    /// defined in two files, a source missing its title, https URL, publisher or retrieved date, or a number that no
-    /// enclosing object attributes to a source in sources.json.
+    /// defined in two files, a source missing its title, https URL, publisher or retrieved date, a number that no
+    /// enclosing object attributes to a source in sources.json, or a state file whose code doesn't match its name, whose
+    /// method is unknown, or which names no source.
     /// </summary>
     public static IReadOnlyList<string> Validate(int year) => Validate(year, Files);
 
@@ -120,6 +142,11 @@ public static class TaxData
             {
                 errors.Add($"{path}: taxYear must be {year}");
             }
+            if (StateCode(year, path) is { } code)
+            {
+                CheckState(root, code, path, sourceKeys, errors);
+                continue;
+            }
             foreach (var (key, node) in root)
             {
                 if (NotSections.Contains(key))
@@ -137,6 +164,43 @@ public static class TaxData
             }
         }
         return errors;
+    }
+
+    /// <summary>A state file: its code matches the file name, its method is known, it names a source, and so does each note.</summary>
+    private static void CheckState(JsonObject root, string code, string path, HashSet<string> keys, List<string> errors)
+    {
+        if (Text(root["code"]) != code)
+        {
+            errors.Add($"{path}: code must be \"{code}\" to match the file name");
+        }
+        if (string.IsNullOrWhiteSpace(Text(root["name"])))
+        {
+            errors.Add($"{path}: has no name");
+        }
+        if (Text(root["method"]) is not { } method || !StateMethods.Contains(method))
+        {
+            errors.Add($"{path}: method must be one of {string.Join(", ", StateMethods)}");
+        }
+        if (root["source"] is null)
+        {
+            errors.Add($"{path}: names no source");
+        }
+        if (root["hourlyNote"] is { } hourlyNote
+            && (string.IsNullOrWhiteSpace(Text(hourlyNote["text"])) || hourlyNote["source"] is null))
+        {
+            errors.Add($"{path}: hourlyNote needs text and a source");
+        }
+        if (root["notes"] is JsonArray notes)
+        {
+            for (var i = 0; i < notes.Count; i++)
+            {
+                if (string.IsNullOrWhiteSpace(Text(notes[i]?["text"])) || notes[i]?["source"] is null)
+                {
+                    errors.Add($"{path}: notes[{i}] needs text and a source");
+                }
+            }
+        }
+        CheckSourced(root, $"states.{code}", null, path, keys, errors);
     }
 
     /// <summary>Every number must sit inside an object (or one of its parents) whose "source" is a known key.</summary>

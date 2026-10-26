@@ -21,6 +21,7 @@ npm test                                    # page JavaScript vs the same vector
 dotnet run --project src/Pay.Web            # http://localhost:5215
 node tools/export-static.js <url> out       # static export (needs the site running)
 python3 tools/test-vectors/federal.py > data/test-vectors/federal.json   # regenerate expected values
+python3 tools/test-vectors/states.py > data/test-vectors/states.json     # state figures, transcribed separately
 ```
 
 Node has no dependencies; never add an npm package without asking.

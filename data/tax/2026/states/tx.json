@@ -1,0 +1,22 @@
+{
+  "_comment": "Texas paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "TX",
+  "name": "Texas",
+  "method": "none",
+  "source": "tx-comptroller",
+  "cite": "Texas has no state income tax.",
+  "programs": [],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "Texas, all occupations (00-0000), May 2025 (data.bls.gov/oes area 4800000)",
+    "medianAnnual": 48620,
+    "medianHourly": 23.38,
+    "employment": 14071160
+  },
+  "minimumWage": {
+    "source": "dol-state-minimum-wage",
+    "cite": "Texas: basic minimum rate $7.25 per hour, the federal minimum wage.",
+    "hourly": 7.25
+  }
+}

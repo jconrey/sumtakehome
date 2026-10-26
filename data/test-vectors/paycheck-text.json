@@ -1,5 +1,5 @@
 {
-  "_comment": "What a paycheck page says, written by hand for a few results from federal.json. Checked against PaycheckText.cs (xUnit) and paycheck-text.js (Node) so live results read the same as the server render. Each case names a federal.json case for its input; hourly says whether the hourly toggle is on.",
+  "_comment": "What a paycheck page says, written by hand for a few results from federal.json. Checked against PaycheckText.cs (xUnit) and paycheck-text.js (Node) so live results read the same as the server render. Each case names a federal.json case for its input; hourly says whether the hourly toggle is on; state, when present, is the state the page is for (its code is also in the federal case's input).",
   "cases": [
     {
       "federalCase": "W-2 $60,000 a year, biweekly single",
@@ -9,13 +9,30 @@
       "answer": "From $2,307.69 every two weeks, about $369.54 goes to federal taxes. You take home $1,938.15.",
       "shareOfPay": "Federal taxes take 16¢ of each dollar.",
       "lines": [
-        ["Gross pay", "$2,307.69"],
-        ["Federal income tax", "$193.00"],
-        ["Social Security (6.2%)", "$143.08"],
-        ["Medicare (1.45%)", "$33.46"],
-        ["Take-home pay", "$1,938.15"]
+        [
+          "Gross pay",
+          "$2,307.69"
+        ],
+        [
+          "Federal income tax",
+          "$193.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$143.08"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$33.46"
+        ],
+        [
+          "Take-home pay",
+          "$1,938.15"
+        ]
       ],
-      "notes": ["Federal taxes only: state and local income taxes aren't included."]
+      "notes": [
+        "Federal taxes only: state and local income taxes aren't included."
+      ]
     },
     {
       "federalCase": "W-2 $2,500 semimonthly married, all three deductions",
@@ -25,14 +42,34 @@
       "answer": "From $2,500.00 twice a month, about $257.30 goes to federal taxes and $345.50 to pre-tax deductions. You take home $1,897.20.",
       "shareOfPay": "Federal taxes take 10¢ of each dollar.",
       "lines": [
-        ["Gross pay", "$2,500.00"],
-        ["Federal income tax", "$81.00"],
-        ["Social Security (6.2%)", "$142.88"],
-        ["Medicare (1.45%)", "$33.42"],
-        ["Pre-tax deductions", "$345.50"],
-        ["Take-home pay", "$1,897.20"]
+        [
+          "Gross pay",
+          "$2,500.00"
+        ],
+        [
+          "Federal income tax",
+          "$81.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$142.88"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$33.42"
+        ],
+        [
+          "Pre-tax deductions",
+          "$345.50"
+        ],
+        [
+          "Take-home pay",
+          "$1,897.20"
+        ]
       ],
-      "notes": ["Federal taxes only: state and local income taxes aren't included."]
+      "notes": [
+        "Federal taxes only: state and local income taxes aren't included."
+      ]
     },
     {
       "federalCase": "W-2 $18/hour, 50 hours, semimonthly married",
@@ -42,12 +79,30 @@
       "answer": "From $2,145.00 twice a month, about $244.09 goes to federal taxes. You take home $1,900.91.",
       "shareOfPay": "Federal taxes take 11¢ of each dollar.",
       "lines": [
-        ["Gross pay", "$2,145.00"],
-        ["Overtime, included above", "$585.00"],
-        ["Federal income tax", "$80.00"],
-        ["Social Security (6.2%)", "$132.99"],
-        ["Medicare (1.45%)", "$31.10"],
-        ["Take-home pay", "$1,900.91"]
+        [
+          "Gross pay",
+          "$2,145.00"
+        ],
+        [
+          "Overtime, included above",
+          "$585.00"
+        ],
+        [
+          "Federal income tax",
+          "$80.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$132.99"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$31.10"
+        ],
+        [
+          "Take-home pay",
+          "$1,900.91"
+        ]
       ],
       "notes": [
         "Federal taxes only: state and local income taxes aren't included.",
@@ -62,11 +117,26 @@
       "answer": "From $4,000.00 a week, about $1,049.00 goes to federal taxes. You take home $2,951.00.",
       "shareOfPay": "Federal taxes take 26¢ of each dollar.",
       "lines": [
-        ["Gross pay", "$4,000.00"],
-        ["Federal income tax", "$743.00"],
-        ["Social Security (6.2%)", "$248.00"],
-        ["Medicare (1.45%)", "$58.00"],
-        ["Take-home pay", "$2,951.00"]
+        [
+          "Gross pay",
+          "$4,000.00"
+        ],
+        [
+          "Federal income tax",
+          "$743.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$248.00"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$58.00"
+        ],
+        [
+          "Take-home pay",
+          "$2,951.00"
+        ]
       ],
       "notes": [
         "Federal taxes only: state and local income taxes aren't included.",
@@ -82,11 +152,26 @@
       "answer": "Nothing is withheld from 1099 pay, so from $5,000.00 a week set aside about $1,530.20 for federal taxes. That leaves $3,469.80.",
       "shareOfPay": "That's 30.6% of your pay.",
       "lines": [
-        ["Gross pay", "$5,000.00"],
-        ["Self-employment tax", "$573.87"],
-        ["Income tax (estimate)", "$956.33"],
-        ["Set aside", "$1,530.20"],
-        ["Left after setting aside", "$3,469.80"]
+        [
+          "Gross pay",
+          "$5,000.00"
+        ],
+        [
+          "Self-employment tax",
+          "$573.87"
+        ],
+        [
+          "Income tax (estimate)",
+          "$956.33"
+        ],
+        [
+          "Set aside",
+          "$1,530.20"
+        ],
+        [
+          "Left after setting aside",
+          "$3,469.80"
+        ]
       ],
       "notes": [
         "Federal taxes only: state and local income taxes aren't included.",
@@ -103,13 +188,150 @@
       "answer": "Enter your pay to see your take-home pay.",
       "shareOfPay": "",
       "lines": [
-        ["Gross pay", "$0.00"],
-        ["Federal income tax", "$0.00"],
-        ["Social Security (6.2%)", "$0.00"],
-        ["Medicare (1.45%)", "$0.00"],
-        ["Take-home pay", "$0.00"]
+        [
+          "Gross pay",
+          "$0.00"
+        ],
+        [
+          "Federal income tax",
+          "$0.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$0.00"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$0.00"
+        ],
+        [
+          "Take-home pay",
+          "$0.00"
+        ]
       ],
-      "notes": ["Federal taxes only: state and local income taxes aren't included."]
+      "notes": [
+        "Federal taxes only: state and local income taxes aren't included."
+      ]
+    },
+    {
+      "federalCase": "W-2 $60,000 a year, biweekly single, Texas",
+      "hourly": false,
+      "state": "TX",
+      "primaryLabel": "Take-home pay",
+      "primary": "$1,938.15",
+      "answer": "From $2,307.69 every two weeks, about $369.54 goes to taxes. You take home $1,938.15. Texas has no state income tax.",
+      "shareOfPay": "Taxes take 16¢ of each dollar.",
+      "lines": [
+        [
+          "Gross pay",
+          "$2,307.69"
+        ],
+        [
+          "Federal income tax",
+          "$193.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$143.08"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$33.46"
+        ],
+        [
+          "Texas income tax",
+          "$0.00"
+        ],
+        [
+          "Take-home pay",
+          "$1,938.15"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included."
+      ]
+    },
+    {
+      "federalCase": "1099 $80,000 a year, monthly single, Wyoming",
+      "hourly": false,
+      "state": "WY",
+      "primaryLabel": "Set aside for taxes",
+      "primary": "$1,569.19",
+      "answer": "Nothing is withheld from 1099 pay, so from $6,666.67 a month set aside about $1,569.19 for taxes. That leaves $5,097.48. Wyoming has no state income tax.",
+      "shareOfPay": "That's 23.5% of your pay.",
+      "lines": [
+        [
+          "Gross pay",
+          "$6,666.67"
+        ],
+        [
+          "Self-employment tax",
+          "$941.97"
+        ],
+        [
+          "Income tax (estimate)",
+          "$627.22"
+        ],
+        [
+          "Wyoming income tax",
+          "$0.00"
+        ],
+        [
+          "Set aside",
+          "$1,569.19"
+        ],
+        [
+          "Left after setting aside",
+          "$5,097.48"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included.",
+        "The qualified business income deduction, which can lower income tax, isn't included."
+      ]
+    },
+    {
+      "federalCase": "W-2 $16/hour, 45 hours, weekly single, Nevada",
+      "hourly": true,
+      "state": "NV",
+      "primaryLabel": "Take-home pay",
+      "primary": "$652.86",
+      "answer": "From $760.00 a week, about $107.14 goes to taxes. You take home $652.86. Nevada has no state income tax.",
+      "shareOfPay": "Taxes take 14¢ of each dollar.",
+      "lines": [
+        [
+          "Gross pay",
+          "$760.00"
+        ],
+        [
+          "Overtime, included above",
+          "$120.00"
+        ],
+        [
+          "Federal income tax",
+          "$49.00"
+        ],
+        [
+          "Social Security (6.2%)",
+          "$47.12"
+        ],
+        [
+          "Medicare (1.45%)",
+          "$11.02"
+        ],
+        [
+          "Nevada income tax",
+          "$0.00"
+        ],
+        [
+          "Take-home pay",
+          "$652.86"
+        ]
+      ],
+      "notes": [
+        "Local taxes, if any, aren't included.",
+        "Nevada also requires overtime after 8 hours in a workday for employees paid less than 1½ times its minimum wage, which this weekly estimate doesn't include."
+      ]
     }
   ]
 }

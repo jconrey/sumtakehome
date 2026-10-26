@@ -25,6 +25,7 @@
     "fica.wages": { "label": "Wages for Social Security and Medicare", "formula": "Gross pay − the pre-tax deductions that lower these taxes", "format": "money" },
     "fica.socialSecurity": { "label": "Social Security", "formula": "Wages for Social Security and Medicare × the Social Security rate, to the cent", "format": "money" },
     "fica.medicare": { "label": "Medicare", "formula": "Wages for Social Security and Medicare × the Medicare rate, to the cent", "format": "money" },
+    "state.incomeTax": { "label": "State income tax", "formula": "From the state's own rules for the year; zero where the state doesn't tax wages", "format": "money" },
 
     "se.annualNet": { "label": "Net earnings for the year", "formula": "Pay per period × periods in a year", "format": "money" },
     "se.base": { "label": "Earnings subject to self-employment tax", "formula": "Net earnings × the share subject to the tax", "format": "money" },
@@ -41,8 +42,8 @@
     "income.annualTentative": { "label": "Income tax for the year", "formula": "Tax for the brackets below + rate × (income taxed − bracket start)", "format": "money" },
     "income.perPeriod": { "label": "Income tax per period", "formula": "Income tax for the year ÷ periods in a year, to the cent", "format": "money" },
 
-    "total.taxes": { "label": "Total taxes this paycheck", "formula": "Federal income tax + Social Security + Medicare", "format": "money" },
-    "total.setAside": { "label": "Set aside each period", "formula": "Self-employment tax + income tax per period", "format": "money" },
+    "total.taxes": { "label": "Total taxes this paycheck", "formula": "Federal income tax + Social Security + Medicare + state income tax", "format": "money" },
+    "total.setAside": { "label": "Set aside each period", "formula": "Self-employment tax + income tax per period + state income tax", "format": "money" },
     "total.takeHome": { "label": "Take-home pay", "formula": "Gross pay − pre-tax deductions − taxes (or − the set-aside, for a contractor)", "format": "money" }
   }
 }

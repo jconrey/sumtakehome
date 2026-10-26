@@ -17,7 +17,7 @@ const close = (actual, expected, label, tol = vectors.tolerance) => {
 for (const { name, input, expected } of vectors.cases) {
   test(`federal: ${name}`, () => {
     const r = computePaycheck(input, data);
-    for (const key of ['grossPay', 'overtimePay', 'incomeTax', 'socialSecurity', 'medicare', 'totalTax', 'takeHome', 'pretaxDeductions', 'selfEmploymentTax', 'incomeTaxEstimate', 'setAside']) {
+    for (const key of ['grossPay', 'overtimePay', 'incomeTax', 'socialSecurity', 'medicare', 'totalTax', 'takeHome', 'pretaxDeductions', 'stateIncomeTax', 'selfEmploymentTax', 'incomeTaxEstimate', 'setAside']) {
       close(r[key], expected[key], key);
     }
     close(r.setAsidePercent, expected.setAsidePercent, 'setAsidePercent', 0.0001);

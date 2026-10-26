@@ -37,6 +37,84 @@
       "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes",
       "publisher": "Internal Revenue Service",
       "retrieved": "2026-10-25"
+    },
+    "tx-comptroller": {
+      "title": "Texas Is Open for Small Business (Fiscal Notes, 2025)",
+      "url": "https://comptroller.texas.gov/economy/fiscal-notes/industry/2025/small-biz-info/",
+      "publisher": "Texas Comptroller of Public Accounts",
+      "retrieved": "2026-10-25"
+    },
+    "fl-dor": {
+      "title": "Report Tax Violations",
+      "url": "https://floridarevenue.com/taxes/compliance/Pages/violations.aspx",
+      "publisher": "Florida Department of Revenue",
+      "retrieved": "2026-10-25"
+    },
+    "nv-constitution": {
+      "title": "Constitution of the State of Nevada, Article 10, Section 1, subsection 9",
+      "url": "https://www.leg.state.nv.us/const/nvconst.html",
+      "publisher": "Nevada Legislature",
+      "retrieved": "2026-10-25"
+    },
+    "nh-dra": {
+      "title": "Interest & Dividends Tax",
+      "url": "https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax",
+      "publisher": "New Hampshire Department of Revenue Administration",
+      "retrieved": "2026-10-25"
+    },
+    "sd-dor": {
+      "title": "Taxes (individuals)",
+      "url": "https://dor.sd.gov/individuals/taxes/",
+      "publisher": "South Dakota Department of Revenue",
+      "retrieved": "2026-10-25"
+    },
+    "tn-dor": {
+      "title": "GEN-34 - Income Tax Withholding",
+      "url": "https://revenue.support.tn.gov/hc/en-us/articles/360057595051-GEN-34-Income-Tax-Withholding",
+      "publisher": "Tennessee Department of Revenue",
+      "retrieved": "2026-10-25"
+    },
+    "wy-about": {
+      "title": "About Wyoming",
+      "url": "https://www.wyo.gov/about-wyoming",
+      "publisher": "State of Wyoming",
+      "retrieved": "2026-10-25"
+    },
+    "bls-oews-2025": {
+      "title": "May 2025 State Occupational Employment and Wage Estimates",
+      "url": "https://www.bls.gov/oes/2025/may/oessrcst.htm",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "retrieved": "2026-10-25"
+    },
+    "dol-state-minimum-wage": {
+      "title": "State Minimum Wage Laws (updated July 1, 2026)",
+      "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "retrieved": "2026-10-25"
+    },
+    "fl-commerce-minimum-wage": {
+      "title": "Florida Minimum Wage",
+      "url": "https://floridajobs.org/florida-minimum-wage",
+      "publisher": "Florida Department of Commerce",
+      "retrieved": "2026-10-25"
+    },
+    "nv-constitution-minimum-wage": {
+      "title": "Constitution of the State of Nevada, Article 15, Section 16",
+      "url": "https://www.leg.state.nv.us/const/nvconst.html",
+      "publisher": "Nevada Legislature",
+      "retrieved": "2026-10-25"
+    },
+    "nv-nrs-608-018": {
+      "title": "NRS 608.018, Compensation for overtime",
+      "url": "https://www.leg.state.nv.us/nrs/NRS-608.html",
+      "publisher": "Nevada Legislature",
+      "retrieved": "2026-10-25"
+    },
+    "sd-dlr-minimum-wage": {
+      "title": "Minimum Wage",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
+      "publisher": "South Dakota Department of Labor and Regulation",
+      "retrieved": "2026-10-25"
     }
   }
 }

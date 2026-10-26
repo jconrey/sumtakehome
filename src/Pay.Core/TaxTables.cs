@@ -36,6 +36,24 @@ public sealed record PretaxExemption(bool IncomeTax, bool SocialSecurityMedicare
 /// <summary>Federal treatment of each pre-tax deduction the calculator takes, from the data's "pretax" section.</summary>
 public sealed record PretaxRules(PretaxExemption K401, PretaxExemption Hsa, PretaxExemption Section125);
 
+/// <summary>A sourced fact about a state, for its "how this state taxes your paycheck" section.</summary>
+public sealed record StateNote(string Text, string Source);
+
+/// <summary>Pay in the state for its pages' examples: medians and employment for all occupations (BLS OEWS).</summary>
+public sealed record StateWages(double MedianAnnual, double MedianHourly, double Employment, string Source);
+
+/// <summary>The minimum wage in effect for the year's pay; Effective is the date it took effect, if the source gives it.</summary>
+public sealed record StateMinimumWage(double Hourly, string Source, string Cite, DateOnly? Effective);
+
+/// <summary>
+/// One state's paycheck rules, from data/tax/&lt;year&gt;/states/&lt;code&gt;.json. Method "none": no state income tax on
+/// wages. Cite is the source's own words for the rule. HourlyNote is shown with hourly results (for example, a state's
+/// own overtime rule the weekly estimate leaves out).
+/// </summary>
+public sealed record StateRules(
+    string Code, string Name, string Method, string Source, string Cite, IReadOnlyList<StateNote> Notes,
+    StateWages? Wages = null, StateMinimumWage? MinimumWage = null, StateNote? HourlyNote = null);
+
 /// <summary>A publication the tax data cites, from data/tax/&lt;year&gt;/sources.json.</summary>
 public sealed record TaxSource(string Title, string Url, string Publisher, DateOnly Retrieved);
 
@@ -70,6 +88,9 @@ public sealed class TaxTables
     public double SelfEmploymentDeductibleShare { get; private init; }
     /// <summary>Expected tax owed at which estimated payments are generally required.</summary>
     public double EstimatedTaxThreshold { get; private init; }
+
+    /// <summary>States with data for the year, by code ("TX").</summary>
+    public IReadOnlyDictionary<string, StateRules> States { get; private init; } = null!;
 
     /// <summary>Sources by key ("p15t", "p15", "tc554").</summary>
     public IReadOnlyDictionary<string, TaxSource> Sources { get; private init; } = null!;
@@ -130,6 +151,28 @@ public sealed class TaxTables
             SelfEmploymentMedicareRate = se.GetProperty("medicareRate").GetDouble(),
             SelfEmploymentDeductibleShare = se.GetProperty("deductibleShare").GetDouble(),
             EstimatedTaxThreshold = root.GetProperty("estimatedTax").GetProperty("threshold").GetDouble(),
+            States = root.TryGetProperty("states", out var states)
+                ? states.EnumerateObject().ToDictionary(p => p.Name, p => new StateRules(
+                    p.Value.GetProperty("code").GetString()!,
+                    p.Value.GetProperty("name").GetString()!,
+                    p.Value.GetProperty("method").GetString()!,
+                    p.Value.GetProperty("source").GetString()!,
+                    p.Value.GetProperty("cite").GetString()!,
+                    p.Value.TryGetProperty("notes", out var notes)
+                        ? notes.EnumerateArray().Select(n => new StateNote(n.GetProperty("text").GetString()!, n.GetProperty("source").GetString()!)).ToList()
+                        : [],
+                    p.Value.TryGetProperty("wages", out var w)
+                        ? new StateWages(w.GetProperty("medianAnnual").GetDouble(), w.GetProperty("medianHourly").GetDouble(),
+                            w.GetProperty("employment").GetDouble(), w.GetProperty("source").GetString()!)
+                        : null,
+                    p.Value.TryGetProperty("minimumWage", out var mw)
+                        ? new StateMinimumWage(mw.GetProperty("hourly").GetDouble(), mw.GetProperty("source").GetString()!, mw.GetProperty("cite").GetString()!,
+                            mw.TryGetProperty("effective", out var eff) ? DateOnly.ParseExact(eff.GetString()!, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null)
+                        : null,
+                    p.Value.TryGetProperty("hourlyNote", out var hn)
+                        ? new StateNote(hn.GetProperty("text").GetString()!, hn.GetProperty("source").GetString()!)
+                        : null))
+                : new Dictionary<string, StateRules>(),
             Sources = root.GetProperty("sources").EnumerateObject()
                 .ToDictionary(p => p.Name, p => new TaxSource(
                     p.Value.GetProperty("title").GetString()!,

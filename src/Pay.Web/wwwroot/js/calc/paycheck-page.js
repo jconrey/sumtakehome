@@ -1,5 +1,6 @@
-// Page wiring for the paycheck calculator (browser only). The server renders the page with results already calculated
-// (Pages/Index.cshtml.cs); this keeps them live with the same engine and wording, shows only the fields that apply, and
+// Page wiring for the paycheck calculator (browser only), on the national page and every state page (data-state on the
+// calculator holds the state's code). The server renders the page with results already calculated
+// (Pages/PaycheckPageModel.cs); this keeps them live with the same engine and wording, shows only the fields that apply, and
 // mirrors the inputs into the URL so any result can be shared:
 // ?type=w2&basis=salary&salary=60000&per=year&frequency=biweekly&status=single
 import { computePaycheck } from './paycheck.js';
@@ -15,6 +16,8 @@ const AMOUNTS = ['salary', 'rate', 'hours', 'step3', 'step4a', 'step4b', 'step4c
 function initPage(root) {
   const data = JSON.parse(document.getElementById('tax-data').textContent);
   const labels = JSON.parse(document.getElementById('trace-labels').textContent);
+  const stateCode = root.dataset.state || null;
+  const state = stateCode ? data.states[stateCode] : null;
   const form = root.querySelector('form');
   const field = (name) => form.elements.namedItem(name);
   const radio = (name, allowed) => {
@@ -29,7 +32,7 @@ function initPage(root) {
     root.querySelectorAll(`[data-out="${key}"]`).forEach((el) => { el.textContent = value; });
   };
 
-  /** The same input Pages/Index.cshtml.cs builds from the query string. */
+  /** The same input Pages/PaycheckPageModel.cs builds from the query string. */
   function readInput() {
     const type = radio('type', TYPES);
     const hourly = radio('basis', BASES) === 'hourly';
@@ -48,6 +51,7 @@ function initPage(root) {
       },
       pretax: { k401: field('k401').value, hsa: field('hsa').value, section125: field('section125').value },
     };
+    if (stateCode) input.state = stateCode;
     if (hourly) input.hourly = { rate: field('rate').value, hoursPerWeek: field('hours').value };
     else if (per === 'year') input.annualPay = field('salary').value;
     return { input, hourly };
@@ -91,15 +95,15 @@ function initPage(root) {
     showFields(type, hourly);
     setOut('primaryLabel', text.primaryLabel(type));
     setOut('primary', text.primaryText(type, r));
-    setOut('answer', text.answerText(type, frequency, r));
-    setOut('shareOfPay', text.shareOfPayText(type, r));
-    root.querySelector('[data-lines]').replaceChildren(...text.lines(type, r, data).map(([label, value]) => {
+    setOut('answer', text.answerText(type, frequency, r, state));
+    setOut('shareOfPay', text.shareOfPayText(type, r, state));
+    root.querySelector('[data-lines]').replaceChildren(...text.lines(type, r, data, state).map(([label, value]) => {
       const div = document.createElement('div');
       div.append(Object.assign(document.createElement('dt'), { textContent: label }), Object.assign(document.createElement('dd'), { textContent: value }));
       return div;
     }));
     root.querySelector('[data-notes]').replaceChildren(
-      ...text.notes(type, frequency, hourly, r, data).map((n) => Object.assign(document.createElement('li'), { textContent: n })));
+      ...text.notes(type, frequency, hourly, r, data, state).map((n) => Object.assign(document.createElement('li'), { textContent: n })));
     document.querySelector('[data-math]')?.replaceChildren(...text.mathRows(r, labels).map((cells) => row(cells, true)));
     syncUrl(type, hourly);
   }

@@ -1,5 +1,6 @@
 // What a paycheck page says about a result. Mirror of src/Pay.Web/Site/PaycheckText.cs and NumberText.cs; both are
-// checked against data/test-vectors/paycheck-text.json.
+// checked against data/test-vectors/paycheck-text.json. A state page passes its state's rules (data.states[code]); the
+// national page passes none (federal only).
 
 /**
  * Up to maxDecimals places, trailing zeros dropped, US grouping: 25, 33.33, 1,234.5. Halves round up by value as typed,
@@ -32,34 +33,40 @@ export const primaryLabel = (type) => (type === '1099' ? 'Set aside for taxes' :
 
 export const primaryText = (type, r) => money(type === '1099' ? r.setAside : r.takeHome);
 
-export function answerText(type, frequency, r) {
+/** "Texas has no state income tax." for a state that doesn't tax wages; empty otherwise. */
+const stateSentence = (state) => (state?.method === 'none' ? ` ${state.name} has no state income tax.` : '');
+
+export function answerText(type, frequency, r, state = null) {
   if (r.grossPay === 0) return 'Enter your pay to see your take-home pay.';
   const period = periodText(frequency);
+  const taxes = state == null ? 'federal taxes' : 'taxes';
   if (type === '1099') {
     return `Nothing is withheld from 1099 pay, so from ${money(r.grossPay)} ${period} set aside about `
-      + `${money(r.setAside)} for federal taxes. That leaves ${money(r.takeHome)}.`;
+      + `${money(r.setAside)} for ${taxes}. That leaves ${money(r.takeHome)}.${stateSentence(state)}`;
   }
   const deductions = r.pretaxDeductions > 0 ? ` and ${money(r.pretaxDeductions)} to pre-tax deductions` : '';
-  return `From ${money(r.grossPay)} ${period}, about ${money(r.totalTax)} goes to federal taxes${deductions}. `
-    + `You take home ${money(r.takeHome)}.`;
+  return `From ${money(r.grossPay)} ${period}, about ${money(r.totalTax)} goes to ${taxes}${deductions}. `
+    + `You take home ${money(r.takeHome)}.${stateSentence(state)}`;
 }
 
 /** "Federal taxes take 16¢ of each dollar." or "That's 19.3% of your pay."; empty with no pay. */
-export function shareOfPayText(type, r) {
+export function shareOfPayText(type, r, state = null) {
   if (r.grossPay === 0) return '';
   return type === '1099'
     ? `That's ${formatNumber(r.setAsidePercent, 1)}% of your pay.`
-    : `Federal taxes take ${r.centsPerDollar}¢ of each dollar.`;
+    : `${state == null ? 'Federal taxes' : 'Taxes'} take ${r.centsPerDollar}¢ of each dollar.`;
 }
 
 /** Result lines as [label, value]. */
-export function lines(type, r, data) {
+export function lines(type, r, data, state = null) {
+  const stateLine = state == null ? [] : [[`${state.name} income tax`, money(r.stateIncomeTax ?? 0)]];
   const out = [['Gross pay', money(r.grossPay)]];
   if (r.overtimePay > 0) out.push(['Overtime, included above', money(r.overtimePay)]);
   if (type === '1099') {
     out.push(
       ['Self-employment tax', money(r.selfEmploymentTax)],
       ['Income tax (estimate)', money(r.incomeTaxEstimate)],
+      ...stateLine,
       ['Set aside', money(r.setAside)],
       ['Left after setting aside', money(r.takeHome)],
     );
@@ -69,6 +76,7 @@ export function lines(type, r, data) {
     ['Federal income tax', money(r.incomeTax)],
     [`Social Security (${percent(data.socialSecurity.rate)})`, money(r.socialSecurity)],
     [`Medicare (${percent(data.medicare.rate)})`, money(r.medicare)],
+    ...stateLine,
   );
   if (r.pretaxDeductions > 0) out.push(['Pre-tax deductions', money(r.pretaxDeductions)]);
   out.push(['Take-home pay', money(r.takeHome)]);
@@ -76,8 +84,8 @@ export function lines(type, r, data) {
 }
 
 /** What the estimate leaves out, for this result. */
-export function notes(type, frequency, hourly, r, data) {
-  const out = ["Federal taxes only: state and local income taxes aren't included."];
+export function notes(type, frequency, hourly, r, data, state = null) {
+  const out = [state == null ? "Federal taxes only: state and local income taxes aren't included." : "Local taxes, if any, aren't included."];
   if (type === '1099') {
     if (r.overWageBase) out.push(`The Social Security part of self-employment tax stops at ${dollars(data.socialSecurity.wageBase)} of earnings for the year; this estimate includes that.`);
     if (r.overAdditionalMedicare) out.push(`Above ${dollars(data.medicare.additionalThreshold)} for the year there's also ${percent(data.medicare.additionalRate)} Additional Medicare tax, which isn't included.`);
@@ -87,6 +95,7 @@ export function notes(type, frequency, hourly, r, data) {
   if (r.overWageBase) out.push(`Social Security stops once your pay for the year passes ${dollars(data.socialSecurity.wageBase)}; this estimate doesn't track pay so far this year.`);
   if (r.overAdditionalMedicare) out.push(`Above ${dollars(data.medicare.additionalThreshold)} for the year, employers also withhold ${percent(data.medicare.additionalRate)} Additional Medicare tax, which isn't included.`);
   if (hourly && (frequency === 'semimonthly' || frequency === 'monthly')) out.push("Hourly pay on a twice-a-month or monthly schedule is an average paycheck, since those periods don't hold whole weeks.");
+  if (hourly && state?.hourlyNote) out.push(state.hourlyNote.text);
   return out;
 }
 

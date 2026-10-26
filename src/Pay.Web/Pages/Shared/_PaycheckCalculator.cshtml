@@ -1,0 +1,154 @@
+@model Pay.Web.Pages.PaycheckPageModel
+@using Pay.Core
+@using static Pay.Web.Site.NumberText
+@using T = Pay.Web.Site.PaycheckText
+@*
+    The paycheck calculator shared by the national page and every state page: inputs, results, "Show the math", and the
+    tax data and wording paycheck-page.js needs. The page adds @section Scripts with paycheck-page.js.
+*@
+@{
+    var t = Model.Tables;
+    var r = Model.Result;
+    var input = Model.Input;
+    var year = t.Year;
+}
+
+@* The calculator, its results and "Show the math" (CLAUDE.md page template, parts 2–4). *@
+<section class="calculator" data-calculator="paycheck" data-state="@Model.State?.Code" aria-label="@(Model.State is { } st ? st.Name + " paycheck calculator" : "Paycheck calculator")">
+    <form class="calc-form" method="get" novalidate>
+        <fieldset class="shape-toggle mode-toggle">
+            <legend>How are you paid?</legend>
+            <label><input type="radio" name="type" value="w2" checked="@(!Model.Is1099)" /> Employee (W-2): taxes are withheld</label>
+            <label><input type="radio" name="type" value="1099" checked="@Model.Is1099" /> Contractor (1099): nothing is withheld</label>
+        </fieldset>
+
+        <fieldset class="shape-toggle mode-toggle">
+            <legend>Salary or hourly?</legend>
+            <label><input type="radio" name="basis" value="salary" checked="@(!Model.IsHourly)" /> Salary</label>
+            <label><input type="radio" name="basis" value="hourly" checked="@Model.IsHourly" /> Hourly</label>
+        </fieldset>
+
+        <div class="field-grid">
+            <label class="field" data-basis="salary">
+                <span>Pay before taxes</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="salary" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Salary" /></span>
+            </label>
+            <label class="field" data-basis="salary">
+                <span>That amount is</span>
+                <select name="per">
+                    <option value="year" selected="@(Model.Per == "year")">Per year</option>
+                    <option value="paycheck" selected="@(Model.Per == "paycheck")">Per paycheck</option>
+                </select>
+            </label>
+            <label class="field" data-basis="hourly">
+                <span>Hourly rate</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" /></span>
+            </label>
+            <label class="field" data-basis="hourly">
+                <span>Hours per week</span>
+                <span class="input-unit"><input name="hours" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Hours" /></span>
+                <small data-only="w2">Hours over @Format(t.OvertimeWeeklyHours, 2) are paid at @Format(t.OvertimeMultiplier, 2)× (federal overtime).</small>
+            </label>
+            <label class="field">
+                <span>How often you're paid</span>
+                <select name="frequency">
+                    @foreach (var (value, _, label) in PaycheckPageModel.Frequencies)
+                    {
+                        <option value="@value" selected="@(Model.Frequency == value)">@label</option>
+                    }
+                </select>
+            </label>
+            <label class="field">
+                <span>Filing status (W-4 Step 1(c))</span>
+                <select name="status">
+                    @foreach (var (value, _, label) in PaycheckPageModel.Statuses)
+                    {
+                        <option value="@value" selected="@(Model.Status == value)">@label</option>
+                    }
+                </select>
+            </label>
+        </div>
+
+        <details class="adjustments" data-only="w2" open="@Model.HasAdjustments">
+            <summary>W-4 and pre-tax deductions <span>(optional)</span></summary>
+            <div class="field-grid">
+                <label class="field field--wide check-field">
+                    <input type="checkbox" name="step2" value="1" checked="@Model.IsStep2Checked" />
+                    <span>W-4 Step 2 box checked (two jobs, or married with a working spouse)</span>
+                </label>
+                <label class="field">
+                    <span>Step 3: credits for dependents, per year</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step3" type="number" inputmode="decimal" min="0" step="1" value="@Model.Step3" /></span>
+                </label>
+                <label class="field">
+                    <span>Step 4(a): other income, per year</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step4a" type="number" inputmode="decimal" min="0" step="1" value="@Model.Step4a" /></span>
+                </label>
+                <label class="field">
+                    <span>Step 4(b): deductions, per year</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step4b" type="number" inputmode="decimal" min="0" step="1" value="@Model.Step4b" /></span>
+                    <small>Includes qualified overtime and tips from the W-4's Deductions Worksheet.</small>
+                </label>
+                <label class="field">
+                    <span>Step 4(c): extra withholding, per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="step4c" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Step4c" /></span>
+                </label>
+                <label class="field">
+                    <span>401(k), per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="k401" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.K401" /></span>
+                </label>
+                <label class="field">
+                    <span>HSA through payroll, per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="hsa" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Hsa" /></span>
+                </label>
+                <label class="field">
+                    <span>Health, dental, vision premiums, per paycheck</span>
+                    <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="section125" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Section125" /></span>
+                </label>
+            </div>
+        </details>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label" data-out="primaryLabel">@T.PrimaryLabel(input.Type)</p>
+        <p class="result-primary"><span data-out="primary">@T.PrimaryText(input.Type, r)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(input.Type, input.Frequency, r, Model.State)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(input.Type, r, t, Model.State))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <p class="results-note" data-out="shareOfPay">@T.ShareOfPayText(input.Type, r, Model.State)</p>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(input.Type, input.Frequency, Model.IsHourly, r, t, Model.State))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">An estimate from the IRS's @year withholding tables, not tax advice. What you owe is settled when you file, so you may get a refund or owe more.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+@* 4. Show the math, from the engine's trace *@
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in T.MathRows(r, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>

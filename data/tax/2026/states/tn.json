@@ -1,0 +1,22 @@
+{
+  "_comment": "Tennessee paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "TN",
+  "name": "Tennessee",
+  "method": "none",
+  "source": "tn-dor",
+  "cite": "Tennessee has no state income tax on earned income and therefore has no withholding requirements.",
+  "programs": [],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "Tennessee, all occupations (00-0000), May 2025 (data.bls.gov/oes area 4700000)",
+    "medianAnnual": 47380,
+    "medianHourly": 22.78,
+    "employment": 3278760
+  },
+  "minimumWage": {
+    "source": "dol-state-minimum-wage",
+    "cite": "Tennessee: no state minimum wage law; employers subject to the Fair Labor Standards Act must pay the current federal minimum wage of $7.25 per hour.",
+    "hourly": 7.25
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_comment": "Wyoming paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "WY",
+  "name": "Wyoming",
+  "method": "none",
+  "source": "wy-about",
+  "cite": "Unlike other states, Wyoming does not possess an individual or corporate income tax.",
+  "programs": [],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "Wyoming, all occupations (00-0000), May 2025 (data.bls.gov/oes area 5600000)",
+    "medianAnnual": 50270,
+    "medianHourly": 24.17,
+    "employment": 280740
+  },
+  "minimumWage": {
+    "source": "dol-state-minimum-wage",
+    "cite": "Wyoming: state basic minimum rate $5.15 per hour; employers subject to the Fair Labor Standards Act must pay the current federal minimum wage of $7.25 per hour.",
+    "hourly": 7.25
+  }
+}

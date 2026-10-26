@@ -1,0 +1,27 @@
+{
+  "_comment": "Nevada paycheck tax rules for 2026. UPDATE EVERY JANUARY from the source below; never type tax figures from memory. Method \"none\": no state income tax is withheld from wages. Payroll programs (employee-paid state insurance) are listed in programs.",
+  "taxYear": 2026,
+  "code": "NV",
+  "name": "Nevada",
+  "method": "none",
+  "source": "nv-constitution",
+  "cite": "No income tax shall be levied upon the wages or personal income of natural persons.",
+  "programs": [],
+  "wages": {
+    "source": "bls-oews-2025",
+    "cite": "Nevada, all occupations (00-0000), May 2025 (data.bls.gov/oes area 3200000)",
+    "medianAnnual": 47660,
+    "medianHourly": 22.91,
+    "employment": 1551540
+  },
+  "minimumWage": {
+    "source": "nv-constitution-minimum-wage",
+    "cite": "Beginning July 1, 2024, each employer shall pay a wage to each employee of not less than twelve dollars ($12) per hour worked.",
+    "hourly": 12.0,
+    "effective": "2024-07-01"
+  },
+  "hourlyNote": {
+    "source": "nv-nrs-608-018",
+    "text": "Nevada also requires overtime after 8 hours in a workday for employees paid less than 1½ times its minimum wage, which this weekly estimate doesn't include."
+  }
+}
