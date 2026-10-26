@@ -22,6 +22,7 @@ dotnet run --project src/Pay.Web            # http://localhost:5215
 node tools/export-static.js <url> out       # static export (needs the site running)
 python3 tools/test-vectors/federal.py > data/test-vectors/federal.json   # regenerate expected values
 python3 tools/test-vectors/states.py > data/test-vectors/states.json     # state figures, transcribed separately
+python3 tools/review/packet.py --pdf        # reviewer's packet into out/review-packet (needs the site running)
 ```
 
 Node has no dependencies; never add an npm package without asking.
