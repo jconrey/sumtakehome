@@ -48,21 +48,24 @@ version of our code, so every finding refers to exactly what was reviewed:
 
 ## Timeline
 
-- Packet sent: [date].
-- Findings memo due: [date, e.g. two weeks after the packet].
-- Our fixes sent back: within [n] business days of the memo.
-- Reviewer's confirmation: within [n] business days of our fixes.
+The review finishes before year-end payroll begins.
+
+- Packet sent: by Friday, November 13, 2026.
+- Findings memo due: Friday, December 4, 2026.
+- Our fixes sent back: within 5 business days of the memo.
+- Reviewer's confirmation: within 5 business days of our fixes.
 
 ## Fee
 
-[Flat fee of $____ for the review, the memo and one round of confirming fixes.] or [$____ an hour, not to exceed
-$____ without written approval.] Payment terms: [____].
+A flat fee of $[from the reviewer's quote] for the review, the memo and one round of confirming fixes. Payment
+terms: [____].
 
 ## Optional: January re-review
 
 Each January the IRS and the states publish the next year's figures, and we update the site. We would like the
 reviewer to check the changes for 2027: a packet showing only what changed from 2026, with the same deliverables.
-Quoted separately, [yes / no / to be decided], around [mid-January to early February 2027].
+To be decided after this review; if agreed, it would be quoted separately and done in February 2027, after
+year-end payroll.
 
 ## Credential
 

@@ -27,10 +27,11 @@ The job would be:
 We'd also ask, separately and optionally, for permission to show your name and credential on the site as the
 reviewer. There's no advice to the public involved, and no personal data.
 
-Everything comes as one printable packet, so there's nothing to log into. [We'd like the memo by [date].]
+Everything comes as one printable packet, so there's nothing to log into. I'd send it by November 13 and would
+like the memo by Friday, December 4, so it's done before year-end payroll.
 
-Would you be able to take this on? If so, could you send a flat or hourly quote and when you could start? [Our
-budget is $____.] I'm happy to send the full scope or a sample of the packet first.
+Would you be able to take this on? If so, could you send a flat-fee quote and let me know whether those dates work?
+I'm happy to send the full scope or a sample of the packet first.
 
 Thanks,
 Joe Conrey
