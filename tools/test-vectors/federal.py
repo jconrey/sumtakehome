@@ -8,11 +8,19 @@ other income added and Step 4(b) deductions subtracted from annual wages (lines 
 checkbox schedules when the Step 2 box is checked, Step 3 credits taken off per period (lines 3a-3c). The tax for the
 period (line 3c) is rounded to the nearest dollar (halves up, Pub 15-T "Rounding"), then the Step 4(c) extra amount
 is added as entered, to the cent (lines 4a-4b). Social Security 6.2% and Medicare 1.45% of the paycheck (Pub 15),
-each rounded to the cent; the W-4 doesn't change them. No year-to-date: notes flag yearly pay
+each rounded to the cent; the W-4 doesn't change them.
+Pre-tax payroll deductions per paycheck, capped at the pay: a 401(k) elective deferral isn't wages for income tax
+withholding but is for Social Security and Medicare (Pub 15 section 15, Retirement and pension plans, item 2); HSA
+contributions through a section 125 cafeteria plan aren't wages for either (Pub 15 section 5, Health savings
+accounts); section 125 health premiums are treated as accident and health benefits, exempt from both (Pub 15
+section 15, Cafeteria plan benefits; Pub 15-B Table 2-1). Line 1a uses the income-tax wages; the notes compare
+yearly Social Security and Medicare wages with the wage base and the Additional Medicare threshold. Take-home is
+pay minus the deductions and the taxes. No year-to-date: notes flag yearly pay
 over the Social Security wage base ($184,500) or the Additional Medicare threshold ($200,000).
 1099 (contractor): nothing withheld. Self-employment tax on 92.35% of yearly net (12.4% up to the wage base, 2.9%
 on all; IRS Topic 554), plus an income tax estimate on yearly net minus half the SE tax, through the same 2026
-schedules; per pay period and rounded to the cent. No QBI deduction, no Additional Medicare. W-4 entries don't apply.
+schedules; per pay period and rounded to the cent. No QBI deduction, no Additional Medicare. W-4 entries and
+payroll deductions don't apply.
 
 The IRS wage-bracket table (Pub 15-T 2026, weekly, Forms W-4 2020 or later) is the outside check: at the middle of
 each bracket the percentage method must give the table's amount, in both the standard and Step 2 checkbox columns.
@@ -44,6 +52,8 @@ TABLES_STEP2_CHECKED = {
     "headOfHousehold": [(0, "0", 0), (12075, "0", 10), (20925, "885", 12), (45800, "3870", 22), (64925, "8077.50", 24),
                         (112950, "19603.50", 32), (140175, "28315.50", 35), (332375, "95585.50", 37)],
 }
+# Which taxes each pre-tax deduction is excluded from: (income tax withholding, Social Security and Medicare).
+PRETAX_EXEMPT = {"k401": (True, False), "hsa": (True, True), "section125": (True, True)}
 SS_RATE, SS_BASE = F("0.062"), 184500
 MEDICARE_RATE, ADDITIONAL_THRESHOLD = F("0.0145"), 200000
 SE_FACTOR, SE_SS, SE_MEDICARE = F("0.9235"), F("0.124"), F("0.029")
@@ -89,10 +99,17 @@ def expected(case):
     pay, periods, status = num(case["pay"]), PERIODS[case["frequency"]], case["status"]
     annual = pay * periods
     out = {k: None for k in ("incomeTax", "socialSecurity", "medicare", "totalTax", "takeHome", "centsPerDollar",
-                             "selfEmploymentTax", "incomeTaxEstimate", "setAside", "setAsidePercent")}
+                             "pretaxDeductions", "selfEmploymentTax", "incomeTaxEstimate", "setAside", "setAsidePercent")}
     out["overWageBase"] = annual > SS_BASE
     out["overAdditionalMedicare"] = annual > ADDITIONAL_THRESHOLD
     if case["type"] == "w2":
+        entered = {k: num(v) for k, v in case.get("pretax", {}).items()}
+        deducted = min(pay, sum(entered.values(), F(0)))
+        income_wages = pay - min(pay, sum((v for k, v in entered.items() if PRETAX_EXEMPT[k][0]), F(0)))
+        fica_wages = pay - min(pay, sum((v for k, v in entered.items() if PRETAX_EXEMPT[k][1]), F(0)))
+        out["overWageBase"] = fica_wages * periods > SS_BASE
+        out["overAdditionalMedicare"] = fica_wages * periods > ADDITIONAL_THRESHOLD
+        annual = income_wages * periods  # Worksheet 1A lines 1a-1c
         w4 = case.get("w4", {})
         step2 = bool(w4.get("step2"))
         line_1g = LINE_1G_STEP2_CHECKED if step2 else LINE_1G[status]
@@ -100,10 +117,10 @@ def expected(case):
         tentative = annual_table_tax(status, adjusted, step2) / periods  # line 2h
         after_credits = max(F(0), tentative - num(w4.get("step3")) / periods)  # lines 3a-3c
         income = half_up(after_credits) + half_up(num(w4.get("step4c")), 2)  # lines 4a-4b
-        ss, med = half_up(pay * SS_RATE, 2), half_up(pay * MEDICARE_RATE, 2)
+        ss, med = half_up(fica_wages * SS_RATE, 2), half_up(fica_wages * MEDICARE_RATE, 2)
         total = income + ss + med
         out.update(incomeTax=money(income), socialSecurity=money(ss), medicare=money(med), totalTax=money(total),
-                   takeHome=money(pay - total),
+                   pretaxDeductions=money(deducted), takeHome=money(pay - deducted - total),
                    centsPerDollar=None if pay == 0 else int(half_up(total / pay * 100)))
     else:
         base = annual * SE_FACTOR
@@ -118,10 +135,12 @@ def expected(case):
     return out
 
 
-def case(type_, pay, frequency="weekly", status="single", **w4):
+def case(type_, pay, frequency="weekly", status="single", pretax=None, **w4):
     c = {"type": type_, "pay": pay, "frequency": frequency, "status": status}
     if w4:
         c["w4"] = w4
+    if pretax:
+        c["pretax"] = pretax
     return c
 
 
@@ -175,6 +194,21 @@ CASES = [
      case("w2", "1000", step2=False, step3="", step4a="-500", step4b="abc", step4c="-5")),
     # A contractor has no W-4: entries are ignored.
     ("1099 $1,000 weekly single, W-4 entries ignored", case("1099", "1000", step2=True, step3="2200", step4c="50")),
+    # Pre-tax payroll deductions, per paycheck.
+    ("W-2 $1,000 weekly single, 401(k) $100", case("w2", "1000", pretax={"k401": "100"})),
+    ("W-2 $1,000 weekly single, section 125 $50", case("w2", "1000", pretax={"section125": "50"})),
+    ("W-2 $1,000 weekly single, HSA $40", case("w2", "1000", pretax={"hsa": "40"})),
+    ("W-2 $2,500 semimonthly married, all three deductions",
+     case("w2", "2500", "semimonthly", "married", pretax={"k401": "150", "hsa": "75", "section125": "120.50"})),
+    ("W-2 $3,000 biweekly head of household, deductions and every W-4 step",
+     case("w2", "3000", "biweekly", "headOfHousehold", pretax={"k401": "300", "section125": "100"},
+          step2=True, step3="2200", step4a="3000", step4b="6000", step4c="15")),
+    ("W-2 $300 weekly single, section 125 more than pay", case("w2", "300", pretax={"section125": "500"})),
+    ("W-2 $4,000 weekly single, section 125 $200 (over the wage base, under Additional Medicare)",
+     case("w2", "4000", pretax={"section125": "200"})),
+    ("W-2 $1,000 weekly single, blank and negative deductions",
+     case("w2", "1000", pretax={"k401": "", "hsa": "-40", "section125": "abc"})),
+    ("1099 $1,000 weekly single, deductions ignored", case("1099", "1000", pretax={"k401": "100", "section125": "50"})),
 ]
 
 

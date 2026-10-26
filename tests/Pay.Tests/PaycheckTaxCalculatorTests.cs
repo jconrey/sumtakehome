@@ -8,13 +8,17 @@ public class PaycheckTaxCalculatorTests
     private const string VectorName = "federal";
     private static readonly TaxTables Tables = TaxTables.Load();
 
-    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status, VectorW4? W4);
+    public sealed record VectorInput(string Type, string Pay, string Frequency, string Status, VectorW4? W4, VectorPretax? Pretax);
+
+    /// <summary>Pre-tax deductions as typed.</summary>
+    public sealed record VectorPretax(string? K401, string? Hsa, string? Section125);
 
     /// <summary>Form W-4 entries as typed (strings, so blank and non-numeric entries are tested too).</summary>
     public sealed record VectorW4(bool? Step2, string? Step3, string? Step4a, string? Step4b, string? Step4c);
 
     public sealed record VectorExpected(
         double? IncomeTax, double? SocialSecurity, double? Medicare, double? TotalTax, double? TakeHome, int? CentsPerDollar,
+        double? PretaxDeductions,
         double? SelfEmploymentTax, double? IncomeTaxEstimate, double? SetAside, double? SetAsidePercent,
         bool OverWageBase, bool OverAdditionalMedicare);
 
@@ -44,7 +48,8 @@ public class PaycheckTaxCalculatorTests
                 "headOfHousehold" => FilingStatus.HeadOfHousehold,
                 _ => FilingStatus.Single,
             },
-            i.W4 is null ? null : new W4(i.W4.Step2 == true, Number(i.W4.Step3), Number(i.W4.Step4a), Number(i.W4.Step4b), Number(i.W4.Step4c))),
+            i.W4 is null ? null : new W4(i.W4.Step2 == true, Number(i.W4.Step3), Number(i.W4.Step4a), Number(i.W4.Step4b), Number(i.W4.Step4c)),
+            i.Pretax is null ? null : new PretaxDeductions(Number(i.Pretax.K401), Number(i.Pretax.Hsa), Number(i.Pretax.Section125))),
             Tables);
 
         var e = vector.Expected;
@@ -55,6 +60,7 @@ public class PaycheckTaxCalculatorTests
         AssertMoney(e.TotalTax, r.TotalTax, tol);
         AssertMoney(e.TakeHome, r.TakeHome, tol);
         Assert.Equal(e.CentsPerDollar, r.CentsPerDollar);
+        AssertMoney(e.PretaxDeductions, r.PretaxDeductions, tol);
         AssertMoney(e.SelfEmploymentTax, r.SelfEmploymentTax, tol);
         AssertMoney(e.IncomeTaxEstimate, r.IncomeTaxEstimate, tol);
         AssertMoney(e.SetAside, r.SetAside, tol);

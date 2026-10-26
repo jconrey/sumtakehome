@@ -30,6 +30,12 @@ public sealed record WithholdingSchedules(
     IReadOnlyDictionary<FilingStatus, double> Line1g,
     IReadOnlyDictionary<FilingStatus, IReadOnlyList<TaxRow>> Schedules);
 
+/// <summary>Which taxes a pre-tax payroll deduction is excluded from (true: the amount isn't wages for that tax).</summary>
+public sealed record PretaxExemption(bool IncomeTax, bool SocialSecurityMedicare);
+
+/// <summary>Federal treatment of each pre-tax deduction the calculator takes, from the data's "pretax" section.</summary>
+public sealed record PretaxRules(PretaxExemption K401, PretaxExemption Hsa, PretaxExemption Section125);
+
 /// <summary>A publication the tax data cites, from data/tax/&lt;year&gt;/sources.json.</summary>
 public sealed record TaxSource(string Title, string Url, string Publisher, DateOnly Retrieved);
 
@@ -49,6 +55,7 @@ public sealed class TaxTables
     public WithholdingSchedules Standard { get; private init; } = null!;
     /// <summary>Form W-4, Step 2, Checkbox schedules: the box is checked (line 1g is zero).</summary>
     public WithholdingSchedules Step2Checked { get; private init; } = null!;
+    public PretaxRules Pretax { get; private init; } = null!;
     public double SocialSecurityRate { get; private init; }
     public double SocialSecurityWageBase { get; private init; }
     public double MedicareRate { get; private init; }
@@ -83,6 +90,9 @@ public sealed class TaxTables
             _ => "single",
         };
 
+        static PretaxExemption Exemption(JsonElement e) =>
+            new(e.GetProperty("incomeTax").GetBoolean(), e.GetProperty("socialSecurityMedicare").GetBoolean());
+
         static WithholdingSchedules Schedules(JsonElement set) => new(
             Enum.GetValues<FilingStatus>().ToDictionary(s => s, s => set.GetProperty("line1g").GetProperty(Key(s)).GetDouble()),
             Enum.GetValues<FilingStatus>().ToDictionary(s => s, s => (IReadOnlyList<TaxRow>)set.GetProperty("schedules").GetProperty(Key(s))
@@ -101,6 +111,10 @@ public sealed class TaxTables
             },
             Standard = Schedules(w.GetProperty("standard")),
             Step2Checked = Schedules(w.GetProperty("step2Checked")),
+            Pretax = new PretaxRules(
+                Exemption(root.GetProperty("pretax").GetProperty("k401")),
+                Exemption(root.GetProperty("pretax").GetProperty("hsa")),
+                Exemption(root.GetProperty("pretax").GetProperty("section125"))),
             SocialSecurityRate = ss.GetProperty("rate").GetDouble(),
             SocialSecurityWageBase = ss.GetProperty("wageBase").GetDouble(),
             MedicareRate = med.GetProperty("rate").GetDouble(),

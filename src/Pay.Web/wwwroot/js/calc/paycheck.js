@@ -35,22 +35,37 @@ export function annualTableTax(data, status, adjusted, step2Checked = false) {
  */
 
 /**
- * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold', w4?:W4}} input
+ * Pre-tax payroll deductions per paycheck (W-2 only). Which taxes each one lowers comes from data.pretax.
+ * @typedef {{k401?:number|string, hsa?:number|string, section125?:number|string}} Pretax
+ */
+
+/**
+ * @param {{type:'w2'|'1099', pay:number|string, frequency:'weekly'|'biweekly'|'semimonthly'|'monthly', status:'single'|'married'|'headOfHousehold', w4?:W4, pretax?:Pretax}} input
  * @param {object} data the year's merged tax data (TaxTables.ClientJson)
  */
 export function computePaycheck(input, data) {
   const pay = nonNegative(input.pay);
   const periods = data.payPeriods[input.frequency] ?? data.payPeriods.weekly;
   const status = STATUS_KEYS[input.status] ?? 'single';
-  const annual = pay * periods;
+  let annual = pay * periods;
   const base = {
-    incomeTax: null, socialSecurity: null, medicare: null, totalTax: null, centsPerDollar: null,
+    incomeTax: null, socialSecurity: null, medicare: null, totalTax: null, centsPerDollar: null, pretaxDeductions: null,
     selfEmploymentTax: null, incomeTaxEstimate: null, setAside: null, setAsidePercent: null,
     overWageBase: annual > data.socialSecurity.wageBase,
     overAdditionalMedicare: annual > data.medicare.additionalThreshold,
   };
 
   if (input.type !== '1099') {
+    const d = input.pretax ?? {};
+    const entered = ['k401', 'hsa', 'section125'].map((k) => ({ amount: nonNegative(d[k]), exempt: data.pretax[k] }));
+    const sum = (list) => list.reduce((s, e) => s + e.amount, 0);
+    const deducted = Math.min(pay, sum(entered));
+    const incomeWages = pay - Math.min(pay, sum(entered.filter((e) => e.exempt.incomeTax)));
+    const ficaWages = pay - Math.min(pay, sum(entered.filter((e) => e.exempt.socialSecurityMedicare)));
+    base.overWageBase = ficaWages * periods > data.socialSecurity.wageBase;
+    base.overAdditionalMedicare = ficaWages * periods > data.medicare.additionalThreshold;
+    annual = incomeWages * periods; // Worksheet 1A lines 1a-1c
+
     const w4 = input.w4 ?? {};
     const step2 = w4.step2 === true;
     // Worksheet 1A lines 1c-1i: the Adjusted Annual Wage Amount.
@@ -61,13 +76,14 @@ export function computePaycheck(input, data) {
     const afterCredits = Math.max(0, tentative - nonNegative(w4.step3) / periods);
     // Lines 4a-4b: round the tax for the period (Pub 15-T "Rounding"), then add the extra the employee asked for.
     const incomeTax = roundHalfUp(afterCredits, 0) + roundHalfUp(nonNegative(w4.step4c), 2);
-    const socialSecurity = roundHalfUp(pay * data.socialSecurity.rate, 2);
-    const medicare = roundHalfUp(pay * data.medicare.rate, 2);
+    const socialSecurity = roundHalfUp(ficaWages * data.socialSecurity.rate, 2);
+    const medicare = roundHalfUp(ficaWages * data.medicare.rate, 2);
     const totalTax = roundHalfUp(incomeTax + socialSecurity + medicare, 2);
     return {
       ...base, incomeTax, socialSecurity, medicare, totalTax,
       centsPerDollar: pay > 0 ? roundHalfUp(totalTax / pay * 100, 0) : null,
-      takeHome: roundHalfUp(pay - totalTax, 2),
+      pretaxDeductions: roundHalfUp(deducted, 2),
+      takeHome: roundHalfUp(pay - deducted - totalTax, 2),
     };
   }
 

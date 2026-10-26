@@ -29,15 +29,27 @@ public sealed record W4(
     public static readonly W4 None = new();
 }
 
+/// <summary>Pre-tax payroll deductions taken from each paycheck. Which taxes each one lowers is data (<see cref="PretaxRules"/>).</summary>
+/// <param name="K401">Traditional 401(k) elective deferral.</param>
+/// <param name="Hsa">HSA contribution through a section 125 cafeteria plan.</param>
+/// <param name="Section125">Health, dental and vision premiums paid through a section 125 cafeteria plan.</param>
+public sealed record PretaxDeductions(double K401 = 0, double Hsa = 0, double Section125 = 0)
+{
+    public static readonly PretaxDeductions None = new();
+}
+
 /// <param name="Pay">Gross pay for one pay period (1099: what the client pays, after business expenses).</param>
 /// <param name="W4">Form W-4 entries (W-2 only; a contractor has no W-4). Null means none.</param>
-public sealed record PaycheckInput(WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null);
+/// <param name="Pretax">Pre-tax payroll deductions per paycheck (W-2 only). Null means none.</param>
+public sealed record PaycheckInput(
+    WorkerType Type, double Pay, PayFrequency Frequency, FilingStatus Status, W4? W4 = null, PretaxDeductions? Pretax = null);
 
 /// <summary>
-/// Per pay period. W-2 fills IncomeTax, SocialSecurity, Medicare, TotalTax and CentsPerDollar; 1099 fills
-/// SelfEmploymentTax, IncomeTaxEstimate, SetAside and SetAsidePercent. TakeHome is pay minus taxes (W-2) or minus the
-/// set-aside (1099). The notes flag yearly pay over the Social Security wage base or the Additional Medicare threshold,
-/// which per-paycheck math can't follow without year-to-date pay.
+/// Per pay period. W-2 fills IncomeTax, SocialSecurity, Medicare, TotalTax, CentsPerDollar and PretaxDeductions (the
+/// deductions taken, capped at the pay); 1099 fills SelfEmploymentTax, IncomeTaxEstimate, SetAside and SetAsidePercent.
+/// TakeHome is pay minus deductions and taxes (W-2) or minus the set-aside (1099). The notes flag yearly Social Security
+/// and Medicare wages over the wage base or the Additional Medicare threshold, which per-paycheck math can't follow
+/// without year-to-date pay.
 /// </summary>
 public sealed record PaycheckResult(
     double? IncomeTax,
@@ -45,6 +57,7 @@ public sealed record PaycheckResult(
     double? Medicare,
     double? TotalTax,
     int? CentsPerDollar,
+    double? PretaxDeductions,
     double? SelfEmploymentTax,
     double? IncomeTaxEstimate,
     double? SetAside,
@@ -57,7 +70,7 @@ public sealed record PaycheckResult(
 /// Federal taxes on one paycheck, from the year's IRS tables (<see cref="TaxTables"/>).
 /// W-2: income tax withholding by Pub 15-T Worksheet 1A for a 2020-or-later Form W-4 (<see cref="W4"/>): the tax for
 /// the period is rounded to the dollar, then Step 4(c) is added as entered; Social Security and Medicare from Pub 15,
-/// rounded to the cent. 1099: self-employment tax on 92.35% of
+/// rounded to the cent, on wages less the pre-tax deductions each tax excludes (<see cref="PretaxRules"/>). 1099: self-employment tax on 92.35% of
 /// yearly net (Topic 554) plus an income tax estimate on net minus half the SE tax through the same tables, per period.
 /// Estimates only: no state tax, no year-to-date limits, no QBI deduction.
 /// Mirror: src/Pay.Web/wwwroot/js/calc/paycheck.js. Both are checked against data/test-vectors/federal.json.
@@ -74,6 +87,21 @@ public static class PaycheckTaxCalculator
 
         if (input.Type == WorkerType.W2)
         {
+            var d = input.Pretax ?? PretaxDeductions.None;
+            var rules = t.Pretax;
+            (double Amount, PretaxExemption Exempt)[] entered =
+            [
+                (Units.NonNegative(d.K401), rules.K401),
+                (Units.NonNegative(d.Hsa), rules.Hsa),
+                (Units.NonNegative(d.Section125), rules.Section125),
+            ];
+            var deducted = Math.Min(pay, entered.Sum(e => e.Amount));
+            var incomeWages = pay - Math.Min(pay, entered.Where(e => e.Exempt.IncomeTax).Sum(e => e.Amount));
+            var ficaWages = pay - Math.Min(pay, entered.Where(e => e.Exempt.SocialSecurityMedicare).Sum(e => e.Amount));
+            overBase = ficaWages * periods > t.SocialSecurityWageBase;
+            overAdditional = ficaWages * periods > t.AdditionalMedicareThreshold;
+            annual = incomeWages * periods; // Worksheet 1A lines 1a-1c
+
             var w4 = input.W4 ?? W4.None;
             var schedules = t.For(w4.Step2Checked);
             // Worksheet 1A lines 1c-1i: the Adjusted Annual Wage Amount.
@@ -84,12 +112,12 @@ public static class PaycheckTaxCalculator
             var afterCredits = Math.Max(0, tentative - Units.NonNegative(w4.Step3Credits) / periods);
             // Lines 4a-4b: round the tax for the period (Pub 15-T "Rounding"), then add the extra the employee asked for.
             var incomeTax = RoundHalfUp(afterCredits, 0) + RoundHalfUp(Units.NonNegative(w4.Step4cExtra), 2);
-            var ss = RoundHalfUp(pay * t.SocialSecurityRate, 2);
-            var medicare = RoundHalfUp(pay * t.MedicareRate, 2);
+            var ss = RoundHalfUp(ficaWages * t.SocialSecurityRate, 2);
+            var medicare = RoundHalfUp(ficaWages * t.MedicareRate, 2);
             var total = RoundHalfUp(incomeTax + ss + medicare, 2);
             int? cents = pay > 0 ? (int)RoundHalfUp(total / pay * 100, 0) : null;
-            return new PaycheckResult(incomeTax, ss, medicare, total, cents, null, null, null, null,
-                RoundHalfUp(pay - total, 2), overBase, overAdditional);
+            return new PaycheckResult(incomeTax, ss, medicare, total, cents, RoundHalfUp(deducted, 2), null, null, null, null,
+                RoundHalfUp(pay - deducted - total, 2), overBase, overAdditional);
         }
 
         var seBase = annual * t.SelfEmploymentFactor;
@@ -100,7 +128,7 @@ public static class PaycheckTaxCalculator
         var income = RoundHalfUp(t.AnnualTableTax(input.Status, taxable) / periods, 2);
         var aside = RoundHalfUp(se + income, 2);
         double? percent = pay > 0 ? aside / pay * 100 : null;
-        return new PaycheckResult(null, null, null, null, null, se, income, aside, percent,
+        return new PaycheckResult(null, null, null, null, null, null, se, income, aside, percent,
             RoundHalfUp(pay - aside, 2), overBase, overAdditional);
     }
 
