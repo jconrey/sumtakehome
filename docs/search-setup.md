@@ -149,7 +149,8 @@ requested. Remove the TXT value only if Joe asks; Google re-checks it, so leave 
 - **Site audit:** first crawl October 26, run weekly on Mondays at 6:00 AM (GMT-4). Health score 100, 0 errors, 19
   internal pages. Six issues:
   - Open Graph tags incomplete (16 pages; no `og:image`) and X card missing (16 pages; no `twitter:card`). Both are
-    real but minor; a fix would be its own PR.
+    real but minor. Fixed October 26 by adding `og:image` (a site-wide 1200x630 image, source in `tools/og-image/`)
+    and `twitter:card` to the layout; the next weekly crawl should clear both.
   - Title too long (9 warnings): the state pages, 71 to 79 characters, in the format `CLAUDE.md` sets. The search term
     leads the title, so truncation only loses the suffix. It's Joe's call whether to shorten it.
   - 3XX redirect (3), HTTP to HTTPS (2) and redirect chain (1): the `http` and `www` hosts, intentional. The chain

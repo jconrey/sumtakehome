@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Source for src/Pay.Web/wwwroot/img/og-image.png, the 1200x630 image shown when a page is shared.
+     Render with headless Chrome (see README.md in this folder). No dollar figures here: every number on the
+     site comes from the engine, and this image can't. Colors are the tokens in wwwroot/css/site.css. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #1f262c;
+    color: #f4f6f7;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 72px 80px;
+    box-sizing: border-box;
+    border-top: 18px solid #ffd21f;
+  }
+  .brand { font-size: 40px; font-weight: 700; letter-spacing: -0.5px; }
+  .brand span { color: #ffd21f; }
+  h1 { margin: 0; font-size: 84px; line-height: 1.04; font-weight: 800; letter-spacing: -2px; max-width: 980px; }
+  h1 em { font-style: normal; color: #ffd21f; }
+  .lines { display: flex; gap: 14px; flex-wrap: wrap; }
+  .lines div {
+    font-size: 26px;
+    padding: 10px 20px;
+    border: 2px solid #3a444c;
+    border-radius: 6px;
+    color: #b7c0c8;
+  }
+  .foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; color: #b7c0c8; }
+  .foot strong { color: #f4f6f7; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="brand">Sum<span>TakeHome</span></div>
+  <h1>What's your <em>take-home pay?</em></h1>
+  <div class="lines">
+    <div>Federal tax</div><div>Social Security</div><div>Medicare</div><div>State tax</div><div>Net pay</div>
+  </div>
+  <div class="foot"><span>Free paycheck calculators for every state</span><strong>sumtakehome.com</strong></div>
+</body>
+</html>
