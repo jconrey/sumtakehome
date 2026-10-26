@@ -1,0 +1,18 @@
+@page "/changelog"
+@{
+    ViewData["Title"] = "Changelog";
+    ViewData["Description"] = "What changed on SumTakeHome and when: new calculators, new tax figures and any corrections, newest first.";
+    var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+}
+
+<article class="prose">
+    <h1>Changelog</h1>
+    <p>Every new calculator, every update to tax figures and every correction, newest first. Tax figures are checked against their sources each January when the new year's figures come out; see <a href="/sources">sources</a> for when each was last checked.</p>
+    <ul class="changelog">
+        @foreach (var entry in Changelog.Entries)
+        {
+            <li><time datetime="@entry.Date.ToString("yyyy-MM-dd")">@entry.Date.ToString("MMMM d, yyyy", en)</time> @entry.Text</li>
+        }
+    </ul>
+    <p>Spot a number that looks wrong? <a href="/contact">Tell us</a>, and the fix will be listed here.</p>
+</article>
