@@ -141,10 +141,14 @@ public sealed class TaxTables
 
     public WithholdingSchedules For(bool step2Checked) => step2Checked ? Step2Checked : Standard;
 
+    /// <summary>The annual table row for the amount: the last row whose A ("at least") it reaches.</summary>
+    public TaxRow Row(FilingStatus status, double adjustedAnnual, bool step2Checked = false) =>
+        For(step2Checked).Schedules[status].Last(r => adjustedAnnual >= r.AtLeast);
+
     /// <summary>Tentative yearly amount from the annual table: C + D × (amount − A) for the row where amount ≥ A.</summary>
     public double AnnualTableTax(FilingStatus status, double adjustedAnnual, bool step2Checked = false)
     {
-        var row = For(step2Checked).Schedules[status].Last(r => adjustedAnnual >= r.AtLeast);
+        var row = Row(status, adjustedAnnual, step2Checked);
         return row.Tentative + row.Rate * (adjustedAnnual - row.AtLeast);
     }
 }

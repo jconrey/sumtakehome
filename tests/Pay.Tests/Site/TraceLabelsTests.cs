@@ -1,0 +1,47 @@
+using Pay.Core;
+using Pay.Web.Site;
+
+namespace Pay.Tests.Site;
+
+public class TraceLabelsTests
+{
+    private static readonly TraceLabels Labels = TraceLabels.Load();
+    private static readonly TaxTables Tables = TaxTables.Load();
+
+    /// <summary>Every trace step id across all the shared test vectors (the vectors cover every path the engines take).</summary>
+    private static HashSet<string> EmittedIds() =>
+        TestVectors.Load<PaycheckTaxCalculatorTests.VectorInput, PaycheckTaxCalculatorTests.VectorExpected>("federal")
+            .Cases.SelectMany(c => c.Expected.Trace).Select(s => s.Id).ToHashSet();
+
+    [Fact]
+    public void Every_step_the_engines_emit_has_wording()
+    {
+        Assert.Empty(EmittedIds().Where(id => !Labels.Steps.ContainsKey(id)));
+    }
+
+    [Fact]
+    public void Every_wording_entry_is_used()
+    {
+        var emitted = EmittedIds();
+        Assert.Empty(Labels.Steps.Keys.Where(id => !emitted.Contains(id)));
+    }
+
+    [Fact]
+    public void Every_entry_is_complete()
+    {
+        Assert.All(Labels.Steps, kv =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(kv.Value.Label), kv.Key);
+            Assert.False(string.IsNullOrWhiteSpace(kv.Value.Formula), kv.Key);
+            Assert.Contains(kv.Value.Format, new[] { "money", "percent" });
+        });
+    }
+
+    [Fact]
+    public void Every_step_source_is_in_the_tax_data()
+    {
+        var sources = TestVectors.Load<PaycheckTaxCalculatorTests.VectorInput, PaycheckTaxCalculatorTests.VectorExpected>("federal")
+            .Cases.SelectMany(c => c.Expected.Trace).Select(s => s.Source).OfType<string>().Distinct();
+        Assert.All(sources, key => Assert.Contains(key, Tables.Sources.Keys));
+    }
+}

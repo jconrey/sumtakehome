@@ -24,7 +24,9 @@ public class PaycheckTaxCalculatorTests
         double? IncomeTax, double? SocialSecurity, double? Medicare, double? TotalTax, double? TakeHome, int? CentsPerDollar,
         double? PretaxDeductions,
         double? SelfEmploymentTax, double? IncomeTaxEstimate, double? SetAside, double? SetAsidePercent,
-        bool OverWageBase, bool OverAdditionalMedicare);
+        bool OverWageBase, bool OverAdditionalMedicare, List<VectorStep> Trace);
+
+    public sealed record VectorStep(string Id, double Amount, string? Source);
 
     public static TheoryData<string> Cases => TestVectors.CaseNames<VectorInput, VectorExpected>(VectorName);
 
@@ -74,6 +76,12 @@ public class PaycheckTaxCalculatorTests
         AssertMoney(e.SetAsidePercent, r.SetAsidePercent, 0.0001);
         Assert.Equal(e.OverWageBase, r.OverWageBase);
         Assert.Equal(e.OverAdditionalMedicare, r.OverAdditionalMedicare);
+        Assert.Equal(e.Trace.Select(s => s.Id), r.Trace.Select(s => s.Id));
+        foreach (var (want, got) in e.Trace.Zip(r.Trace))
+        {
+            Assert.Equal(want.Source, got.Source);
+            Assert.True(Math.Abs(want.Amount - got.Amount) <= tol, $"{got.Id}: expected {want.Amount}, got {got.Amount}");
+        }
     }
 
     [Fact]

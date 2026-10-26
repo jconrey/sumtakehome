@@ -24,7 +24,124 @@
         "grossPay": 0.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -50,7 +167,124 @@
         "grossPay": 0.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -76,7 +310,124 @@
         "grossPay": 600.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 600.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 31200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 22600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 1564.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 30.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 30.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 30.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 30.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 600.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 37.2,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 8.7,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 75.9,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 524.1,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -102,7 +453,124 @@
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 700.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 36400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 27800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2188.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 42.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 42.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 42.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 42.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 700.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 43.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 10.15,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 95.55,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 604.45,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -128,7 +596,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4060.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 154.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 845.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -154,7 +739,124 @@
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 62400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 53800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 5308.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 102.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 102.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 102.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 102.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1200.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 74.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 17.4,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 193.8,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1006.2,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -180,7 +882,124 @@
         "grossPay": 600.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 600.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 31200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 18300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 600.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 37.2,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 8.7,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 45.9,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 554.1,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -206,7 +1025,124 @@
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 700.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 36400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 23500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 420.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 8.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 8.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 8.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 8.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 700.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 43.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 10.15,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 61.55,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 638.45,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -232,7 +1168,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 39100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 1980.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 38.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 38.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 38.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 38.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 114.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 885.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -258,7 +1311,124 @@
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 62400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 49500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 44100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 2480.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 3128.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 60.153846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 60.153846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 60.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 60.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1200.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 74.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 17.4,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 151.8,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1048.2,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -284,7 +1454,124 @@
         "grossPay": 600.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 600.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 31200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 22600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 15550.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 705.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 13.557692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 13.557692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 14.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 14.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 600.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 37.2,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 8.7,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 59.9,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 540.1,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -310,7 +1597,124 @@
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 700.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 36400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 27800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 15550.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 1225.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 23.557692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 23.557692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 24.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 24.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 700.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 43.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 10.15,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 77.55,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 622.45,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -336,7 +1740,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 33250.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1770.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2988.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 57.461538,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 57.461538,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 57.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 57.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 133.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 866.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -362,7 +1883,124 @@
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 62400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 53800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 33250.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1770.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4236.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 81.461538,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 81.461538,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 81.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 81.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1200.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 74.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 17.4,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 172.8,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1027.2,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -388,7 +2026,124 @@
         "grossPay": 1500.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 39000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 30400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 96.153846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 96.153846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 96.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 96.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1500.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 93.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 21.75,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 210.75,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1289.25,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -414,7 +2169,124 @@
         "grossPay": 2500.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 60000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 47100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 44100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 2480.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2840.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 118.333333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 118.333333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 118.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 118.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2500.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 155.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 36.25,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 309.25,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2190.75,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -440,7 +2312,124 @@
         "grossPay": 5000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 5000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 5000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 60000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 51400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 33250.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1770.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 3948.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 329.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 329.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 329.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 329.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 5000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 310.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 72.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 711.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 4288.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -466,7 +2455,124 @@
         "grossPay": 4000.0,
         "overtimePay": null,
         "overWageBase": true,
-        "overAdditionalMedicare": true
+        "overAdditionalMedicare": true,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 4000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 4000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 208000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 199400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 113200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 17966.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.24,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 38654.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 743.346154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 743.346154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 743.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 743.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 4000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 248.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 58.0,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 1049.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2951.0,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -492,7 +2598,124 @@
         "grossPay": 60000.0,
         "overtimePay": null,
         "overWageBase": true,
-        "overAdditionalMedicare": true
+        "overAdditionalMedicare": true,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 60000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 60000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 720000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 711400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 648100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 192979.25,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.37,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 216400.25,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 18033.354167,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 18033.354167,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 18033.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 18033.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 60000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 3720.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 870.0,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 22623.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 37377.0,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -518,7 +2741,94 @@
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 36400.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 33615.4,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 4168.3096,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 974.8466,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 5143.1562,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 98.91,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 2571.5781,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 25228.4219,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 1879.410628,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 36.14,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 135.05,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 564.95,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -544,7 +2854,94 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 52000.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 48022.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 5954.728,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 1392.638,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 7347.366,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 141.3,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 3673.683,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 35426.317,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 1612.6317,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 31.01,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 172.31,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 827.69,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -570,7 +2967,94 @@
         "grossPay": 300.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 300.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 15600.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 14406.6,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 1786.4184,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 417.7914,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 2204.2098,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 42.39,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 1102.1049,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 5897.8951,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 42.39,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 257.61,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -596,7 +3080,94 @@
         "grossPay": 5000.0,
         "overtimePay": null,
         "overWageBase": true,
-        "overAdditionalMedicare": true
+        "overAdditionalMedicare": true,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 5000.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 260000.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 240110.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 22878.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 6963.19,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 29841.19,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 573.87,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 14920.595,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 236479.405,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 209275.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 41024.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.32,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 49729.4096,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 956.33,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 1530.2,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 3469.8,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -622,7 +3193,94 @@
         "grossPay": 0.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -651,7 +3309,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 33250.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 2900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.22,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 7025.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 135.096154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 135.096154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 135.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 135.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 211.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 788.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -680,7 +3455,124 @@
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 700.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 36400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 36400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 28500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2188.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 42.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 42.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 42.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 42.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 700.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 43.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 10.15,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 95.55,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 604.45,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -709,7 +3601,124 @@
         "grossPay": 1200.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 62400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 62400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 45800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 3870.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.22,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 7522.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 144.653846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 144.653846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 145.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 145.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1200.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 74.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 17.4,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 236.8,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 963.2,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -738,7 +3747,124 @@
         "grossPay": 9500.0,
         "overtimePay": null,
         "overWageBase": true,
-        "overAdditionalMedicare": true
+        "overAdditionalMedicare": true,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 9500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 9500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 228000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 228000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 217875.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 41024.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.32,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 44264.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 1844.333333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 1844.333333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 1844.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 1844.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 9500.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 589.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 137.75,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 2570.75,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 6929.25,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -767,7 +3893,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4060.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 42.307692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 35.769231,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 36.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 36.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 112.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 887.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -796,7 +4039,124 @@
         "grossPay": 2400.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2400.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 62400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 49500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 44100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 2480.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 3128.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 120.307692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 103.846154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 16.461538,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 16.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 16.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2400.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 148.8,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 34.8,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 199.6,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2200.4,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -825,7 +4185,124 @@
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 700.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 36400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 27800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2188.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 42.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 126.923077,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 700.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 43.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 10.15,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 53.55,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 646.45,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -854,7 +4331,124 @@
         "grossPay": 900.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 46800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 5200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4060.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 900.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 55.8,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 13.05,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 146.85,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 753.15,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -883,7 +4477,124 @@
         "grossPay": 1100.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1100.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 57200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 5200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4060.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1100.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 68.2,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 15.95,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 162.15,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 937.85,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -912,7 +4623,124 @@
         "grossPay": 1500.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 78000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 25000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 40100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2080.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 40.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 40.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 40.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 40.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1500.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 93.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 21.75,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 154.75,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1345.25,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -941,7 +4769,124 @@
         "grossPay": 500.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 26000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 40000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 500.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 31.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 7.25,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 38.25,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 461.75,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -970,7 +4915,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4060.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 20.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 98.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 174.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 825.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1000,7 +5062,124 @@
         "grossPay": 700.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 700.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 36400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 27800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2188.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 42.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 126.923077,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 12.34,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 12.34,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 700.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 43.4,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 10.15,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 65.89,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 634.11,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1033,7 +5212,124 @@
         "grossPay": 3000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 3000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 3000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 78000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 3000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 6000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 75000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 64925.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 8077.5,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.24,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 10495.5,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 403.673077,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 84.615385,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 319.057692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 319.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 15.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 334.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 3000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 186.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 43.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 563.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2436.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1066,7 +5362,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4060.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 154.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 845.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1097,7 +5510,94 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 52000.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 48022.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 5954.728,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 1392.638,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 7347.366,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 141.3,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 3673.683,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 39726.317,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 3619.15804,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 69.6,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 210.9,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 789.1,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1126,7 +5626,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 100.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 46800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 38200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 3436.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 66.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 66.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 66.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 66.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 142.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 757.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1155,7 +5772,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 950.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 49400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 40800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 3748.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 72.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 72.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 72.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 72.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 950.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 58.9,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 13.78,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 144.68,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 805.32,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1184,7 +5918,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 960.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 49920.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 41320.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 3810.4,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 73.276923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 73.276923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 73.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 73.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 960.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 59.52,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 13.92,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 146.44,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 813.56,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1215,7 +6066,124 @@
         "grossPay": 2500.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2500.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 345.5,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2154.5,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 51708.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 38808.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 1950.8,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 81.283333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 81.283333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 81.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 81.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2304.5,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 142.88,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 33.42,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 257.3,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1897.2,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1252,7 +6220,124 @@
         "grossPay": 3000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 3000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 400.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 67600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 3000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 6000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 64600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 45800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 3870.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.22,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 8006.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 307.923077,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 84.615385,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 223.307692,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 223.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 15.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 238.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2900.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 179.8,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 42.05,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 459.85,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2140.15,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1281,7 +6366,124 @@
         "grossPay": 300.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 300.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 300.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1310,7 +6512,124 @@
         "grossPay": 4000.0,
         "overtimePay": null,
         "overWageBase": true,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 4000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 200.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 3800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 197600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 189000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 113200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 17966.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.24,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 36158.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 695.346154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 695.346154,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 695.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 695.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 3800.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 235.6,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 55.1,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 985.7,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 2814.3,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1341,7 +6660,124 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 52000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 43400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4060.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 78.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 78.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1000.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 62.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 14.5,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 154.5,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 845.5,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1371,7 +6807,94 @@
         "grossPay": 1000.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 52000.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 48022.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 5954.728,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 1392.638,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 7347.366,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 141.3,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 3673.683,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 39726.317,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 3619.15804,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 69.6,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 210.9,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 789.1,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1401,7 +6924,129 @@
         "grossPay": 900.0,
         "overtimePay": 0.0,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 46800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 38200.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 3436.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 66.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 66.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 66.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 66.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 900.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 55.8,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 13.05,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 134.85,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 765.15,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1431,7 +7076,129 @@
         "grossPay": 2137.5,
         "overtimePay": 337.5,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2137.5,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 337.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2137.5,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 55575.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 46975.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4489.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 172.653846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 172.653846,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 173.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 173.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2137.5,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 132.53,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 30.99,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 336.52,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1800.98,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1461,7 +7228,129 @@
         "grossPay": 2145.0,
         "overtimePay": 585.0,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 2145.0,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 585.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 2145.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 51480.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 38580.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19300.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.1,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 1928.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 80.333333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 80.333333,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 80.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 80.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 2145.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 132.99,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 31.1,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 244.09,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1900.91,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1491,7 +7380,129 @@
         "grossPay": 1706.25,
         "overtimePay": 0.0,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1706.25,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1706.25,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 20475.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 11875.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1706.25,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 105.79,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 24.74,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 130.53,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1575.72,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1521,7 +7532,129 @@
         "grossPay": 1129.69,
         "overtimePay": 234.89,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1129.69,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 234.89,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 1129.69,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 58743.88,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 50143.88,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 4869.2656,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 93.639723,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 93.639723,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 94.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 94.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 1129.69,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 70.04,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 16.38,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 180.42,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 949.27,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1559,7 +7692,129 @@
         "grossPay": 4200.0,
         "overtimePay": 1800.0,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 4200.0,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 1800.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 285.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 3915.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 101790.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 12500.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 12900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 76390.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 44100.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 2480.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 6354.8,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 244.415385,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 84.615385,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 159.8,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 160.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 160.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 4115.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 255.13,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 59.67,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 474.8,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 3440.2,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1589,7 +7844,129 @@
         "grossPay": 800.0,
         "overtimePay": 0.0,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 41600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 33000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 19900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 1240.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.12,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 2812.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 54.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 54.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 54.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 54.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 800.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 49.6,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 11.6,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 115.2,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 684.8,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1619,7 +7996,129 @@
         "grossPay": 0.0,
         "overtimePay": 0.0,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "gross.overtime",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "pretax.deductions",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "federal.wages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualWages",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4a",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4b",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.adjustedAnnual",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.tentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step3PerPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.afterCredits",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.rounded",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.step4c",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "federal.withholding",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "fica.wages",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.socialSecurity",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "fica.medicare",
+            "amount": 0.0,
+            "source": "p15"
+          },
+          {
+            "id": "total.taxes",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
       }
     },
     {
@@ -1649,7 +8148,94 @@
         "grossPay": 1800.0,
         "overtimePay": null,
         "overWageBase": false,
-        "overAdditionalMedicare": false
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 1800.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 93600.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 86439.6,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 10718.5104,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 2506.7484,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 13225.2588,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 254.33,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 6612.6294,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 78387.3706,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 57900.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 5800.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.22,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 10307.221532,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 198.22,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 452.55,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 1347.45,
+            "source": null
+          }
+        ]
       }
     }
   ]
