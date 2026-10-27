@@ -131,10 +131,11 @@ requested. Remove the TXT value only if Joe asks; Google re-checks it, so leave 
   Azure zone (TTL 3600). The SPF, `NETORGFT21255933.onmicrosoft.com` and `_rgkic58x829hgl9n0sit4cmr26vu1al` values and
   the MX records were unchanged afterwards. Leave the Google value in place.
 - **Sitemap:** `https://sumtakehome.com/sitemap.xml` submitted October 26: status Success, 16 discovered pages.
-- **Request indexing:** done for `/`, `/alaska-paycheck-calculator` and `/florida-paycheck-calculator`. Google's daily
-  quota stopped it at `/nevada-paycheck-calculator`.
-- **Waiting on Joe (October 27 or later):** request indexing for Nevada, New Hampshire, South Dakota, Tennessee, Texas,
-  Washington and Wyoming. Bing Webmaster Tools import is still his call.
+- **Request indexing:** done October 26 for `/`, `/alaska-paycheck-calculator` and `/florida-paycheck-calculator`,
+  when Google's daily quota stopped it at Nevada. On October 27, URL Inspection already showed Nevada, New Hampshire,
+  South Dakota, Texas, Washington and Wyoming as indexed (found through the sitemap), so only
+  `/tennessee-paycheck-calculator` was requested. Every home and state page is now indexed or requested.
+- **Waiting on Joe:** Bing Webmaster Tools import is still his call.
 - **Ahrefs plan:** Lite, billed monthly; 200,000 API units a month, resetting on the 16th. About 100,000 were left on
   October 26 after this session's 660-unit volume lookup.
 - **Ahrefs project:** "Sumtakehome", ID `10594097` (`sumtakehome.com/`, subdomains, http and https), created October 26.
@@ -155,5 +156,5 @@ requested. Remove the TXT value only if Joe asks; Google re-checks it, so leave 
     leads the title, so truncation only loses the suffix. It's Joe's call whether to shorten it.
   - 3XX redirect (3), HTTP to HTTPS (2) and redirect chain (1): the `http` and `www` hosts, intentional. The chain
     is `http://www` to `https://www` to the apex.
-- **Next:** request indexing for the seven remaining state pages (quota resets daily); first readout (phase 3) in one
-  to two weeks, around November 9.
+- **Next:** confirm the November 2 weekly crawl cleared the two social-tag issues (the fix deployed October 26);
+  first readout (phase 3) around November 9.
