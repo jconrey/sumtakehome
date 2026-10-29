@@ -60,7 +60,9 @@ Build these on a branch, `review/<yyyymm>-packet`, and open a PR for Joe:
     retrieved date, with a blank "Reviewer: OK / issue" column. One section per file; state files grouped by state.
   - **Scenarios:** a table built from `data/test-vectors/federal.json` covering every state, salary and hourly,
     each filing status, the W-4 steps, deductions and a contractor. About 25–40 rows, not all ~70 cases. Show the
-    inputs and our results, with a blank column for the reviewer's payroll-software result and one for notes.
+    inputs and our results, with a blank column for the reviewer's result and one for notes. Split them into a
+    core set of about 15 that the reviewer checks in full and the rest for spot-checks, so their hours go where
+    errors are likeliest.
   - **Methods and choices:** a one-page list of the engine behaviours above, each with a yes/no/comment box,
     written in plain payroll language. Take the wording from `docs/architecture.md` and `/methodology`; don't
     invent new claims.

@@ -20,7 +20,7 @@ Washington's employee payroll programs. They cover nine states with no wage inco
 The job would be:
 
 - Checking about 180 figures against the publications they cite (we give the citation for each).
-- Running about 40 example paychecks through your payroll software and noting any differences.
+- Checking 15 example paychecks in full, in your payroll software or by hand, and spot-checking about 25 more.
 - Agreeing with or correcting about ten statements of method, and reading a one-page methodology explanation.
 - Sending a short signed memo of findings, then confirming our fixes once.
 
