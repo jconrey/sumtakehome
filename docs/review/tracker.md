@@ -1,5 +1,15 @@
 # Review tracker
 
+## Status (2026-10-29)
+
+- **2026-10-29:** Joe met Shala Druin (Strategic Payroll Solutions). Her proposal is hourly and phased: Phase 1 is
+  federal plus Alaska; Washington and the other no-income-tax states are a later phase. It doesn't yet cover the
+  fix-confirmation round or permission to be named. Joe's reply asks for Washington in Phase 1, the missing
+  deliverables, naming permission, a not-to-exceed estimate, and a core set of 15 scenarios (PR #21).
+- **Credential:** not yet verified. Joe searched PayrollOrg's Directory of Certificants for "Shala Druin" on
+  2026-10-29 and found no listing; it may be under another name. The reply asks for her PayrollOrg badge link or
+  the name on her certification.
+
 ## Status (2026-10-26)
 
 - **Phase:** 2, find a reviewer. Phase 1 merged in PR #15. Candidates are researched in
@@ -22,7 +32,7 @@ Record outcomes only: no fees, no private correspondence, no personal contact de
 
 | Candidate | Credential | Contacted | Reply | Quote | Decision |
 | --- | --- | --- | --- | --- | --- |
-| Strategic Payroll Solutions | CPP (stated) | not yet | | | |
+| Strategic Payroll Solutions | CPP (stated) | 2026-10-28 | met 2026-10-29; proposal received 2026-10-29 (hourly, phased) | received; Phase 1 estimate to follow | pending Joe |
 | Yeo & Yeo | CPA firm with a CPP (stated) | not yet | | | |
 | ClearCourse Consulting | not stated | not yet | | | |
 
