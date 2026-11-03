@@ -1,5 +1,13 @@
 # Review tracker
 
+## Status (2026-11-03)
+
+- **Outreach email updated:** asks for an active credential (and the name it's listed under) up front, accepts a flat
+  fee or an hourly rate with a not-to-exceed estimate, and asks about Washington and Alaska experience.
+- **Next:** contact local candidates (DMLO CPAs in Jeffersonville; a referral through the Kentuckiana payroll
+  chapter, whose website is down) and Yeo & Yeo. Strategic Payroll Solutions: Joe to decide after its reply
+  about the credential requirement.
+
 ## Status (2026-10-29)
 
 - **2026-10-29:** Joe met Shala Druin (Strategic Payroll Solutions). Her proposal is hourly and phased: Phase 1 is
