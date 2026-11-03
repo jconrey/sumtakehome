@@ -34,30 +34,41 @@ PUBLIC_URL = "https://sumtakehome.com"
 # yearly and hourly pay, each filing status and pay frequency, each W-4 step, each pre-tax deduction and
 # contractors. Input-handling cases (blank or negative entries, which input wins) are left out. A name that no
 # longer matches a case fails the run.
-SCENARIOS = [
+#
+# CORE is the set we ask the reviewer to check in full: each filing status, each W-4 step, the three pre-tax
+# deductions, overtime, an averaged hourly paycheck, Alaska and Washington, and one contractor. SPOT_CHECK repeats
+# the same rules in other combinations (the no-tax states only change the state label), so the reviewer picks
+# from it. Core cases come first, so they are S01 to S15.
+CORE = [
     "W-2 $1,000 weekly single",
-    "W-2 $1,000 weekly married",
-    "W-2 $1,000 weekly head of household",
     "W-2 $2,500 semimonthly married",
     "W-2 $5,000 monthly head of household",
     "W-2 $4,000 weekly single (over both thresholds)",
+    "W-2 $9,500 semimonthly married, Step 2 checked (32% bracket)",
+    "W-2 $700 weekly single, Step 3 more than the tax",
+    "W-2 $1,500 weekly married, Step 4(b) $25,000 (overtime and tips)",
+    "W-2 $3,000 biweekly head of household, every W-4 step",
+    "W-2 $2,500 semimonthly married, all three deductions",
+    "W-2 $22.50/hour, 45 hours, biweekly single",
+    "W-2 $15.75/hour, 25 hours, monthly head of household",
+    "W-2 $2,500 semimonthly married, Alaska, 401(k) and section 125 (excluded from UI wages)",
+    "W-2 $62,990 a year, biweekly single, Washington",
+    "W-2 $2,500 semimonthly married, Washington, 401(k) and section 125 (premiums still on gross)",
+    "1099 $80,000 a year, monthly single, Wyoming",
+]
+SPOT_CHECK = [
+    "W-2 $1,000 weekly married",
+    "W-2 $1,000 weekly head of household",
     "W-2 $60,000 monthly single (37% bracket)",
     "W-2 $1,000 weekly single, Step 2 checked",
-    "W-2 $9,500 semimonthly married, Step 2 checked (32% bracket)",
     "W-2 $1,000 weekly single, Step 3 $2,200",
-    "W-2 $700 weekly single, Step 3 more than the tax",
     "W-2 $900 weekly single, Step 4(a) $5,200",
     "W-2 $1,100 weekly single, Step 4(b) $5,200",
-    "W-2 $1,500 weekly married, Step 4(b) $25,000 (overtime and tips)",
     "W-2 $1,000 weekly single, Step 4(c) $20",
-    "W-2 $3,000 biweekly head of household, every W-4 step",
     "W-2 $1,000 weekly single, 401(k) $100",
     "W-2 $1,000 weekly single, section 125 $50",
     "W-2 $1,000 weekly single, HSA $40",
-    "W-2 $2,500 semimonthly married, all three deductions",
-    "W-2 $22.50/hour, 45 hours, biweekly single",
     "W-2 $18/hour, 50 hours, semimonthly married",
-    "W-2 $15.75/hour, 25 hours, monthly head of household",
     "W-2 $30/hour, 60 hours, biweekly married, with deductions and W-4",
     "W-2 $60,000 a year, biweekly single, Texas",
     "W-2 $22.50/hour, 45 hours, biweekly single, Florida",
@@ -65,16 +76,13 @@ SCENARIOS = [
     "W-2 $4,000 weekly single, New Hampshire",
     "W-2 $1,000 weekly head of household, South Dakota",
     "W-2 $5,000 monthly married, Tennessee",
-    "1099 $80,000 a year, monthly single, Wyoming",
     "W-2 $61,000 a year, biweekly single, Alaska",
-    "W-2 $2,500 semimonthly married, Alaska, 401(k) and section 125 (excluded from UI wages)",
     "W-2 $29.33/hour, 45 hours, weekly single, Alaska",
-    "W-2 $62,990 a year, biweekly single, Washington",
-    "W-2 $2,500 semimonthly married, Washington, 401(k) and section 125 (premiums still on gross)",
     "W-2 $17.13/hour, 40 hours, weekly single, Washington",
     "1099 $1,000 weekly married",
     "1099 $5,000 weekly single (SE Social Security capped)",
 ]
+SCENARIOS = CORE + SPOT_CHECK
 
 # Labels as the calculator shows them (src/Pay.Web/Pages/PaycheckPageModel.cs).
 FREQUENCIES = {"weekly": "weekly", "biweekly": "every two weeks", "semimonthly": "twice a month", "monthly": "monthly"}
@@ -382,15 +390,25 @@ def scenarios(doc, cases, states):
     programs = {g["id"]: g["name"] for s in states.values() for g in s.get("programs", [])}
     chosen = [(f"S{i:02d}", by_name[n]) for i, n in enumerate(SCENARIOS, 1)]
     doc.h(2, "2. Scenarios", "scenarios", page_break=True)
-    doc.p(f"{len(chosen)} paychecks chosen to cover every state on the site, salary, yearly and hourly pay, each "
-          "filing status and pay frequency, each W-4 step, each pre-tax deduction and contractors. \"Our result\" is "
-          "one paycheck as the site works it out, with no pay earlier in the year. Please run the same inputs "
-          "through your payroll software and write its result, or note where it would differ and why. The "
-          "appendix shows each scenario step by step.")
-    doc.table(["#", "Inputs", "Our result (one paycheck)", "Your result", "Notes"],
-              [(sid, lines(*describe_input(c["input"], states)),
-                lines(*describe_result(c["expected"], programs), *result_notes(c["expected"], programs)), "", "")
-               for sid, c in chosen], "scenarios")
+    doc.p(f"{len(chosen)} paychecks covering every state on the site, salary, yearly and hourly pay, each filing "
+          "status and pay frequency, each W-4 step, each pre-tax deduction and contractors. \"Our result\" is one "
+          "paycheck as the site works it out, with no pay earlier in the year. The appendix shows each scenario "
+          "step by step.")
+    doc.p(f"Please check the {len(CORE)} core scenarios in full, in your payroll software or by hand, and write your "
+          "result or note where it would differ and why. The others repeat the same rules in other combinations; "
+          "spot-check as many as you think useful. Two notes: the contractor (1099) scenarios are self-employment "
+          "tax plus an income tax estimate, which payroll software doesn't calculate, so please work them by hand; "
+          "and hourly pay twice a month or monthly is an average paycheck (see 'Hourly pay and overtime' in section 3), so please "
+          "check it as a method rather than against a real pay period.")
+    def table(rows):
+        doc.table(["#", "Inputs", "Our result (one paycheck)", "Your result", "Notes"],
+                  [(sid, lines(*describe_input(c["input"], states)),
+                    lines(*describe_result(c["expected"], programs), *result_notes(c["expected"], programs)), "", "")
+                   for sid, c in rows], "scenarios")
+    doc.h(3, f"Core: please check each (S01 to S{len(CORE):02d})")
+    table(chosen[:len(CORE)])
+    doc.h(3, f"Spot-check: as many as you think useful (S{len(CORE) + 1:02d} to S{len(chosen):02d})")
+    table(chosen[len(CORE):])
     return chosen
 
 
@@ -551,7 +569,7 @@ def main():
           "it matches what the site shows.")
     doc.ul([
         [Link("1. Data checklist", "#data"), ": every figure, with the publication it came from."],
-        [Link("2. Scenarios", "#scenarios"), ": example paychecks to compare with your payroll software."],
+        [Link("2. Scenarios", "#scenarios"), f": example paychecks to check, {len(CORE)} in full and the rest by spot-check."],
         [Link("3. Methods and choices", "#methods"), ": how the calculator works, to confirm or correct."],
         [Link("4. Methodology page", "#methodology"), ": the explanation readers see, as published."],
         [Link("Appendix", "#traces"), ": each scenario step by step."],

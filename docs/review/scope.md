@@ -19,10 +19,12 @@ version of our code, so every finding refers to exactly what was reviewed:
 1. **Data checklist:** each 2026 figure the calculators use (about 180, such as Publication 15-T withholding
    schedules, Social Security and Medicare rates and limits, pre-tax deduction treatment, and state programs in
    Alaska and Washington), with the publication and passage it came from, and the publications themselves.
-2. **Scenarios:** about 40 example paychecks covering the site's nine states (Alaska, Florida, Nevada, New Hampshire,
+2. **Scenarios:** 39 example paychecks covering the site's nine states (Alaska, Florida, Nevada, New Hampshire,
    South Dakota, Tennessee, Texas, Washington, Wyoming), salary and hourly pay, each filing status, each Form W-4
-   step, 401(k), HSA and section 125 deductions, and 1099 contractors. We ask the reviewer to compare our results
-   with their own payroll software or calculations. Each has a step-by-step breakdown.
+   step, 401(k), HSA and section 125 deductions, and 1099 contractors. Each has a step-by-step breakdown. We ask
+   the reviewer to check 15 core scenarios in full, with their own payroll software or by hand, and to spot-check
+   the rest. The contractor scenarios are worked by hand, because payroll software doesn't calculate
+   self-employment tax, and hourly pay twice a month or monthly is an average paycheck, checked as a method.
 3. **Methods and choices:** about ten statements of how the calculator works (for example, how it rounds), to agree
    with or correct.
 4. **Methodology page:** the explanation readers see on the site, to check for anything inaccurate or misleading.
