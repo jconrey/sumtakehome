@@ -24,7 +24,7 @@
 }
 
 @section StructuredData {
-    <script type="application/ld+json">
+    <!script type="application/ld+json">
     @Html.Raw(JsonSerializer.Serialize(new object[]
     {
         new Dictionary<string, object>
@@ -47,7 +47,7 @@
             },
         },
     }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
-    </script>
+    </!script>
 }
 
 @* 1. Title and one-line promise *@
