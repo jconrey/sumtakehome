@@ -1,0 +1,181 @@
+{
+  "_comment": "Yearly income tax figures for 2025 returns (not withholding). Used by the no-tax-on-overtime calculator to estimate the tax a deduction saves.",
+  "taxYear": 2025,
+  "incomeTaxRates": {
+    "source": "rp-24-40",
+    "cite": "Section 2.01, Tax Rate Tables, Tables 1-4 (section 1(j)(2)(A)-(D)); the rates were made permanent by the OBBBA without changing the 2025 tables (Rev. Proc. 2025-32 section 2.01)",
+    "_rows": "Each row is [over, tax on that amount, rate]: the tax is the second value plus the rate times the taxable income over the first value, as the publication's tables state it.",
+    "married": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        23850,
+        2385,
+        0.12
+      ],
+      [
+        96950,
+        11157,
+        0.22
+      ],
+      [
+        206700,
+        35302,
+        0.24
+      ],
+      [
+        394600,
+        80398,
+        0.32
+      ],
+      [
+        501050,
+        114462,
+        0.35
+      ],
+      [
+        751600,
+        202154.5,
+        0.37
+      ]
+    ],
+    "headOfHousehold": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        17000,
+        1700,
+        0.12
+      ],
+      [
+        64850,
+        7442,
+        0.22
+      ],
+      [
+        103350,
+        15912,
+        0.24
+      ],
+      [
+        197300,
+        38460,
+        0.32
+      ],
+      [
+        250500,
+        55484,
+        0.35
+      ],
+      [
+        626350,
+        187031.5,
+        0.37
+      ]
+    ],
+    "single": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        11925,
+        1192.5,
+        0.12
+      ],
+      [
+        48475,
+        5578.5,
+        0.22
+      ],
+      [
+        103350,
+        17651,
+        0.24
+      ],
+      [
+        197300,
+        40199,
+        0.32
+      ],
+      [
+        250525,
+        57231,
+        0.35
+      ],
+      [
+        626350,
+        188769.75,
+        0.37
+      ]
+    ],
+    "marriedSeparately": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        11925,
+        1192.5,
+        0.12
+      ],
+      [
+        48475,
+        5578.5,
+        0.22
+      ],
+      [
+        103350,
+        17651,
+        0.24
+      ],
+      [
+        197300,
+        40199,
+        0.32
+      ],
+      [
+        250525,
+        57231,
+        0.35
+      ],
+      [
+        375800,
+        101077.25,
+        0.37
+      ]
+    ]
+  },
+  "standardDeduction": {
+    "source": "rp-25-32",
+    "cite": "Section 3.01, Removal of Section 2.15(1) of Rev. Proc. 2024-40: the standard deduction amounts under section 63(c)(2) for any taxable year beginning in 2025, as amended by the OBBBA",
+    "married": 31500,
+    "headOfHousehold": 23625,
+    "single": 15750,
+    "marriedSeparately": 15750
+  },
+  "overtimeDeduction": {
+    "source": "sch1a-2025",
+    "cite": "Part III, No Tax on Overtime, lines 15-21: the smaller of qualified overtime compensation or $12,500 ($25,000 if married filing jointly), less $100 for each whole $1,000 by which MAGI (Part I, line 3) is over $150,000 ($300,000 if married filing jointly). If married, you must file jointly to claim this deduction.",
+    "cap": {
+      "single": 12500,
+      "married": 25000,
+      "headOfHousehold": 12500
+    },
+    "phaseOutStart": {
+      "single": 150000,
+      "married": 300000,
+      "headOfHousehold": 150000
+    },
+    "phaseOutStep": 1000,
+    "phaseOutReduction": 100
+  }
+}

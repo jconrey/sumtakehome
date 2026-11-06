@@ -1,0 +1,232 @@
+@page "/no-tax-on-overtime-calculator"
+@model Pay.Web.Pages.OvertimeDeductionModel
+@using System.Globalization
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using T = Pay.Web.Site.OvertimeDeductionText
+@{
+    var r = Model.Result;
+    var y = Model.YearData;
+    var page = Model.PageInfo;
+    var newest = Model.NewestYear;
+    var latest = Model.Years[newest];
+    var src = Model.AllSources;
+    var dol = Model.Tables.Sources["dol-overtime"];
+    var flsa = Model.Tables.OvertimeMultiplier;
+    var en = CultureInfo.GetCultureInfo("en-US");
+    ViewData["Title"] = $"No Tax on Overtime Calculator {newest}: your deduction and tax savings";
+    ViewData["Description"] = OvertimeDeductionModel.Description;
+
+    // Worked example, computed by the engine, never typed: $25 an hour, 5 overtime hours a week all year, single.
+    const double exRate = 25, exHours = 5, exWeeks = 52, exMagi = 70000;
+    var ex = Model.Example(new OvertimeDeductionInput(newest, ReturnStatus.Single, null, exRate, exHours, exWeeks, exMagi));
+    var exHigh = Model.Example(new OvertimeDeductionInput(newest, ReturnStatus.Single, latest.OvertimeCap[ReturnStatus.Single], 0, 0, 0,
+        latest.OvertimePhaseOutStart[ReturnStatus.Single] + 40 * latest.OvertimePhaseOutStep));
+    var startSingle = latest.OvertimePhaseOutStart[ReturnStatus.Single];
+    var startJoint = latest.OvertimePhaseOutStart[ReturnStatus.MarriedJointly];
+    var otSource = src[latest.OvertimeSource];
+    var sourceKeys = Model.Years.Values.SelectMany(a => new[] { a.OvertimeSource, a.RatesSource, a.StandardDeductionSource })
+        .Concat(["irc-225", "irs-no-tax-on-overtime", "dol-overtime"]).Distinct().Where(src.ContainsKey);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>No tax on overtime calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>No tax on overtime calculator</h1>
+    <p class="promise">See how much of your overtime you can deduct under the new federal law, and about how much federal income tax it saves, for your @string.Join(" or ", Model.Years.Keys.Order()) return.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="overtime-deduction" aria-label="No tax on overtime calculator">
+    <form class="calc-form" method="get" novalidate>
+        <fieldset class="shape-toggle mode-toggle">
+            <legend>How do you want to enter your overtime?</legend>
+            <label><input type="radio" name="basis" value="hours" checked="@(!Model.KnowsAmount)" /> From my rate and hours</label>
+            <label><input type="radio" name="basis" value="known" checked="@Model.KnowsAmount" /> I know the qualified amount</label>
+        </fieldset>
+        <div class="field-grid">
+            <label class="field">
+                <span>Tax year</span>
+                <select name="year">
+                    @foreach (var year in Model.Years.Keys.OrderDescending())
+                    {
+                        <option value="@year" selected="@(Model.Year == year.ToString(en))">@year (return filed in @(year + 1))</option>
+                    }
+                </select>
+            </label>
+            <label class="field">
+                <span>Filing status</span>
+                <select name="status">
+                    @foreach (var (value, _, label) in OvertimeDeductionModel.Statuses)
+                    {
+                        <option value="@value" selected="@(Model.Status == value)">@label</option>
+                    }
+                </select>
+            </label>
+            <label class="field" data-basis="hours">
+                <span>Hourly rate</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" /></span>
+            </label>
+            <label class="field" data-basis="hours">
+                <span>Overtime hours in a typical week</span>
+                <span class="input-unit"><input name="hours" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Hours" /></span>
+                <small>Hours over @Format(Model.Tables.OvertimeWeeklyHours, 2) in a workweek.</small>
+            </label>
+            <label class="field" data-basis="hours">
+                <span>Weeks with overtime this year</span>
+                <span class="input-unit"><input name="weeks" type="number" inputmode="numeric" min="0" max="53" step="1" value="@Model.Weeks" /></span>
+            </label>
+            <label class="field" data-basis="known">
+                <span>Qualified overtime for the year</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="known" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Known" /></span>
+                <small>Only the extra half of time and a half, as your W-2 or pay stub shows it, not your total overtime pay.</small>
+            </label>
+            <label class="field">
+                <span>Income for the year</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="magi" type="number" inputmode="decimal" min="0" step="1" value="@Model.Magi" /></span>
+                <small>Your adjusted gross income, including overtime. For most people with only wages, that's close to the wages on their W-2.</small>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Estimated federal income tax saved</p>
+        <p class="result-primary"><span data-out="primary">@Money(r.TaxSaved)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, y))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">An estimate, not tax advice. It assumes the standard deduction and no other deductions or credits, and leaves out state income tax, which may treat overtime differently.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How the deduction works, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How the no tax on overtime deduction works</h2>
+    <p>It isn't tax-free overtime. It's a federal income tax deduction for the part of your overtime pay that the law requires over your regular rate: the “half” in time and a half. The federal overtime rule is time and a half for hours over @Format(Model.Tables.OvertimeWeeklyHours, 2) in a workweek (<a href="@dol.Url">@dol.Title</a>, @dol.Publisher), so at @Money(exRate) an hour, each overtime hour pays @Money(exRate * flsa) and @Money(exRate * (flsa - 1)) of it qualifies.</p>
+    <p>The limits for @newest (<a href="@otSource.Url">@otSource.Title</a>): up to @Dollars(latest.OvertimeCap[ReturnStatus.Single]) a year, or @Dollars(latest.OvertimeCap[ReturnStatus.MarriedJointly]) on a joint return, reduced by @Dollars(latest.OvertimePhaseOutReduction) for each full @Dollars(latest.OvertimePhaseOutStep) of modified adjusted gross income over @Dollars(startSingle) (@Dollars(startJoint) on a joint return). Married couples must file jointly to take it.</p>
+    <p>You can take it whether you itemize or take the standard deduction (<a href="@src["irs-no-tax-on-overtime"].Url">IRS</a>). It doesn't change Social Security or Medicare, which still come out of your overtime.</p>
+    <div class="worked-example">
+        <h3>Example: @Money(exRate) an hour, @Format(exHours, 2) overtime hours a week for @Format(exWeeks, 0) weeks, single, @Dollars(exMagi) income, @newest</h3>
+        <ol class="formula">
+            <li>Qualified overtime: @Money(exRate) × ½ × @Format(exHours, 2) hours × @Format(exWeeks, 0) weeks = @Money(ex.Qualified)</li>
+            <li>Under the @Dollars(ex.Cap) cap, and income is under @Dollars(startSingle), so the deduction is @Money(ex.Deduction)</li>
+            <li>Taxable income: @Dollars(exMagi) − @Dollars(ex.StandardDeduction) standard deduction = @Money(ex.TaxableBefore), which falls in the @Percent(ex.MarginalRate) bracket</li>
+            <li>Tax without the deduction @Money(ex.TaxBefore), with it @Money(ex.TaxAfter)</li>
+        </ol>
+        <p><strong>About @Money(ex.TaxSaved) less federal income tax for the year.</strong> At @Dollars(latest.OvertimePhaseOutStart[ReturnStatus.Single] + 40 * latest.OvertimePhaseOutStep) of income, the full @Dollars(latest.OvertimeCap[ReturnStatus.Single]) shrinks by @Money(exHigh.Reduction) to @Money(exHigh.Deduction).</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Tax years @string.Join(" and ", Model.Years.Keys.Order()). Figures last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", en).</p>
+    <ul>
+        @foreach (var key in sourceKeys)
+        {
+            <li><a href="@src[key].Url">@src[key].Title</a>, @src[key].Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>Is overtime tax-free now?</h3>
+    <p>No. Your overtime is still taxed in each paycheck, including Social Security and Medicare. What's new is a deduction on your federal return for the extra half of time and a half, up to @Dollars(latest.OvertimeCap[ReturnStatus.Single]) a year (@Dollars(latest.OvertimeCap[ReturnStatus.MarriedJointly]) if married filing jointly). It lowers your taxable income, so it saves tax at your bracket's rate, not the whole amount.</p>
+
+    <h3>Does double time count?</h3>
+    <p>Only the part the federal overtime law requires: the half over your regular rate for hours over @Format(Model.Tables.OvertimeWeeklyHours, 2) in a workweek. Extra pay your employer chooses to give beyond that, such as the second half of double time, isn't qualified overtime (<a href="@src["irc-225"].Url">26 U.S.C. § 225(c)</a>).</p>
+
+    <h3>Who can take it?</h3>
+    <p>Workers paid overtime under the Fair Labor Standards Act, with a valid Social Security number. Married couples have to file a joint return. The deduction shrinks by @Dollars(latest.OvertimePhaseOutReduction) for each @Dollars(latest.OvertimePhaseOutStep) of income over @Dollars(startSingle) (@Dollars(startJoint) filing jointly).</p>
+
+    <h3>Do I have to itemize?</h3>
+    <p>No. It's available whether you itemize or take the standard deduction. For 2025 returns it's claimed on <a href="@src["sch1a-2025"].Url">Schedule 1-A</a>, attached to Form 1040.</p>
+
+    <h3>Will it raise my paychecks?</h3>
+    <p>Not on its own: employers keep withholding as usual. If you'd rather have the money during the year than in a refund, include the deduction in the Deductions Worksheet for Step 4(b) of a new <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4</a>. You can see the effect on a paycheck with the <a href="/">paycheck calculator</a>.</p>
+
+    <h3>How long does it last?</h3>
+    <p>Under the law as written, for tax years 2025 through 2028: there's no deduction for tax years beginning after December 31, 2028 (<a href="@src["irc-225"].Url">26 U.S.C. § 225(g)</a>).</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="overtime-deduction-data">@Html.Raw(Model.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/overtime-deduction-page.js" asp-append-version="true"></script>
+}

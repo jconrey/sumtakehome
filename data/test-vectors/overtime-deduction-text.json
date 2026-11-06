@@ -1,0 +1,156 @@
+{
+  "_comment": "What the no-tax-on-overtime page says, written by hand for a few results from overtime-deduction.json. Checked against OvertimeDeductionText.cs (xUnit) and overtime-deduction-text.js (Node) so live results read the same as the server render. Each case names an overtime-deduction.json case for its input.",
+  "cases": [
+    {
+      "case": "2026 single, $25/hour, 5 overtime hours a week for 52 weeks, $70,000",
+      "answer": "You can deduct $3,250.00 of overtime on your 2026 return, which saves about $715.00 in federal income tax (22% bracket).",
+      "lines": [
+        [
+          "Qualified overtime (the extra half)",
+          "$3,250.00"
+        ],
+        [
+          "Up to the $12,500 cap",
+          "$3,250.00"
+        ],
+        [
+          "Overtime deduction",
+          "$3,250.00"
+        ],
+        [
+          "Federal income tax saved",
+          "$715.00"
+        ]
+      ],
+      "notes": [
+        "Social Security and Medicare still come out of your overtime. The deduction lowers federal income tax only.",
+        "To get it in your paychecks instead of at tax time, include it in the Deductions Worksheet for Step 4(b) of a new Form W-4."
+      ]
+    },
+    {
+      "case": "2025 married, known $25,000, MAGI $312,345 (12 steps)",
+      "answer": "You can deduct $23,800.00 of overtime on your 2025 return, which saves about $5,712.00 in federal income tax (24% bracket).",
+      "lines": [
+        [
+          "Qualified overtime (the extra half)",
+          "$25,000.00"
+        ],
+        [
+          "Up to the $25,000 cap",
+          "$25,000.00"
+        ],
+        [
+          "Less for income over $300,000",
+          "−$1,200.00"
+        ],
+        [
+          "Overtime deduction",
+          "$23,800.00"
+        ],
+        [
+          "Federal income tax saved",
+          "$5,712.00"
+        ]
+      ],
+      "notes": [
+        "Social Security and Medicare still come out of your overtime. The deduction lowers federal income tax only.",
+        "Claim it on Schedule 1-A with your 2025 return."
+      ]
+    },
+    {
+      "case": "2026 married filing separately (not eligible)",
+      "answer": "Married couples filing separately can't take the overtime deduction: you have to file a joint return.",
+      "lines": [
+        [
+          "Qualified overtime (the extra half)",
+          "$6,000.00"
+        ],
+        [
+          "Overtime deduction",
+          "$0.00"
+        ],
+        [
+          "Federal income tax saved",
+          "$0.00"
+        ]
+      ],
+      "notes": []
+    },
+    {
+      "case": "2026 single, known $12,500, MAGI $275,000 (fully phased out)",
+      "answer": "Your income is over the limit, so there's no overtime deduction on your 2026 return.",
+      "lines": [
+        [
+          "Qualified overtime (the extra half)",
+          "$12,500.00"
+        ],
+        [
+          "Up to the $12,500 cap",
+          "$12,500.00"
+        ],
+        [
+          "Less for income over $150,000",
+          "−$12,500.00"
+        ],
+        [
+          "Overtime deduction",
+          "$0.00"
+        ],
+        [
+          "Federal income tax saved",
+          "$0.00"
+        ]
+      ],
+      "notes": []
+    },
+    {
+      "case": "2026 single, income under the standard deduction (saves nothing)",
+      "answer": "You can deduct $3,000.00 of overtime on your 2026 return, but your income is under the standard deduction, so there's no federal income tax for it to save.",
+      "lines": [
+        [
+          "Qualified overtime (the extra half)",
+          "$3,000.00"
+        ],
+        [
+          "Up to the $12,500 cap",
+          "$3,000.00"
+        ],
+        [
+          "Overtime deduction",
+          "$3,000.00"
+        ],
+        [
+          "Federal income tax saved",
+          "$0.00"
+        ]
+      ],
+      "notes": [
+        "Social Security and Medicare still come out of your overtime. The deduction lowers federal income tax only.",
+        "To get it in your paychecks instead of at tax time, include it in the Deductions Worksheet for Step 4(b) of a new Form W-4."
+      ]
+    },
+    {
+      "case": "2026 single, blank and negative entries",
+      "answer": "Enter your overtime to see your deduction.",
+      "lines": [
+        [
+          "Qualified overtime (the extra half)",
+          "$0.00"
+        ],
+        [
+          "Up to the $12,500 cap",
+          "$0.00"
+        ],
+        [
+          "Overtime deduction",
+          "$0.00"
+        ],
+        [
+          "Federal income tax saved",
+          "$0.00"
+        ]
+      ],
+      "notes": []
+    }
+  ]
+}

@@ -8,6 +8,8 @@ builder.Services.AddRazorPages();
 // Lowercase URLs, no trailing slash: /texas-paycheck-calculator
 builder.Services.Configure<RouteOptions>(o => { o.LowercaseUrls = true; o.AppendTrailingSlash = false; });
 builder.Services.AddSingleton(TaxTables.Load());
+// Yearly return figures for each filing year the no-tax-on-overtime calculator covers.
+builder.Services.AddSingleton<IReadOnlyDictionary<int, AnnualTax>>(AnnualTax.Years.ToDictionary(y => y, AnnualTax.Load));
 builder.Services.AddSingleton(TraceLabels.Load());
 builder.Services.AddSingleton<ModuleImportMap>();
 

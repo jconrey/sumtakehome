@@ -218,7 +218,7 @@ Accuracy is enforced by three layers of tests, and every check is visible to rea
 **Annual update runbook**
 
 1. Copy `data/tax/2026/` to `data/tax/2027/` once the IRS releases the new Publication 15-T, usually in December.
-2. Update federal, FICA and each state's file from its official notice; add the source to `sources.json`.
+2. Update federal, FICA and each state's file from its official notice, and `income-tax.json` (rate tables and standard deduction) from the new year's revenue procedure; add the source to `sources.json`.
 3. Update the Python reference, regenerate the vectors, then run dotnet test and npm test and fix every failure.
 4. If a reviewer is engaged, send the changed files to the reviewer and record `reviewedBy`.
 5. Publish, and log every change on the changelog page.
@@ -258,12 +258,17 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   equals the paycheck engine's hourly gross pay, and both reference scripts and test suites check it. Take-home pay is
   a link to the paycheck calculator with the hours filled in. Later: weighted overtime (several rates in a week) and
   state daily overtime.
-- `/no-tax-on-overtime-calculator` (next): the 2025 law's deduction for qualified overtime ("no tax on overtime
-  calculator" 14K, "overtime tax calculator" 6.2K, "overtime tax refund calculator" 3.1K and the "deduction" terms,
-  nearly all difficulty under 5). Estimates the deduction, the tax it saves and the Step 4(b) entry. Needs new sourced
-  data (the deduction's cap and income phase-out, and yearly tax brackets to estimate savings) and covers the 2025
-  tax year (returns filed in early 2026) as well as 2026, so it means a 2025 data year. Aim to launch before January,
-  when filing-season searches start.
+- `/no-tax-on-overtime-calculator`: the 2025 law's deduction for qualified overtime ("no tax on overtime calculator"
+  14K, "overtime tax calculator" 6.2K, "overtime tax refund calculator" 3.1K and the "deduction" terms, nearly all
+  difficulty under 5). `OvertimeDeductionCalculator` in Pay.Core and its twin `overtime-deduction.js`, checked against
+  `data/test-vectors/overtime-deduction.json` from `tools/test-vectors/overtime_deduction.py`. Qualified overtime is
+  entered, or worked out as rate × (FLSA multiple − 1) × overtime hours × weeks; the deduction follows Schedule 1-A
+  Part III (cap, then $100 off per whole $1,000 of MAGI over the threshold; none if married filing separately). The
+  saving is an estimate: MAGI less the standard deduction, through the year's rate table with and without it.
+  Yearly return figures live in `income-tax.json` in each year's folder (`incomeTaxRates`, `standardDeduction`,
+  `overtimeDeduction`), read by `AnnualTax`; `data/tax/2025/` holds only that file and its sources, for late and
+  amended 2025 returns. The 2026 filing season (January-April 2027) is the main one. Update each January with the
+  new revenue procedure; the deduction's amounts are fixed by statute through 2028 (26 U.S.C. 225(g)).
 
 **Claude Code build order for Phase 1**
 

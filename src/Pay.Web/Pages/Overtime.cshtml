@@ -147,7 +147,7 @@
 @* 5. How overtime pay works, from the data, with an example computed by the engine *@
 <section class="explain" aria-labelledby="how-heading">
     <h2 id="how-heading">How overtime pay works</h2>
-    <p>Federal law sets the floor: “@t.OvertimeCite” (<a href="@dol.Url">@dol.Title</a>, @dol.Publisher)</p>
+    <p>Federal law sets the floor (<a href="@dol.Url">@dol.Title</a>, @dol.Publisher): @t.OvertimeCite</p>
     <p>So overtime is counted by the workweek, not the pay period: two weeks of @Format(threshold + 5, 2) and @Format(threshold - 5, 2) hours is still five hours of overtime, even though they add up to @Format(threshold * 2, 2). Your overtime rate is your regular rate × @Format(flsa, 2), and it isn't rounded; the pay is rounded to the cent.</p>
     <div class="worked-example">
         <h3>Example: @Money(exRate) an hour, @Format(exHours, 2) hours in a week</h3>
@@ -192,7 +192,7 @@
     <p>Overtime is taxed like the rest of your pay. A paycheck with overtime can have a bigger share withheld, because the IRS method treats each paycheck as if you earned that much all year. Filing single, @Money(exRate) an hour for @Format(threshold, 2) hours has @Money(exStraight.IncomeTax!.Value) of federal income tax withheld from @Money(exStraight.GrossPay); a @Format(exHours, 2)-hour week has @Money(exPaycheck.IncomeTax!.Value) withheld from @Money(exPaycheck.GrossPay). What you owe for the year is settled when you file. <a href="/?type=w2&amp;basis=hourly&amp;rate=@exRate&amp;hours=@exHours&amp;frequency=weekly">See the full paycheck</a>.</p>
 
     <h3>Does “no tax on overtime” change my paycheck?</h3>
-    <p>Only if you ask it to. The new federal deduction for qualified overtime is claimed on your tax return; your employer still withholds income tax, Social Security and Medicare on overtime as usual. To have less withheld now, enter the deduction in Step 4(b) of a new <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4</a>.</p>
+    <p>Only if you ask it to. The new federal deduction for qualified overtime is claimed on your tax return; your employer still withholds income tax, Social Security and Medicare on overtime as usual. To have less withheld now, enter the deduction in Step 4(b) of a new <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4</a>. The <a href="/no-tax-on-overtime-calculator">no tax on overtime calculator</a> estimates the deduction and what it saves.</p>
 
     <h3>Does overtime count by week or by paycheck?</h3>
     <p>By week. Each workweek stands alone, so a biweekly paycheck can't average a long week with a short one. Enter one week's hours above; the per-paycheck figure assumes every week in the pay period looks the same.</p>

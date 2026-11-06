@@ -1,0 +1,1671 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "2026 single, $25/hour, 5 overtime hours a week for 52 weeks, $70,000",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "rate": "25",
+        "hours": "5",
+        "weeks": "52",
+        "magi": "70000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 3250.0,
+        "cap": 12500.0,
+        "limited": 3250.0,
+        "reduction": 0.0,
+        "deduction": 3250.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 53900.0,
+        "taxableAfter": 50650.0,
+        "taxBefore": 6570.0,
+        "taxAfter": 5855.0,
+        "taxSaved": 715.0,
+        "marginalRate": 0.22,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 3250.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 3250.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 70000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 3250.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 53900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 6570.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 50650.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 5855.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 715.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2025 single, $25/hour, 5 overtime hours a week for 52 weeks, $70,000",
+      "input": {
+        "year": 2025,
+        "status": "single",
+        "rate": "25",
+        "hours": "5",
+        "weeks": "52",
+        "magi": "70000"
+      },
+      "expected": {
+        "year": 2025,
+        "status": "single",
+        "eligible": true,
+        "qualified": 3250.0,
+        "cap": 12500.0,
+        "limited": 3250.0,
+        "reduction": 0.0,
+        "deduction": 3250.0,
+        "standardDeduction": 15750.0,
+        "taxableBefore": 54250.0,
+        "taxableAfter": 51000.0,
+        "taxBefore": 6849.0,
+        "taxAfter": 6134.0,
+        "taxSaved": 715.0,
+        "marginalRate": 0.22,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 3250.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 3250.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 70000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 3250.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 15750.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 54250.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 6849.0,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 51000.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 6134.0,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 715.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 married, $32.50/hour, 8 overtime hours for 50 weeks, $140,000",
+      "input": {
+        "year": 2026,
+        "status": "married",
+        "rate": "32.50",
+        "hours": "8",
+        "weeks": "50",
+        "magi": "140000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "married",
+        "eligible": true,
+        "qualified": 6500.0,
+        "cap": 25000.0,
+        "limited": 6500.0,
+        "reduction": 0.0,
+        "deduction": 6500.0,
+        "standardDeduction": 32200.0,
+        "taxableBefore": 107800.0,
+        "taxableAfter": 101300.0,
+        "taxBefore": 13140.0,
+        "taxAfter": 11710.0,
+        "taxSaved": 1430.0,
+        "marginalRate": 0.22,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 6500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 25000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 6500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 140000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 300000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 6500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 32200.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 107800.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 13140.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 101300.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 11710.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 1430.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 head of household, $19.75/hour, 6.5 overtime hours for 48 weeks, $55,000",
+      "input": {
+        "year": 2026,
+        "status": "headOfHousehold",
+        "rate": "19.75",
+        "hours": "6.5",
+        "weeks": "48",
+        "magi": "55000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "headOfHousehold",
+        "eligible": true,
+        "qualified": 3081.0,
+        "cap": 12500.0,
+        "limited": 3081.0,
+        "reduction": 0.0,
+        "deduction": 3081.0,
+        "standardDeduction": 24150.0,
+        "taxableBefore": 30850.0,
+        "taxableAfter": 27769.0,
+        "taxBefore": 3348.0,
+        "taxAfter": 2978.28,
+        "taxSaved": 369.72,
+        "marginalRate": 0.12,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 3081.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 3081.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 55000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 3081.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 24150.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 30850.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 3348.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 27769.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 2978.28,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 369.72,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2025 married, known $9,800, $96,000",
+      "input": {
+        "year": 2025,
+        "status": "married",
+        "known": "9800",
+        "magi": "96000"
+      },
+      "expected": {
+        "year": 2025,
+        "status": "married",
+        "eligible": true,
+        "qualified": 9800.0,
+        "cap": 25000.0,
+        "limited": 9800.0,
+        "reduction": 0.0,
+        "deduction": 9800.0,
+        "standardDeduction": 31500.0,
+        "taxableBefore": 64500.0,
+        "taxableAfter": 54700.0,
+        "taxBefore": 7263.0,
+        "taxAfter": 6087.0,
+        "taxSaved": 1176.0,
+        "marginalRate": 0.12,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 9800.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 25000.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 9800.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 96000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 300000.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 9800.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 31500.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 64500.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 7263.0,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 54700.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 6087.0,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 1176.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, known $20,000 (over the $12,500 cap), $95,000",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "known": "20000",
+        "magi": "95000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 20000.0,
+        "cap": 12500.0,
+        "limited": 12500.0,
+        "reduction": 0.0,
+        "deduction": 12500.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 78900.0,
+        "taxableAfter": 66400.0,
+        "taxBefore": 12070.0,
+        "taxAfter": 9320.0,
+        "taxSaved": 2750.0,
+        "marginalRate": 0.22,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 20000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 95000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 78900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 12070.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 66400.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 9320.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 2750.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 married, known $30,000 (over the $25,000 cap), $250,000",
+      "input": {
+        "year": 2026,
+        "status": "married",
+        "known": "30000",
+        "magi": "250000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "married",
+        "eligible": true,
+        "qualified": 30000.0,
+        "cap": 25000.0,
+        "limited": 25000.0,
+        "reduction": 0.0,
+        "deduction": 25000.0,
+        "standardDeduction": 32200.0,
+        "taxableBefore": 217800.0,
+        "taxableAfter": 192800.0,
+        "taxBefore": 37468.0,
+        "taxAfter": 31840.0,
+        "taxSaved": 5628.0,
+        "marginalRate": 0.24,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 30000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 25000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 25000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 250000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 300000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 25000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 32200.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 217800.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 37468.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 192800.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 31840.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 5628.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, known $8,000, MAGI $150,999 (no whole $1,000 over)",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "known": "8000",
+        "magi": "150999"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 8000.0,
+        "cap": 12500.0,
+        "limited": 8000.0,
+        "reduction": 0.0,
+        "deduction": 8000.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 134899.0,
+        "taxableAfter": 126899.0,
+        "taxBefore": 24973.76,
+        "taxAfter": 23053.76,
+        "taxSaved": 1920.0,
+        "marginalRate": 0.24,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 8000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 8000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 150999.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 8000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 134899.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 24973.76,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 126899.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 23053.76,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 1920.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, known $8,000, MAGI $151,000 (one $1,000 over)",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "known": "8000",
+        "magi": "151000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 8000.0,
+        "cap": 12500.0,
+        "limited": 8000.0,
+        "reduction": 100.0,
+        "deduction": 7900.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 134900.0,
+        "taxableAfter": 127000.0,
+        "taxBefore": 24974.0,
+        "taxAfter": 23078.0,
+        "taxSaved": 1896.0,
+        "marginalRate": 0.24,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 8000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 8000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 151000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 100.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 7900.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 134900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 24974.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 127000.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 23078.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 1896.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, known $12,500, MAGI $210,500 (60 steps)",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "known": "12500",
+        "magi": "210500"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 12500.0,
+        "cap": 12500.0,
+        "limited": 12500.0,
+        "reduction": 6000.0,
+        "deduction": 6500.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 194400.0,
+        "taxableAfter": 187900.0,
+        "taxBefore": 39254.0,
+        "taxAfter": 37694.0,
+        "taxSaved": 1560.0,
+        "marginalRate": 0.24,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 210500.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 6000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 6500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 194400.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 39254.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 187900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 37694.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 1560.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, known $12,500, MAGI $275,000 (fully phased out)",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "known": "12500",
+        "magi": "275000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 12500.0,
+        "cap": 12500.0,
+        "limited": 12500.0,
+        "reduction": 12500.0,
+        "deduction": 0.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 258900.0,
+        "taxableAfter": 258900.0,
+        "taxBefore": 59384.25,
+        "taxAfter": 59384.25,
+        "taxSaved": 0.0,
+        "marginalRate": 0.35,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 275000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 258900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 59384.25,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 258900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 59384.25,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2025 married, known $25,000, MAGI $312,345 (12 steps)",
+      "input": {
+        "year": 2025,
+        "status": "married",
+        "known": "25000",
+        "magi": "312345"
+      },
+      "expected": {
+        "year": 2025,
+        "status": "married",
+        "eligible": true,
+        "qualified": 25000.0,
+        "cap": 25000.0,
+        "limited": 25000.0,
+        "reduction": 1200.0,
+        "deduction": 23800.0,
+        "standardDeduction": 31500.0,
+        "taxableBefore": 280845.0,
+        "taxableAfter": 257045.0,
+        "taxBefore": 53096.8,
+        "taxAfter": 47384.8,
+        "taxSaved": 5712.0,
+        "marginalRate": 0.24,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 25000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 25000.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 25000.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 312345.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 300000.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 1200.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 23800.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 31500.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 280845.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 53096.8,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 257045.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 47384.8,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 5712.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 married filing separately (not eligible)",
+      "input": {
+        "year": 2026,
+        "status": "marriedSeparately",
+        "known": "6000",
+        "magi": "80000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "marriedSeparately",
+        "eligible": false,
+        "qualified": 6000.0,
+        "cap": 0.0,
+        "limited": 0.0,
+        "reduction": 0.0,
+        "deduction": 0.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 63900.0,
+        "taxableAfter": 63900.0,
+        "taxBefore": 8770.0,
+        "taxAfter": 8770.0,
+        "taxSaved": 0.0,
+        "marginalRate": 0.22,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 6000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 80000.0,
+            "source": null
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 63900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 8770.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 63900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 8770.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, deduction crosses the 22%/12% line",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "known": "10000",
+        "magi": "70000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 10000.0,
+        "cap": 12500.0,
+        "limited": 10000.0,
+        "reduction": 0.0,
+        "deduction": 10000.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 53900.0,
+        "taxableAfter": 43900.0,
+        "taxBefore": 6570.0,
+        "taxAfter": 5020.0,
+        "taxSaved": 1550.0,
+        "marginalRate": 0.22,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 10000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 10000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 70000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 10000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 53900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 6570.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 43900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 5020.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 1550.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, income under the standard deduction (saves nothing)",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "known": "3000",
+        "magi": "15000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 3000.0,
+        "cap": 12500.0,
+        "limited": 3000.0,
+        "reduction": 0.0,
+        "deduction": 3000.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 0.0,
+        "taxableAfter": 0.0,
+        "taxBefore": 0.0,
+        "taxAfter": 0.0,
+        "taxSaved": 0.0,
+        "marginalRate": 0.1,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 3000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 3000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 15000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 3000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2025 head of household, $28/hour, 10 overtime hours for 26 weeks, $120,000",
+      "input": {
+        "year": 2025,
+        "status": "headOfHousehold",
+        "rate": "28",
+        "hours": "10",
+        "weeks": "26",
+        "magi": "120000"
+      },
+      "expected": {
+        "year": 2025,
+        "status": "headOfHousehold",
+        "eligible": true,
+        "qualified": 3640.0,
+        "cap": 12500.0,
+        "limited": 3640.0,
+        "reduction": 0.0,
+        "deduction": 3640.0,
+        "standardDeduction": 23625.0,
+        "taxableBefore": 96375.0,
+        "taxableAfter": 92735.0,
+        "taxBefore": 14377.5,
+        "taxAfter": 13576.7,
+        "taxSaved": 800.8,
+        "marginalRate": 0.22,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 3640.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 3640.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 120000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 3640.0,
+            "source": "sch1a-2025"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 23625.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 96375.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 14377.5,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 92735.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 13576.7,
+            "source": "rp-24-40"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 800.8,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "2026 single, blank and negative entries",
+      "input": {
+        "year": 2026,
+        "status": "single",
+        "rate": "",
+        "hours": "-5",
+        "weeks": "52",
+        "magi": "-1"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 0.0,
+        "cap": 12500.0,
+        "limited": 0.0,
+        "reduction": 0.0,
+        "deduction": 0.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 0.0,
+        "taxableAfter": 0.0,
+        "taxBefore": 0.0,
+        "taxAfter": 0.0,
+        "taxSaved": 0.0,
+        "marginalRate": 0.1,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown year and status count as 2026 single",
+      "input": {
+        "year": 2030,
+        "status": "widow",
+        "known": "4000",
+        "magi": "60000"
+      },
+      "expected": {
+        "year": 2026,
+        "status": "single",
+        "eligible": true,
+        "qualified": 4000.0,
+        "cap": 12500.0,
+        "limited": 4000.0,
+        "reduction": 0.0,
+        "deduction": 4000.0,
+        "standardDeduction": 16100.0,
+        "taxableBefore": 43900.0,
+        "taxableAfter": 39900.0,
+        "taxBefore": 5020.0,
+        "taxAfter": 4540.0,
+        "taxSaved": 480.0,
+        "marginalRate": 0.12,
+        "trace": [
+          {
+            "id": "otd.qualified",
+            "amount": 4000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.cap",
+            "amount": 12500.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.limited",
+            "amount": 4000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.magi",
+            "amount": 60000.0,
+            "source": null
+          },
+          {
+            "id": "otd.phaseOutStart",
+            "amount": 150000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.reduction",
+            "amount": 0.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.deduction",
+            "amount": 4000.0,
+            "source": "irc-225"
+          },
+          {
+            "id": "otd.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableBefore",
+            "amount": 43900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxBefore",
+            "amount": 5020.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxableAfter",
+            "amount": 39900.0,
+            "source": null
+          },
+          {
+            "id": "otd.taxAfter",
+            "amount": 4540.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "otd.taxSaved",
+            "amount": 480.0,
+            "source": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ public static class Changelog
 {
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
+        new(new DateOnly(2026, 11, 6), "Added the no tax on overtime calculator: the qualified overtime deduction for 2025 and 2026 returns (26 U.S.C. 225 and Schedule 1-A), with the federal income tax it saves from the IRS's 2025 and 2026 tax rate tables and standard deductions."),
         new(new DateOnly(2026, 11, 6), "Added the overtime calculator: one week's pay at time and a half or double time, with overtime after 40 hours in a workweek (U.S. Department of Labor), per paycheck and per year."),
         new(new DateOnly(2026, 10, 26), "Added the Washington paycheck calculator: no state income tax, with the employee's Paid Family and Medical Leave and WA Cares premiums from the Employment Security Department."),
         new(new DateOnly(2026, 10, 26), "Added the Alaska paycheck calculator: no state income tax, with the employee's unemployment insurance contribution from the Alaska Department of Labor."),
