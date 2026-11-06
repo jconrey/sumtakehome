@@ -66,6 +66,7 @@ public partial class SiteCatalogTests
     public void Tool_page_descriptions_fit_in_search_results()
     {
         Assert.True(Pay.Web.Pages.OvertimeModel.Description.Length < 160, $"{Pay.Web.Pages.OvertimeModel.Description.Length} characters");
+        Assert.True(Pay.Web.Pages.OvertimeDeductionModel.Description.Length < 160, $"{Pay.Web.Pages.OvertimeDeductionModel.Description.Length} characters");
     }
 
     [Fact]

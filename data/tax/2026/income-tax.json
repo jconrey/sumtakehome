@@ -1,0 +1,181 @@
+{
+  "_comment": "Yearly income tax figures for 2026 returns (not withholding). Used by the no-tax-on-overtime calculator to estimate the tax a deduction saves. UPDATE EVERY JANUARY from the new year's revenue procedure.",
+  "taxYear": 2026,
+  "incomeTaxRates": {
+    "source": "rp-25-32",
+    "cite": "Section 4.01, Tax Rate Tables, Tables 1-4 (section 1(j)(2)(A)-(D))",
+    "_rows": "Each row is [over, tax on that amount, rate]: the tax is the second value plus the rate times the taxable income over the first value, as the publication's tables state it.",
+    "married": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        24800,
+        2480,
+        0.12
+      ],
+      [
+        100800,
+        11600,
+        0.22
+      ],
+      [
+        211400,
+        35932,
+        0.24
+      ],
+      [
+        403550,
+        82048,
+        0.32
+      ],
+      [
+        512450,
+        116896,
+        0.35
+      ],
+      [
+        768700,
+        206583.5,
+        0.37
+      ]
+    ],
+    "headOfHousehold": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        17700,
+        1770,
+        0.12
+      ],
+      [
+        67450,
+        7740,
+        0.22
+      ],
+      [
+        105700,
+        16155,
+        0.24
+      ],
+      [
+        201750,
+        39207,
+        0.32
+      ],
+      [
+        256200,
+        56631,
+        0.35
+      ],
+      [
+        640600,
+        191171,
+        0.37
+      ]
+    ],
+    "single": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        12400,
+        1240,
+        0.12
+      ],
+      [
+        50400,
+        5800,
+        0.22
+      ],
+      [
+        105700,
+        17966,
+        0.24
+      ],
+      [
+        201775,
+        41024,
+        0.32
+      ],
+      [
+        256225,
+        58448,
+        0.35
+      ],
+      [
+        640600,
+        192979.25,
+        0.37
+      ]
+    ],
+    "marriedSeparately": [
+      [
+        0,
+        0,
+        0.1
+      ],
+      [
+        12400,
+        1240,
+        0.12
+      ],
+      [
+        50400,
+        5800,
+        0.22
+      ],
+      [
+        105700,
+        17966,
+        0.24
+      ],
+      [
+        201775,
+        41024,
+        0.32
+      ],
+      [
+        256225,
+        58448,
+        0.35
+      ],
+      [
+        384350,
+        103291.75,
+        0.37
+      ]
+    ]
+  },
+  "standardDeduction": {
+    "source": "rp-25-32",
+    "cite": "Section 4.14(1), Standard Deduction: the standard deduction amounts under section 63(c)(2) for taxable years beginning in 2026",
+    "married": 32200,
+    "headOfHousehold": 24150,
+    "single": 16100,
+    "marriedSeparately": 16100
+  },
+  "overtimeDeduction": {
+    "source": "irc-225",
+    "cite": "Section 225(b): the deduction may not exceed $12,500 ($25,000 on a joint return), and is reduced (but not below zero) by $100 for each $1,000 by which modified adjusted gross income exceeds $150,000 ($300,000 on a joint return). Section 225(e): a married taxpayer must file a joint return. Section 225(g): no deduction for taxable years beginning after December 31, 2028.",
+    "cap": {
+      "single": 12500,
+      "married": 25000,
+      "headOfHousehold": 12500
+    },
+    "phaseOutStart": {
+      "single": 150000,
+      "married": 300000,
+      "headOfHousehold": 150000
+    },
+    "phaseOutStep": 1000,
+    "phaseOutReduction": 100
+  }
+}

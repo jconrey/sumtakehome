@@ -26,3 +26,9 @@ export function loadTaxYear(year) {
   merged.states = states;
   return merged;
 }
+
+/** What the no-tax-on-overtime page inlines: each filing year's income-tax sections and the current federal overtime multiple. */
+export function overtimeDeductionData() {
+  const pick = (d) => ({ incomeTaxRates: d.incomeTaxRates, standardDeduction: d.standardDeduction, overtimeDeduction: d.overtimeDeduction });
+  return { years: { 2025: pick(loadTaxYear(2025)), 2026: pick(loadTaxYear(2026)) }, overtimeMultiplier: loadTaxYear(2026).overtime.multiplier };
+}

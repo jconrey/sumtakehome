@@ -163,6 +163,24 @@
       "url": "https://www.lni.wa.gov/news-events/article/25-27",
       "publisher": "Washington State Department of Labor & Industries",
       "retrieved": "2026-10-26"
+    },
+    "rp-25-32": {
+      "title": "Rev. Proc. 2025-32, 2026 inflation-adjusted items and 2025 items modified by the One, Big, Beautiful Bill Act",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-06"
+    },
+    "irc-225": {
+      "title": "26 U.S. Code § 225, Qualified overtime compensation",
+      "url": "https://www.law.cornell.edu/uscode/text/26/225",
+      "publisher": "Legal Information Institute, Cornell Law School (U.S. Code)",
+      "retrieved": "2026-11-06"
+    },
+    "irs-no-tax-on-overtime": {
+      "title": "What to know about the No Tax on Overtime deduction",
+      "url": "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-06"
     }
   }
 }

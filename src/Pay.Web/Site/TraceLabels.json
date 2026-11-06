@@ -60,6 +60,20 @@
     "overtime.overtimePay": { "label": "Overtime pay", "formula": "Overtime rate × overtime hours, to the cent", "format": "money" },
     "overtime.weeklyPay": { "label": "Pay for the week", "formula": "Hourly rate × regular hours + overtime rate × overtime hours, to the cent", "format": "money" },
     "overtime.perPaycheck": { "label": "Per paycheck", "formula": "Pay for the week × weeks in a year ÷ paychecks in a year, to the cent", "format": "money" },
-    "overtime.yearlyPay": { "label": "Per year", "formula": "Pay for the week × weeks in a year, to the cent", "format": "money" }
+    "overtime.yearlyPay": { "label": "Per year", "formula": "Pay for the week × weeks in a year, to the cent", "format": "money" },
+
+    "otd.qualified": { "label": "Qualified overtime for the year", "formula": "The overtime pay the FLSA requires over your regular rate: the half in time and a half (as entered, or hourly rate × ½ × overtime hours a week × weeks)", "format": "money" },
+    "otd.cap": { "label": "Most you can deduct", "formula": "The yearly cap for your filing status", "format": "money" },
+    "otd.limited": { "label": "Qualified overtime, up to the cap", "formula": "The smaller of qualified overtime and the cap (Schedule 1-A, line 15)", "format": "money" },
+    "otd.magi": { "label": "Modified adjusted gross income", "formula": "As entered (Schedule 1-A, line 3)", "format": "money" },
+    "otd.phaseOutStart": { "label": "Income where the deduction starts to shrink", "formula": "The threshold for your filing status (line 17)", "format": "money" },
+    "otd.reduction": { "label": "Reduction for income", "formula": "The deduction amount for each whole step of income over the threshold (lines 18-20)", "format": "money" },
+    "otd.deduction": { "label": "Overtime deduction", "formula": "Qualified overtime up to the cap − the reduction, not below zero (line 21); none if married filing separately", "format": "money" },
+    "otd.standardDeduction": { "label": "Standard deduction", "formula": "For the year and your filing status", "format": "money" },
+    "otd.taxableBefore": { "label": "Taxable income without the deduction", "formula": "Income − the standard deduction, not below zero", "format": "money" },
+    "otd.taxBefore": { "label": "Income tax without the deduction", "formula": "From the year's tax rate table", "format": "money" },
+    "otd.taxableAfter": { "label": "Taxable income with the deduction", "formula": "Taxable income − the overtime deduction, not below zero", "format": "money" },
+    "otd.taxAfter": { "label": "Income tax with the deduction", "formula": "From the year's tax rate table", "format": "money" },
+    "otd.taxSaved": { "label": "Federal income tax saved", "formula": "Tax without − tax with the deduction, to the cent", "format": "money" }
   }
 }

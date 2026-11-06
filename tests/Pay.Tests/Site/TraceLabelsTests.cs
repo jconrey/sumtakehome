@@ -13,6 +13,8 @@ public class TraceLabelsTests
         TestVectors.Load<PaycheckTaxCalculatorTests.VectorInput, PaycheckTaxCalculatorTests.VectorExpected>("federal")
             .Cases.SelectMany(c => c.Expected.Trace)
             .Concat(TestVectors.Load<OvertimeCalculatorTests.VectorInput, OvertimeCalculatorTests.VectorExpected>("overtime")
+                .Cases.SelectMany(c => c.Expected.Trace))
+            .Concat(TestVectors.Load<OvertimeDeductionCalculatorTests.VectorInput, OvertimeDeductionCalculatorTests.VectorExpected>("overtime-deduction")
                 .Cases.SelectMany(c => c.Expected.Trace));
 
     private static HashSet<string> EmittedIds() => EmittedSteps().Select(s => s.Id).ToHashSet();
@@ -45,6 +47,8 @@ public class TraceLabelsTests
     public void Every_step_source_is_in_the_tax_data()
     {
         var sources = EmittedSteps().Select(s => s.Source).OfType<string>().Distinct();
-        Assert.All(sources, key => Assert.Contains(key, Tables.Sources.Keys));
+        // Steps for an earlier filing year cite that year's sources.
+        var known = Tables.Sources.Keys.Concat(AnnualTax.Years.SelectMany(y => AnnualTax.Load(y).Sources.Keys)).ToHashSet();
+        Assert.All(sources, key => Assert.Contains(key, known));
     }
 }

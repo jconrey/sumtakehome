@@ -1,0 +1,36 @@
+{
+  "_comment": "Every publication the 2025 tax files cite. The 2025 folder holds only the yearly income tax figures the no-tax-on-overtime calculator needs for 2025 returns; paycheck withholding uses the current year's folder.",
+  "taxYear": 2025,
+  "sources": {
+    "rp-24-40": {
+      "title": "Rev. Proc. 2024-40, 2025 inflation-adjusted items",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-06"
+    },
+    "rp-25-32": {
+      "title": "Rev. Proc. 2025-32, 2026 inflation-adjusted items and 2025 items modified by the One, Big, Beautiful Bill Act",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-06"
+    },
+    "sch1a-2025": {
+      "title": "Schedule 1-A (Form 1040) 2025, Additional Deductions",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-06"
+    },
+    "irc-225": {
+      "title": "26 U.S. Code § 225, Qualified overtime compensation",
+      "url": "https://www.law.cornell.edu/uscode/text/26/225",
+      "publisher": "Legal Information Institute, Cornell Law School (U.S. Code)",
+      "retrieved": "2026-11-06"
+    },
+    "irs-no-tax-on-overtime": {
+      "title": "What to know about the No Tax on Overtime deduction",
+      "url": "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-06"
+    }
+  }
+}
