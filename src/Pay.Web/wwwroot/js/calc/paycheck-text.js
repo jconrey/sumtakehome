@@ -109,10 +109,17 @@ export function notes(type, frequency, hourly, r, data, state = null) {
   return out;
 }
 
-/** "Show the math": each trace step's [label, formula, amount], in order. */
+/** A trace amount in its label's format: "6.2%", "45 hours" or "$1,234.56" (mirror of PaycheckText.StepValue). */
+export function stepValue(format, amount) {
+  if (format === 'percent') return percent(amount);
+  if (format === 'hours') return `${formatNumber(amount, 2)} ${amount === 1 ? 'hour' : 'hours'}`;
+  return money(amount);
+}
+
+/** "Show the math": each trace step's [label, formula, amount], in order, for any engine's result with a trace. */
 export function mathRows(r, labels) {
   return r.trace.map((s) => {
     const l = labels.steps[s.id];
-    return [l.label, l.formula, l.format === 'percent' ? percent(s.amount) : money(s.amount)];
+    return [l.label, l.formula, stepValue(l.format, s.amount)];
   });
 }

@@ -1,0 +1,1097 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "$25/hour, 40 hours (no overtime)",
+      "input": {
+        "rate": "25",
+        "hours": "40",
+        "frequency": "weekly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "multiplier": 1.5,
+        "overtimeRate": 37.5,
+        "regularPay": 1000.0,
+        "overtimePay": 0.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 1000.0,
+        "perPaycheck": 1000.0,
+        "yearlyPay": 52000.0,
+        "averageHourly": 25.0,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 37.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 1000.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 52000.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$25/hour, 50 hours, time and a half",
+      "input": {
+        "rate": "25",
+        "hours": "50",
+        "frequency": "weekly",
+        "multiplier": "1.5"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 10.0,
+        "multiplier": 1.5,
+        "overtimeRate": 37.5,
+        "regularPay": 1000.0,
+        "overtimePay": 375.0,
+        "overtimePremium": 125.0,
+        "weeklyPay": 1375.0,
+        "perPaycheck": 1375.0,
+        "yearlyPay": 71500.0,
+        "averageHourly": 27.5,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 10.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 37.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 375.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 1375.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 1375.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 71500.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$22.50/hour, 45 hours, biweekly",
+      "input": {
+        "rate": "22.50",
+        "hours": "45",
+        "frequency": "biweekly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 5.0,
+        "multiplier": 1.5,
+        "overtimeRate": 33.75,
+        "regularPay": 900.0,
+        "overtimePay": 168.75,
+        "overtimePremium": 56.25,
+        "weeklyPay": 1068.75,
+        "perPaycheck": 2137.5,
+        "yearlyPay": 55575.0,
+        "averageHourly": 23.75,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 33.75,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 168.75,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 1068.75,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 2137.5,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 55575.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$18/hour, 50 hours, semimonthly",
+      "input": {
+        "rate": "18",
+        "hours": "50",
+        "frequency": "semimonthly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 10.0,
+        "multiplier": 1.5,
+        "overtimeRate": 27.0,
+        "regularPay": 720.0,
+        "overtimePay": 270.0,
+        "overtimePremium": 90.0,
+        "weeklyPay": 990.0,
+        "perPaycheck": 2145.0,
+        "yearlyPay": 51480.0,
+        "averageHourly": 19.8,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 10.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 27.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 720.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 270.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 990.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 2145.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 51480.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$15.75/hour, 60 hours, monthly",
+      "input": {
+        "rate": "15.75",
+        "hours": "60",
+        "frequency": "monthly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 20.0,
+        "multiplier": 1.5,
+        "overtimeRate": 23.625,
+        "regularPay": 630.0,
+        "overtimePay": 472.5,
+        "overtimePremium": 157.5,
+        "weeklyPay": 1102.5,
+        "perPaycheck": 4777.5,
+        "yearlyPay": 57330.0,
+        "averageHourly": 18.375,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 60.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 20.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 23.625,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 630.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 472.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 1102.5,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 4777.5,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 57330.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$22.37/hour, 47 hours (overtime rate in fractions of a cent)",
+      "input": {
+        "rate": "22.37",
+        "hours": "47",
+        "frequency": "weekly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 7.0,
+        "multiplier": 1.5,
+        "overtimeRate": 33.555,
+        "regularPay": 894.8,
+        "overtimePay": 234.89,
+        "overtimePremium": 78.3,
+        "weeklyPay": 1129.69,
+        "perPaycheck": 1129.69,
+        "yearlyPay": 58743.62,
+        "averageHourly": 24.035851,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 47.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 7.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 33.555,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 894.8,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 234.89,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 1129.69,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 1129.69,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 58743.62,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$22.37/hour, 47 hours, semimonthly (paycheck rounds to the cent)",
+      "input": {
+        "rate": "22.37",
+        "hours": "47",
+        "frequency": "semimonthly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 7.0,
+        "multiplier": 1.5,
+        "overtimeRate": 33.555,
+        "regularPay": 894.8,
+        "overtimePay": 234.89,
+        "overtimePremium": 78.3,
+        "weeklyPay": 1129.69,
+        "perPaycheck": 2447.65,
+        "yearlyPay": 58743.62,
+        "averageHourly": 24.035851,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 47.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 7.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 33.555,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 894.8,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 234.89,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 1129.69,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 2447.65,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 58743.62,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$19.99/hour, 42.5 hours (quarter hours)",
+      "input": {
+        "rate": "19.99",
+        "hours": "42.5",
+        "frequency": "biweekly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 2.5,
+        "multiplier": 1.5,
+        "overtimeRate": 29.985,
+        "regularPay": 799.6,
+        "overtimePay": 74.96,
+        "overtimePremium": 24.99,
+        "weeklyPay": 874.56,
+        "perPaycheck": 1749.13,
+        "yearlyPay": 45477.25,
+        "averageHourly": 20.577941,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 42.5,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 2.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 29.985,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 799.6,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 74.96,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 874.56,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 1749.13,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 45477.25,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$30/hour, 50 hours, double time",
+      "input": {
+        "rate": "30",
+        "hours": "50",
+        "frequency": "biweekly",
+        "multiplier": "2"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 10.0,
+        "multiplier": 2.0,
+        "overtimeRate": 60.0,
+        "regularPay": 1200.0,
+        "overtimePay": 600.0,
+        "overtimePremium": 300.0,
+        "weeklyPay": 1800.0,
+        "perPaycheck": 3600.0,
+        "yearlyPay": 93600.0,
+        "averageHourly": 36.0,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 10.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 60.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 600.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 1800.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 3600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 93600.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$16/hour, 25 hours (part time, no overtime)",
+      "input": {
+        "rate": "16",
+        "hours": "25",
+        "frequency": "weekly"
+      },
+      "expected": {
+        "regularHours": 25.0,
+        "overtimeHours": 0.0,
+        "multiplier": 1.5,
+        "overtimeRate": 24.0,
+        "regularPay": 400.0,
+        "overtimePay": 0.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 400.0,
+        "perPaycheck": 400.0,
+        "yearlyPay": 20800.0,
+        "averageHourly": 16.0,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 25.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 25.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 24.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 400.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 400.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 400.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 20800.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$20/hour, 45 hours, multiple below time and a half counts as time and a half",
+      "input": {
+        "rate": "20",
+        "hours": "45",
+        "frequency": "weekly",
+        "multiplier": "1.25"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 5.0,
+        "multiplier": 1.5,
+        "overtimeRate": 30.0,
+        "regularPay": 800.0,
+        "overtimePay": 150.0,
+        "overtimePremium": 50.0,
+        "weeklyPay": 950.0,
+        "perPaycheck": 950.0,
+        "yearlyPay": 49400.0,
+        "averageHourly": 21.111111,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 150.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 950.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 950.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 49400.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$20/hour, 45 hours, blank multiple",
+      "input": {
+        "rate": "20",
+        "hours": "45",
+        "frequency": "weekly",
+        "multiplier": ""
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 5.0,
+        "multiplier": 1.5,
+        "overtimeRate": 30.0,
+        "regularPay": 800.0,
+        "overtimePay": 150.0,
+        "overtimePremium": 50.0,
+        "weeklyPay": 950.0,
+        "perPaycheck": 950.0,
+        "yearlyPay": 49400.0,
+        "averageHourly": 21.111111,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 150.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 950.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 950.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 49400.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$20/hour, zero hours",
+      "input": {
+        "rate": "20",
+        "hours": "0",
+        "frequency": "weekly"
+      },
+      "expected": {
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "multiplier": 1.5,
+        "overtimeRate": 30.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 0.0,
+        "perPaycheck": 0.0,
+        "yearlyPay": 0.0,
+        "averageHourly": null,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "blank rate, 45 hours",
+      "input": {
+        "rate": "",
+        "hours": "45",
+        "frequency": "weekly"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 5.0,
+        "multiplier": 1.5,
+        "overtimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 0.0,
+        "perPaycheck": 0.0,
+        "yearlyPay": 0.0,
+        "averageHourly": 0.0,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$20/hour, negative hours",
+      "input": {
+        "rate": "20",
+        "hours": "-10",
+        "frequency": "weekly"
+      },
+      "expected": {
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "multiplier": 1.5,
+        "overtimeRate": 30.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 0.0,
+        "perPaycheck": 0.0,
+        "yearlyPay": 0.0,
+        "averageHourly": null,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$20/hour, 45 hours, unknown frequency counts as weekly",
+      "input": {
+        "rate": "20",
+        "hours": "45",
+        "frequency": "daily"
+      },
+      "expected": {
+        "regularHours": 40.0,
+        "overtimeHours": 5.0,
+        "multiplier": 1.5,
+        "overtimeRate": 30.0,
+        "regularPay": 800.0,
+        "overtimePay": 150.0,
+        "overtimePremium": 50.0,
+        "weeklyPay": 950.0,
+        "perPaycheck": 950.0,
+        "yearlyPay": 49400.0,
+        "averageHourly": 21.111111,
+        "trace": [
+          {
+            "id": "overtime.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "overtime.regularHours",
+            "amount": 40.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "overtime.overtimePay",
+            "amount": 150.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "overtime.weeklyPay",
+            "amount": 950.0,
+            "source": null
+          },
+          {
+            "id": "overtime.perPaycheck",
+            "amount": 950.0,
+            "source": "p15t"
+          },
+          {
+            "id": "overtime.yearlyPay",
+            "amount": 49400.0,
+            "source": null
+          }
+        ]
+      }
+    }
+  ]
+}

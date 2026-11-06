@@ -113,9 +113,21 @@ public static class PaycheckText
 
     /// <summary>"Show the math": each trace step's label, formula and amount, in order.</summary>
     public static IReadOnlyList<(string Label, string Formula, string Value)> MathRows(PaycheckResult r, TraceLabels labels) =>
-        r.Trace.Select(s =>
+        MathRows(r.Trace, labels);
+
+    /// <summary>"Show the math" rows for any engine's trace (the overtime calculator's too).</summary>
+    public static IReadOnlyList<(string Label, string Formula, string Value)> MathRows(IEnumerable<TraceStep> trace, TraceLabels labels) =>
+        trace.Select(s =>
         {
             var l = labels.Steps[s.Id];
-            return (l.Label, l.Formula, l.Format == "percent" ? Percent(s.Amount) : Money(s.Amount));
+            return (l.Label, l.Formula, StepValue(l.Format, s.Amount));
         }).ToList();
+
+    /// <summary>A trace amount in its label's format: "6.2%", "45 hours" or "$1,234.56".</summary>
+    public static string StepValue(string format, double amount) => format switch
+    {
+        "percent" => Percent(amount),
+        "hours" => Format(amount, 2) + (amount == 1 ? " hour" : " hours"),
+        _ => Money(amount),
+    };
 }

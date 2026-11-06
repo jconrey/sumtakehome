@@ -8,10 +8,14 @@ public class TraceLabelsTests
     private static readonly TraceLabels Labels = TraceLabels.Load();
     private static readonly TaxTables Tables = TaxTables.Load();
 
-    /// <summary>Every trace step id across all the shared test vectors (the vectors cover every path the engines take).</summary>
-    private static HashSet<string> EmittedIds() =>
+    /// <summary>Every trace step across all the shared test vectors (the vectors cover every path the engines take).</summary>
+    private static IEnumerable<PaycheckTaxCalculatorTests.VectorStep> EmittedSteps() =>
         TestVectors.Load<PaycheckTaxCalculatorTests.VectorInput, PaycheckTaxCalculatorTests.VectorExpected>("federal")
-            .Cases.SelectMany(c => c.Expected.Trace).Select(s => s.Id).ToHashSet();
+            .Cases.SelectMany(c => c.Expected.Trace)
+            .Concat(TestVectors.Load<OvertimeCalculatorTests.VectorInput, OvertimeCalculatorTests.VectorExpected>("overtime")
+                .Cases.SelectMany(c => c.Expected.Trace));
+
+    private static HashSet<string> EmittedIds() => EmittedSteps().Select(s => s.Id).ToHashSet();
 
     [Fact]
     public void Every_step_the_engines_emit_has_wording()
@@ -33,15 +37,14 @@ public class TraceLabelsTests
         {
             Assert.False(string.IsNullOrWhiteSpace(kv.Value.Label), kv.Key);
             Assert.False(string.IsNullOrWhiteSpace(kv.Value.Formula), kv.Key);
-            Assert.Contains(kv.Value.Format, new[] { "money", "percent" });
+            Assert.Contains(kv.Value.Format, new[] { "money", "percent", "hours" });
         });
     }
 
     [Fact]
     public void Every_step_source_is_in_the_tax_data()
     {
-        var sources = TestVectors.Load<PaycheckTaxCalculatorTests.VectorInput, PaycheckTaxCalculatorTests.VectorExpected>("federal")
-            .Cases.SelectMany(c => c.Expected.Trace).Select(s => s.Source).OfType<string>().Distinct();
+        var sources = EmittedSteps().Select(s => s.Source).OfType<string>().Distinct();
         Assert.All(sources, key => Assert.Contains(key, Tables.Sources.Keys));
     }
 }

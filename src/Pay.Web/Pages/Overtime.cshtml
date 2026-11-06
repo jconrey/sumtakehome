@@ -1,0 +1,210 @@
+@page "/overtime-calculator"
+@model Pay.Web.Pages.OvertimeModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using T = Pay.Web.Site.OvertimeText
+@{
+    var t = Model.Tables;
+    var r = Model.Result;
+    var input = Model.Input;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var threshold = t.OvertimeWeeklyHours;
+    var flsa = t.OvertimeMultiplier;
+    var dol = t.Sources["dol-overtime"];
+    var weeks = t.PayPeriods[PayFrequency.Weekly];
+    ViewData["Title"] = $"Overtime Calculator {year}: time and a half and double time pay";
+    ViewData["Description"] = OvertimeModel.Description;
+
+    // Worked examples, computed by the engine, never typed.
+    const double exRate = 25, exHours = 50;
+    var ex = Model.Example(exRate, exHours);
+    var exDouble = Model.Example(exRate, exHours, 2);
+    var exPaycheck = PaycheckTaxCalculator.Calculate(
+        new PaycheckInput(WorkerType.W2, 0, PayFrequency.Weekly, FilingStatus.Single, Hourly: new HourlyPay(exRate, exHours)), t);
+    var exStraight = PaycheckTaxCalculator.Calculate(
+        new PaycheckInput(WorkerType.W2, 0, PayFrequency.Weekly, FilingStatus.Single, Hourly: new HourlyPay(exRate, threshold)), t);
+    var sourcesUsed = new[] { "dol-overtime", "p15t", "p15" }.Where(t.Sources.ContainsKey).Select(k => t.Sources[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>Overtime calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>Overtime calculator</h1>
+    <p class="promise">Enter your hourly rate and the hours you worked in a week to see your overtime pay at time and a half or double time, and what it adds up to per paycheck and per year.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="overtime" aria-label="Overtime calculator">
+    <form class="calc-form" method="get" novalidate>
+        <div class="field-grid">
+            <label class="field">
+                <span>Hourly rate</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" /></span>
+            </label>
+            <label class="field">
+                <span>Hours worked this week</span>
+                <span class="input-unit"><input name="hours" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Hours" /></span>
+                <small>Hours over @Format(threshold, 2) in a workweek are overtime.</small>
+            </label>
+            <label class="field">
+                <span>Overtime pays</span>
+                <select name="multiplier">
+                    @foreach (var (value, label) in OvertimeModel.Multiples)
+                    {
+                        <option value="@value" selected="@(Model.Multiplier == value)">@label</option>
+                    }
+                </select>
+                <small>Federal law requires time and a half. Pick double time only if your employer pays it.</small>
+            </label>
+            <label class="field">
+                <span>How often you're paid</span>
+                <select name="frequency">
+                    @foreach (var (value, _, label) in PaycheckPageModel.Frequencies)
+                    {
+                        <option value="@value" selected="@(Model.Frequency == value)">@label</option>
+                    }
+                </select>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Pay for the week, before taxes</p>
+        <p class="result-primary"><span data-out="primary">@Money(r.WeeklyPay)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r, input.Rate, t)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, input.Rate, input.Frequency, t))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">Gross pay before taxes, for one workweek, an estimate and not legal or tax advice. <a href="@Model.TakeHomeLink" data-take-home>See take-home pay after taxes</a> (the paycheck calculator pays overtime at @T.MultipleText(flsa)).</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How overtime pay works, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How overtime pay works</h2>
+    <p>Federal law sets the floor: “@t.OvertimeCite” (<a href="@dol.Url">@dol.Title</a>, @dol.Publisher)</p>
+    <p>So overtime is counted by the workweek, not the pay period: two weeks of @Format(threshold + 5, 2) and @Format(threshold - 5, 2) hours is still five hours of overtime, even though they add up to @Format(threshold * 2, 2). Your overtime rate is your regular rate × @Format(flsa, 2), and it isn't rounded; the pay is rounded to the cent.</p>
+    <div class="worked-example">
+        <h3>Example: @Money(exRate) an hour, @Format(exHours, 2) hours in a week</h3>
+        <ol class="formula">
+            <li>Regular pay: @T.Hours(ex.RegularHours) × @T.Rate(exRate) = @Money(ex.RegularPay)</li>
+            <li>Overtime rate: @T.Rate(exRate) × @Format(ex.Multiplier, 2) = @T.Rate(ex.OvertimeRate) an hour</li>
+            <li>Overtime pay: @T.Hours(ex.OvertimeHours) × @T.Rate(ex.OvertimeRate) = @Money(ex.OvertimePay)</li>
+        </ol>
+        <p><strong>@Money(ex.WeeklyPay) for the week, about @Dollars(ex.YearlyPay) a year if every week looks like this.</strong> At double time the same week pays @Money(exDouble.WeeklyPay).</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Rules for @year pay. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>How do I calculate time and a half?</h3>
+    <p>Multiply your hourly rate by @Format(flsa, 2) for each overtime hour. At @Money(exRate) an hour that's @T.Rate(ex.OvertimeRate), so @T.Hours(ex.OvertimeHours) of overtime adds @Money(ex.OvertimePay) on top of @Money(ex.RegularPay) for your first @Format(threshold, 2) hours.</p>
+
+    <h3>Is double time required?</h3>
+    <p>Not by federal law, which requires at least time and a half for hours over @Format(threshold, 2) in a workweek. Double time comes from your employer's policy, a union contract or state law, so pick it above only if your pay stub shows it. @T.Hours(ex.OvertimeHours) of double time at @Money(exRate) an hour is @Money(exDouble.OvertimePay) instead of @Money(ex.OvertimePay).</p>
+
+    <h3>Who gets overtime?</h3>
+    <p>Employees covered by the Fair Labor Standards Act. Many salaried employees are exempt, and contractors paid on a 1099 aren't covered, so they get their regular rate for every hour. The Department of Labor's <a href="@dol.Url">overtime page</a> explains who's covered.</p>
+
+    <h3>Is overtime taxed more?</h3>
+    <p>Overtime is taxed like the rest of your pay. A paycheck with overtime can have a bigger share withheld, because the IRS method treats each paycheck as if you earned that much all year. Filing single, @Money(exRate) an hour for @Format(threshold, 2) hours has @Money(exStraight.IncomeTax!.Value) of federal income tax withheld from @Money(exStraight.GrossPay); a @Format(exHours, 2)-hour week has @Money(exPaycheck.IncomeTax!.Value) withheld from @Money(exPaycheck.GrossPay). What you owe for the year is settled when you file. <a href="/?type=w2&amp;basis=hourly&amp;rate=@exRate&amp;hours=@exHours&amp;frequency=weekly">See the full paycheck</a>.</p>
+
+    <h3>Does “no tax on overtime” change my paycheck?</h3>
+    <p>Only if you ask it to. The new federal deduction for qualified overtime is claimed on your tax return; your employer still withholds income tax, Social Security and Medicare on overtime as usual. To have less withheld now, enter the deduction in Step 4(b) of a new <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4</a>.</p>
+
+    <h3>Does overtime count by week or by paycheck?</h3>
+    <p>By week. Each workweek stands alone, so a biweekly paycheck can't average a long week with a short one. Enter one week's hours above; the per-paycheck figure assumes every week in the pay period looks the same.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/overtime-page.js" asp-append-version="true"></script>
+}
