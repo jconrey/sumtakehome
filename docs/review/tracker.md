@@ -3,8 +3,8 @@
 ## Status (2026-11-06)
 
 - **On hold.** Joe paused the paid review until traffic justifies it (triggers in `docs/architecture.md`,
-  "Credentialed review: on hold"). Strategic Payroll Solutions: Joe is letting them know it's paused; not
-  pursued for the named-reviewer role. Grube CPA: Joe is letting them know the timing is now flexible; a quote or a
+  "Credentialed review: on hold"). Strategic Payroll Solutions: Joe told them on 2026-11-06 that it's paused;
+  not pursued for the named-reviewer role. Grube CPA: Joe is letting them know the timing is now flexible; a quote or a
   short paid spot-check without public credit is still welcome.
 - **When it restarts:** rebuild the packet for the year in question, move the dates, and check every candidate's
   credential again.
