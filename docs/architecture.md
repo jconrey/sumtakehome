@@ -74,7 +74,7 @@ Slugs follow SumTakeoff's rule: lowercase, no trailing slash, never changed afte
 3. A "show the math" panel generated from the engine's trace.
 4. "How [State] taxes your paycheck," generated from that state's data file.
 5. A worked example pre-rendered at build time.
-6. Sources with links, the tax year, a last-updated date and the reviewer byline.
+6. Sources with links, the tax year, a last-updated date and, once a credentialed reviewer has signed off, the reviewer byline.
 7. Links to neighboring states and related tools.
 
 ## Tax engine
@@ -203,7 +203,7 @@ public sealed record PayrollProgram(string Name, double Rate, double? WageCap, s
 
 ## Accuracy and trust
 
-Accuracy is enforced by three layers of tests plus a yearly human review, and every check is visible to readers.
+Accuracy is enforced by three layers of tests, and every check is visible to readers. A yearly credentialed review is planned but on hold until traffic justifies its cost (see "Credentialed review: on hold" below).
 
 | Check | What it proves | When it runs |
 | --- | --- | --- |
@@ -213,17 +213,29 @@ Accuracy is enforced by three layers of tests plus a yearly human review, and ev
 | Spot-checks | Results land within $1 of ADP or a state's own calculator for saved scenarios per state | Every commit (saved expected values) |
 | Property tests | Net pay never exceeds gross; more income never lowers tax; Social Security stops at the wage base | Every commit |
 | Data validation | No unsourced, malformed or wrong-year values | Every build |
-| Enrolled agent or CPA review | A credentialed person signs off on each state's file | Each January, before publishing |
+| Credentialed review (on hold) | A CPP, enrolled agent or CPA signs off on the data, results and methodology | Once traffic justifies it, then each January |
 
 **Annual update runbook**
 
 1. Copy `data/tax/2026/` to `data/tax/2027/` once the IRS releases the new Publication 15-T, usually in December.
 2. Update federal, FICA and each state's file from its official notice; add the source to `sources.json`.
 3. Update the Python reference, regenerate the vectors, then run dotnet test and npm test and fix every failure.
-4. Send the changed files to the reviewer and record `reviewedBy`.
+4. If a reviewer is engaged, send the changed files to the reviewer and record `reviewedBy`.
 5. Publish, and log every change on the changelog page.
 
 **What readers see:** the tax year and last-updated date on every page, a methodology page (`/methodology`), linked sources (`/sources`, generated from `sources.json`), the reviewer's name and credential, a "report an error" link to the site's contact email, a changelog (`/changelog`, from `Site/Changelog.cs`), and a short disclaimer that results are estimates. The reviewer byline waits until a credentialed reviewer signs off; nothing on the site implies one before then.
+
+**Credentialed review: on hold (decided November 6, 2026).** The site is new (no search clicks yet, ads not yet
+enabled), and pages from low-authority sites already rank on page 1 for state terms without naming a reviewer, so a
+paid review now would cost more than it could return for a year or more. The tests above remain the accuracy gate.
+Revisit when any of these is true:
+
+- the site reaches about 5,000 visits a month from search, or ad revenue would pay for a review within a year;
+- Phase 2 is ready to launch, so one review can cover the federal core and the flat-tax states, including Indiana;
+- a reader or tester reports an error the tests didn't catch.
+
+The packet, scope, criteria and candidate list in `docs/review/` stay ready; `docs/review-process.md` is the plan for
+the session that runs the review.
 
 ## Launch phases and build order
 
@@ -231,9 +243,9 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
 
 **Phases**
 
-1. **Phase 1: federal core.** National calculator, the 9 no-wage-tax states, salary-to-hourly and overtime tools, plus methodology, sources and about pages. Gate: all federal golden cases pass and the reviewer signs off.
+1. **Phase 1: federal core.** National calculator, the 9 no-wage-tax states, salary-to-hourly and overtime tools, plus methodology, sources and about pages. Gate: all federal golden cases pass. (The credentialed sign-off is on hold; see "Accuracy and trust".)
 2. **Phase 2: flat-tax states.** Add the `flat` method and its states, including Indiana with county tax. Gate: each state's spot-checks pass.
-3. **Phase 3: bracket and custom states.** California, New York, New Jersey, Ohio and the rest, plus state payroll programs. Gate: all 50 states and DC pass tests and review.
+3. **Phase 3: bracket and custom states.** California, New York, New Jersey, Ohio and the rest, plus state payroll programs. Gate: all 50 states and DC pass tests, and review if a reviewer is engaged by then.
 4. **Phase 4: local taxes and tools.** NYC and other localities, time card, PTO and 1099 calculators.
 5. **Every January:** run the annual update runbook.
 

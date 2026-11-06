@@ -7,8 +7,11 @@ tracks and implements.
 
 ## Why a review, and what "done" means
 
-Pay and tax pages are "Your Money or Your Life" content to Google, and the plan makes a credentialed review the gate
-for Phase 1 (`docs/architecture.md`, "Launch phases and build order"). Today the site shows no reviewer and must not
+**On hold since November 6, 2026.** Joe paused the paid review until traffic justifies it; the triggers for
+restarting are in `docs/architecture.md` ("Credentialed review: on hold"). Until then, don't contact candidates or
+send the packet unless Joe restarts the review. The materials below stay ready.
+
+Pay and tax pages are "Your Money or Your Life" content to Google. Today the site shows no reviewer and must not
 imply one.
 
 Done means all of these are true:
