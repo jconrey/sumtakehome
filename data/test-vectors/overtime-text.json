@@ -1,0 +1,77 @@
+{
+  "_comment": "What the overtime page says, written by hand for a few results from overtime.json. Checked against OvertimeText.cs (xUnit) and overtime-text.js (Node) so live results read the same as the server render. Each case names an overtime.json case for its input.",
+  "cases": [
+    {
+      "overtimeCase": "$25/hour, 50 hours, time and a half",
+      "answer": "50 hours at $25.00 an hour: 40 hours regular and 10 hours of overtime at $37.50 an hour (time and a half).",
+      "lines": [
+        ["Regular pay (40 hours × $25.00)", "$1,000.00"],
+        ["Overtime pay (10 hours × $37.50)", "$375.00"],
+        ["Pay for the week", "$1,375.00"],
+        ["Per paycheck (weekly)", "$1,375.00"],
+        ["Per year (52 weeks)", "$71,500.00"]
+      ],
+      "notes": [
+        "$125.00 of the overtime pay is the extra over your regular rate, the “half” in time and a half.",
+        "That averages $27.50 for every hour worked."
+      ]
+    },
+    {
+      "overtimeCase": "$22.37/hour, 47 hours, semimonthly (paycheck rounds to the cent)",
+      "answer": "47 hours at $22.37 an hour: 40 hours regular and 7 hours of overtime at $33.555 an hour (time and a half).",
+      "lines": [
+        ["Regular pay (40 hours × $22.37)", "$894.80"],
+        ["Overtime pay (7 hours × $33.555)", "$234.89"],
+        ["Pay for the week", "$1,129.69"],
+        ["Per paycheck (twice a month)", "$2,447.65"],
+        ["Per year (52 weeks)", "$58,743.62"]
+      ],
+      "notes": [
+        "$78.30 of the overtime pay is the extra over your regular rate, the “half” in time and a half.",
+        "That averages $24.04 for every hour worked."
+      ]
+    },
+    {
+      "overtimeCase": "$30/hour, 50 hours, double time",
+      "answer": "50 hours at $30.00 an hour: 40 hours regular and 10 hours of overtime at $60.00 an hour (double time).",
+      "lines": [
+        ["Regular pay (40 hours × $30.00)", "$1,200.00"],
+        ["Overtime pay (10 hours × $60.00)", "$600.00"],
+        ["Pay for the week", "$1,800.00"],
+        ["Per paycheck (every two weeks)", "$3,600.00"],
+        ["Per year (52 weeks)", "$93,600.00"]
+      ],
+      "notes": [
+        "$300.00 of the overtime pay is the extra over your regular rate.",
+        "Federal law requires at least time and a half; more, such as double time, comes from your employer, a union contract or state law.",
+        "That averages $36.00 for every hour worked."
+      ]
+    },
+    {
+      "overtimeCase": "$16/hour, 25 hours (part time, no overtime)",
+      "answer": "25 hours at $16.00 an hour, with no overtime: it starts after 40 hours in a workweek.",
+      "lines": [
+        ["Regular pay (25 hours × $16.00)", "$400.00"],
+        ["Overtime pay (0 hours × $24.00)", "$0.00"],
+        ["Pay for the week", "$400.00"],
+        ["Per paycheck (weekly)", "$400.00"],
+        ["Per year (52 weeks)", "$20,800.00"]
+      ],
+      "notes": [
+        "That averages $16.00 for every hour worked."
+      ]
+    },
+    {
+      "overtimeCase": "$20/hour, zero hours",
+      "answer": "0 hours at $20.00 an hour, with no overtime: it starts after 40 hours in a workweek.",
+      "lines": [
+        ["Regular pay (0 hours × $20.00)", "$0.00"],
+        ["Overtime pay (0 hours × $30.00)", "$0.00"],
+        ["Pay for the week", "$0.00"],
+        ["Per paycheck (weekly)", "$0.00"],
+        ["Per year (52 weeks)", "$0.00"]
+      ],
+      "notes": []
+    }
+  ]
+}

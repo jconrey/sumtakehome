@@ -249,6 +249,22 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
 4. **Phase 4: local taxes and tools.** NYC and other localities, time card, PTO and 1099 calculators.
 5. **Every January:** run the annual update runbook.
 
+**Overtime pages (November 2026).** Keyword research (Ahrefs, US, November 6, 2026) splits overtime searches in two:
+
+- `/overtime-calculator`: pay math for one workweek ("overtime calculator" 17K a month, "time and a half calculator"
+  9.1K, "overtime pay calculator" 2.1K, "double time calculator" 350). `OvertimeCalculator` in Pay.Core and its twin
+  `overtime.js`, checked against `data/test-vectors/overtime.json` from `tools/test-vectors/overtime.py`. Federal rule
+  from `federal.json` (`overtime`); the user may pick double time, never less than the federal multiple. Per paycheck
+  equals the paycheck engine's hourly gross pay, and both reference scripts and test suites check it. Take-home pay is
+  a link to the paycheck calculator with the hours filled in. Later: weighted overtime (several rates in a week) and
+  state daily overtime.
+- `/no-tax-on-overtime-calculator` (next): the 2025 law's deduction for qualified overtime ("no tax on overtime
+  calculator" 14K, "overtime tax calculator" 6.2K, "overtime tax refund calculator" 3.1K and the "deduction" terms,
+  nearly all difficulty under 5). Estimates the deduction, the tax it saves and the Step 4(b) entry. Needs new sourced
+  data (the deduction's cap and income phase-out, and yearly tax brackets to estimate savings) and covers the 2025
+  tax year (returns filed in early 2026) as well as 2026, so it means a 2025 data year. Aim to launch before January,
+  when filing-season searches start.
+
 **Claude Code build order for Phase 1**
 
 1. Create the repo by copying SumTakeoff's skeleton: solution, Razor Pages site, CI workflow, export tool, Static Web Apps config, and a CLAUDE.md adapted for pay and tax.

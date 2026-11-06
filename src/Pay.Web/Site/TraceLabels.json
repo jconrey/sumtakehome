@@ -50,6 +50,16 @@
 
     "total.taxes": { "label": "Total taxes this paycheck", "formula": "Federal income tax + Social Security + Medicare + state income tax", "format": "money" },
     "total.setAside": { "label": "Set aside each period", "formula": "Self-employment tax + income tax per period + state income tax", "format": "money" },
-    "total.takeHome": { "label": "Take-home pay", "formula": "Gross pay − pre-tax deductions − taxes − state payroll programs (or − the set-aside, for a contractor)", "format": "money" }
+    "total.takeHome": { "label": "Take-home pay", "formula": "Gross pay − pre-tax deductions − taxes − state payroll programs (or − the set-aside, for a contractor)", "format": "money" },
+
+    "overtime.hoursWorked": { "label": "Hours worked this week", "formula": "As entered", "format": "hours" },
+    "overtime.regularHours": { "label": "Regular hours", "formula": "Hours up to the federal overtime threshold in a workweek", "format": "hours" },
+    "overtime.overtimeHours": { "label": "Overtime hours", "formula": "Hours worked − regular hours", "format": "hours" },
+    "overtime.overtimeRate": { "label": "Overtime rate", "formula": "Hourly rate × the overtime multiple (at least time and one-half), not rounded", "format": "money" },
+    "overtime.regularPay": { "label": "Regular pay", "formula": "Week's pay − overtime pay (hourly rate × regular hours)", "format": "money" },
+    "overtime.overtimePay": { "label": "Overtime pay", "formula": "Overtime rate × overtime hours, to the cent", "format": "money" },
+    "overtime.weeklyPay": { "label": "Pay for the week", "formula": "Hourly rate × regular hours + overtime rate × overtime hours, to the cent", "format": "money" },
+    "overtime.perPaycheck": { "label": "Per paycheck", "formula": "Pay for the week × weeks in a year ÷ paychecks in a year, to the cent", "format": "money" },
+    "overtime.yearlyPay": { "label": "Per year", "formula": "Pay for the week × weeks in a year, to the cent", "format": "money" }
   }
 }

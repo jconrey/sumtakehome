@@ -63,6 +63,12 @@ public partial class SiteCatalogTests
     }
 
     [Fact]
+    public void Tool_page_descriptions_fit_in_search_results()
+    {
+        Assert.True(Pay.Web.Pages.OvertimeModel.Description.Length < 160, $"{Pay.Web.Pages.OvertimeModel.Description.Length} characters");
+    }
+
+    [Fact]
     public void Planned_pages_stay_out_of_the_sitemap()
     {
         var paths = SiteCatalog.LivePaths(SiteCatalog.Calculators.Select(c => c with { IsLive = false }).ToList()).ToList();

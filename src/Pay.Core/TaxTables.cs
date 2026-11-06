@@ -92,6 +92,8 @@ public sealed class TaxTables
     /// <summary>Federal overtime: hours in a workweek after which overtime is due, and its multiple of the regular rate.</summary>
     public double OvertimeWeeklyHours { get; private init; }
     public double OvertimeMultiplier { get; private init; }
+    /// <summary>The overtime rule in the source's own words, for pages to quote.</summary>
+    public string OvertimeCite { get; private init; } = "";
     public double SocialSecurityRate { get; private init; }
     public double SocialSecurityWageBase { get; private init; }
     public double MedicareRate { get; private init; }
@@ -152,6 +154,7 @@ public sealed class TaxTables
             Step2Checked = Schedules(w.GetProperty("step2Checked")),
             OvertimeWeeklyHours = root.GetProperty("overtime").GetProperty("weeklyHoursThreshold").GetDouble(),
             OvertimeMultiplier = root.GetProperty("overtime").GetProperty("multiplier").GetDouble(),
+            OvertimeCite = root.GetProperty("overtime").GetProperty("cite").GetString()!,
             Pretax = new PretaxRules(
                 Exemption(root.GetProperty("pretax").GetProperty("k401")),
                 Exemption(root.GetProperty("pretax").GetProperty("hsa")),
