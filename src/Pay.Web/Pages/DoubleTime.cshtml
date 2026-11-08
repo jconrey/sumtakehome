@@ -1,0 +1,198 @@
+@page "/double-time-calculator"
+@model Pay.Web.Pages.DoubleTimeModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using OT = Pay.Web.Site.OvertimeText
+@using T = Pay.Web.Site.DoubleTimeText
+@{
+    var t = Model.Tables;
+    var r = Model.Result;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var ca = Model.California;
+    var src = t.Sources;
+    ViewData["Title"] = $"Double Time Calculator {year}: double time pay and rate";
+    ViewData["Description"] = DoubleTimeModel.Description;
+
+    // Worked examples, computed by the engine, never typed.
+    const double exRate = 25, exRegular = 40, exOvertime = 8, exDouble = 4;
+    var ex = Model.Example(exRate, exRegular, exOvertime, exDouble);
+    const double rate30 = 30, shift = 8;
+    var ex30 = Model.Example(rate30, doubleTime: shift);
+    var ex25 = Model.Example(exRate, doubleTime: shift);
+    // DLSE Form 55's own example: a $10 regular rate.
+    const double dlseRate = 10;
+    var dlse = Model.Example(dlseRate);
+    var sourcesUsed = DoubleTimeModel.SourceKeys.Select(k => src[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>Double time calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>Double time calculator</h1>
+    <p class="promise">Enter your hourly rate to see your double time rate, then add your hours to see what regular, time-and-a-half and double-time hours pay together.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="double-time" aria-label="Double time calculator">
+    <form class="calc-form" method="get" novalidate>
+        <div class="field-grid">
+            <label class="field">
+                <span>Hourly rate</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" /></span>
+            </label>
+            <label class="field">
+                <span>Regular hours</span>
+                <span class="input-unit"><input name="regular" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Regular" placeholder="0" /></span>
+            </label>
+            <label class="field">
+                <span>Time-and-a-half hours</span>
+                <span class="input-unit"><input name="overtime" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Overtime" placeholder="0" /></span>
+            </label>
+            <label class="field">
+                <span>Double-time hours</span>
+                <span class="input-unit"><input name="double" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.DoubleHours" placeholder="0" /></span>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Total pay for these hours, before taxes</p>
+        <p class="result-primary"><span data-out="primary">@Money(r.TotalPay)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r, Model.RateValue)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, Model.RateValue))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">Gross pay before taxes for the hours as you've sorted them, an estimate and not legal or tax advice. It doesn't decide which hours are overtime: for that, use the <a href="/overtime-calculator">overtime calculator</a> (hours over @Format(t.OvertimeWeeklyHours, 2) in a week) or the <a href="/california-overtime-calculator">California overtime calculator</a> (daily hours).</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How double time works, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How double time works</h2>
+    <p>Double time is twice your regular hourly rate for each hour it covers. Time and a half is @Format(t.OvertimeMultiplier, 2) times the rate, the federal minimum for overtime. Federal law stops there. The <a href="@src["dol-overtime-pay"].Url">Department of Labor</a> says:</p>
+    <blockquote><p>“@t.DoubleTimeCite”</p></blockquote>
+    <p>So double time comes from your state or your job. In <a href="/california-overtime-calculator">California</a> it's the law: hours over @Format(ca.DailyDoubleTimeAfter, 2) in a workday, and hours over @Format(ca.SeventhDayDoubleTimeAfter, 2) on the seventh consecutive day of the workweek, are paid at “double the employee's regular rate of pay” (<a href="@src["dir-overtime"].Url">California Labor Commissioner</a>). Elsewhere, double time for holidays, Sundays or long shifts is a matter of your employer's policy or a union contract.</p>
+    <div class="worked-example">
+        <h3>Example: @Format(exRegular, 2) regular hours, @Format(exOvertime, 2) at time and a half and @Format(exDouble, 2) at double time, at @Money(exRate) an hour</h3>
+        <ol class="formula">
+            <li>Regular pay: @OT.Hours(exRegular) × @OT.Rate(exRate) = @Money(ex.RegularPay)</li>
+            <li>Time and a half: @OT.Rate(exRate) × @Format(t.OvertimeMultiplier, 2) = @OT.Rate(ex.OvertimeRate) an hour × @OT.Hours(exOvertime) = @Money(ex.OvertimePay)</li>
+            <li>Double time: @OT.Rate(exRate) × @Format(ca.DoubleTimeMultiplier, 2) = @OT.Rate(ex.DoubleTimeRate) an hour × @OT.Hours(exDouble) = @Money(ex.DoubleTimePay)</li>
+        </ol>
+        <p><strong>@Money(ex.TotalPay) for @OT.Hours(ex.HoursWorked)</strong>, an average of @OT.Rate(ex.AverageHourly!.Value) an hour.</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Rules for @year pay. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>How do you calculate double time?</h3>
+    <p>Multiply your regular hourly rate by @Format(ca.DoubleTimeMultiplier, 2) to get the double-time rate, then multiply that by your double-time hours. California's Labor Commissioner gives the example of a @Money(dlseRate) regular rate: @OT.Rate(dlse.OvertimeRate) an hour at time and a half and @OT.Rate(dlse.DoubleTimeRate) at double time (<a href="@src["dlse-55"].Url">DLSE Form 55</a>).</p>
+
+    <h3>What is double time for @Money(exRate) an hour?</h3>
+    <p>@OT.Rate(ex25.DoubleTimeRate) an hour, so an @Format(shift, 2)-hour shift at double time pays @Money(ex25.TotalPay) before taxes. Time and a half on @Money(exRate) is @OT.Rate(ex25.OvertimeRate).</p>
+
+    <h3>What is double time for @Money(rate30) an hour?</h3>
+    <p>@OT.Rate(ex30.DoubleTimeRate) an hour, so an @Format(shift, 2)-hour shift at double time pays @Money(ex30.TotalPay) before taxes. Time and a half on @Money(rate30) is @OT.Rate(ex30.OvertimeRate).</p>
+
+    <h3>Is double time required by law?</h3>
+    <p>Not by federal law, which requires only time and a half for hours over @Format(t.OvertimeWeeklyHours, 2) in a workweek (<a href="@src["dol-overtime"].Url">Department of Labor</a>). California requires it for long days and the seventh consecutive day; the <a href="/california-overtime-calculator">California overtime calculator</a> sorts your daily hours for you. Otherwise it depends on your employer's policy or your union contract.</p>
+
+    <h3>Do I get double time on holidays or Sundays?</h3>
+    <p>Only if your employer or contract promises it. Federal law doesn't require extra pay for holidays or weekends, though those hours still count toward the @Format(t.OvertimeWeeklyHours, 2) in a week that trigger overtime (<a href="@src["dol-overtime-pay"].Url">Department of Labor</a>).</p>
+
+    <h3>Is double time taxed more?</h3>
+    <p>No. It's wages like the rest of your pay. A paycheck with double time can have more withheld, because withholding figures each check as if you earned that much every pay period, but your tax for the year is figured on your total income. The <a href="/">paycheck calculator</a> shows take-home pay, and the <a href="/no-tax-on-overtime-calculator">no tax on overtime calculator</a> covers the new federal deduction, which counts only the time-and-a-half premium federal law requires.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/double-time-page.js" asp-append-version="true"></script>
+}

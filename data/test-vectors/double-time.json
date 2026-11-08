@@ -1,0 +1,595 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "DLSE Form 55: $10/hour, 1 hour of each",
+      "input": {
+        "rate": "10",
+        "regularHours": "1",
+        "overtimeHours": "1",
+        "doubleTimeHours": "1"
+      },
+      "expected": {
+        "hoursWorked": 3.0,
+        "regularHours": 1.0,
+        "overtimeHours": 1.0,
+        "doubleTimeHours": 1.0,
+        "overtimeRate": 15.0,
+        "doubleTimeRate": 20.0,
+        "regularPay": 10.0,
+        "overtimePay": 15.0,
+        "doubleTimePay": 20.0,
+        "totalPay": 45.0,
+        "averageHourly": 15.0,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 3.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 15.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 20.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 15.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 20.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 45.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$25/hour, 8 hours of double time",
+      "input": {
+        "rate": "25",
+        "regularHours": "",
+        "overtimeHours": "",
+        "doubleTimeHours": "8"
+      },
+      "expected": {
+        "hoursWorked": 8.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 8.0,
+        "overtimeRate": 37.5,
+        "doubleTimeRate": 50.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 400.0,
+        "totalPay": 400.0,
+        "averageHourly": 50.0,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 37.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 50.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 400.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 400.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$25/hour: 40 regular, 8 time and a half, 4 double time",
+      "input": {
+        "rate": "25",
+        "regularHours": "40",
+        "overtimeHours": "8",
+        "doubleTimeHours": "4"
+      },
+      "expected": {
+        "hoursWorked": 52.0,
+        "regularHours": 40.0,
+        "overtimeHours": 8.0,
+        "doubleTimeHours": 4.0,
+        "overtimeRate": 37.5,
+        "doubleTimeRate": 50.0,
+        "regularPay": 1000.0,
+        "overtimePay": 300.0,
+        "doubleTimePay": 200.0,
+        "totalPay": 1500.0,
+        "averageHourly": 28.846154,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 52.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 37.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 50.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 300.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 200.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 1500.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$30/hour: 40 regular, 4 double time",
+      "input": {
+        "rate": "30",
+        "regularHours": "40",
+        "overtimeHours": "",
+        "doubleTimeHours": "4"
+      },
+      "expected": {
+        "hoursWorked": 44.0,
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 4.0,
+        "overtimeRate": 45.0,
+        "doubleTimeRate": 60.0,
+        "regularPay": 1200.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 240.0,
+        "totalPay": 1440.0,
+        "averageHourly": 32.727273,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 44.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 45.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 60.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 240.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 1440.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$18.75/hour: 32 regular, 6 time and a half, 2.5 double time",
+      "input": {
+        "rate": "18.75",
+        "regularHours": "32",
+        "overtimeHours": "6",
+        "doubleTimeHours": "2.5"
+      },
+      "expected": {
+        "hoursWorked": 40.5,
+        "regularHours": 32.0,
+        "overtimeHours": 6.0,
+        "doubleTimeHours": 2.5,
+        "overtimeRate": 28.125,
+        "doubleTimeRate": 37.5,
+        "regularPay": 600.0,
+        "overtimePay": 168.75,
+        "doubleTimePay": 93.75,
+        "totalPay": 862.5,
+        "averageHourly": 21.296296,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 40.5,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 28.125,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 37.5,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 600.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 168.75,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 93.75,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 862.5,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$22.37/hour, quarter hours: 38.25 regular, 7.75 time and a half, 1.25 double time",
+      "input": {
+        "rate": "22.37",
+        "regularHours": "38.25",
+        "overtimeHours": "7.75",
+        "doubleTimeHours": "1.25"
+      },
+      "expected": {
+        "hoursWorked": 47.25,
+        "regularHours": 38.25,
+        "overtimeHours": 7.75,
+        "doubleTimeHours": 1.25,
+        "overtimeRate": 33.555,
+        "doubleTimeRate": 44.74,
+        "regularPay": 855.65,
+        "overtimePay": 260.05,
+        "doubleTimePay": 55.93,
+        "totalPay": 1171.63,
+        "averageHourly": 24.796376,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 47.25,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 33.555,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 44.74,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 855.65,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 260.05,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 55.93,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 1171.63,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "$20/hour: 45 regular hours, no overtime entered",
+      "input": {
+        "rate": "20",
+        "regularHours": "45",
+        "overtimeHours": "",
+        "doubleTimeHours": ""
+      },
+      "expected": {
+        "hoursWorked": 45.0,
+        "regularHours": 45.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 900.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "totalPay": 900.0,
+        "averageHourly": 20.0,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 900.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rate only, no hours",
+      "input": {
+        "rate": "25",
+        "regularHours": "",
+        "overtimeHours": "",
+        "doubleTimeHours": ""
+      },
+      "expected": {
+        "hoursWorked": 0.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "overtimeRate": 37.5,
+        "doubleTimeRate": 50.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "totalPay": 0.0,
+        "averageHourly": null,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 37.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 50.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nothing entered",
+      "input": {
+        "rate": "",
+        "regularHours": "",
+        "overtimeHours": "",
+        "doubleTimeHours": ""
+      },
+      "expected": {
+        "hoursWorked": 0.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "overtimeRate": 0.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "totalPay": 0.0,
+        "averageHourly": null,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Negative and non-numeric entries count as zero",
+      "input": {
+        "rate": "20",
+        "regularHours": "-8",
+        "overtimeHours": "abc",
+        "doubleTimeHours": "4"
+      },
+      "expected": {
+        "hoursWorked": 4.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 4.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 160.0,
+        "totalPay": 160.0,
+        "averageHourly": 40.0,
+        "trace": [
+          {
+            "id": "doubletime.hoursWorked",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "doubletime.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "doubletime.doubleTimePay",
+            "amount": 160.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "doubletime.totalPay",
+            "amount": 160.0,
+            "source": null
+          }
+        ]
+      }
+    }
+  ]
+}
