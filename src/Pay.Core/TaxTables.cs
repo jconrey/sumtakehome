@@ -94,6 +94,8 @@ public sealed class TaxTables
     public double OvertimeMultiplier { get; private init; }
     /// <summary>The overtime rule in the source's own words, for pages to quote.</summary>
     public string OvertimeCite { get; private init; } = "";
+    /// <summary>How the regular rate is found with several pay rates in a week (29 CFR 778.115), in the source's own words.</summary>
+    public string RegularRateCite { get; private init; } = "";
     public double SocialSecurityRate { get; private init; }
     public double SocialSecurityWageBase { get; private init; }
     public double MedicareRate { get; private init; }
@@ -155,6 +157,7 @@ public sealed class TaxTables
             OvertimeWeeklyHours = root.GetProperty("overtime").GetProperty("weeklyHoursThreshold").GetDouble(),
             OvertimeMultiplier = root.GetProperty("overtime").GetProperty("multiplier").GetDouble(),
             OvertimeCite = root.GetProperty("overtime").GetProperty("cite").GetString()!,
+            RegularRateCite = root.GetProperty("regularRate").GetProperty("cite").GetString()!,
             Pretax = new PretaxRules(
                 Exemption(root.GetProperty("pretax").GetProperty("k401")),
                 Exemption(root.GetProperty("pretax").GetProperty("hsa")),

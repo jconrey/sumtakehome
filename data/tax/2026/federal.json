@@ -96,9 +96,14 @@
   },
   "overtime": {
     "source": "dol-overtime",
-    "cite": "Covered employees must receive overtime pay for hours worked over 40 in a workweek at a rate not less than time and one-half their regular rates of pay (Fair Labor Standards Act). Contractors aren't covered. States can add their own rules, such as daily overtime.",
+    "cite": "Unless exempt, employees covered by the Act must receive overtime pay for hours worked over 40 in a workweek at a rate not less than time and one-half their regular rates of pay.",
     "weeklyHoursThreshold": 40,
     "multiplier": 1.5
+  },
+  "regularRate": {
+    "_comment": "How the regular rate is found when a week mixes pay rates or adds a bonus: total pay for the week over total hours (29 CFR 778.109, 778.110(b), 778.115). Overtime then adds (multiplier - 1) x the regular rate for each overtime hour. Pages quote the cite verbatim.",
+    "source": "cfr-778-115",
+    "cite": "Where an employee in a single workweek works at two or more different types of work for which different nonovertime rates of pay (of not less than the applicable minimum wage) have been established, his regular rate for that week is the weighted average of such rates. That is, his total earnings (except statutory exclusions) are computed to include his compensation during the workweek from all such rates, and are then divided by the total number of hours worked at all jobs."
   },
   "pretax": {
     "_comment": "Which taxes each pre-tax payroll deduction is excluded from: true means the amount isn't wages for that tax. Read by both engines; states get their own flags.",
