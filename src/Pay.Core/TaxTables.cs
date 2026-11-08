@@ -96,6 +96,8 @@ public sealed class TaxTables
     public string OvertimeCite { get; private init; } = "";
     /// <summary>How the regular rate is found with several pay rates in a week (29 CFR 778.115), in the source's own words.</summary>
     public string RegularRateCite { get; private init; } = "";
+    /// <summary>State daily overtime rules by state code (data/tax/&lt;year&gt;/state-overtime.json).</summary>
+    public IReadOnlyDictionary<string, StateOvertimeRule> StateOvertime { get; private init; } = null!;
     public double SocialSecurityRate { get; private init; }
     public double SocialSecurityWageBase { get; private init; }
     public double MedicareRate { get; private init; }
@@ -158,6 +160,9 @@ public sealed class TaxTables
             OvertimeMultiplier = root.GetProperty("overtime").GetProperty("multiplier").GetDouble(),
             OvertimeCite = root.GetProperty("overtime").GetProperty("cite").GetString()!,
             RegularRateCite = root.GetProperty("regularRate").GetProperty("cite").GetString()!,
+            StateOvertime = root.GetProperty("stateOvertime").EnumerateObject()
+                .Where(p => p.Value.ValueKind == JsonValueKind.Object)
+                .ToDictionary(p => p.Name, p => StateOvertimeRule.From(p.Value)),
             Pretax = new PretaxRules(
                 Exemption(root.GetProperty("pretax").GetProperty("k401")),
                 Exemption(root.GetProperty("pretax").GetProperty("hsa")),

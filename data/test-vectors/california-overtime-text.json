@@ -1,0 +1,55 @@
+{
+  "_comment": "What the California overtime page says, written by hand for a few results from california-overtime.json. Checked against StateOvertimeText.cs (xUnit) and state-overtime-text.js (Node) so live results read the same as the server render. Each case names a california-overtime.json case for its input.",
+  "cases": [
+    {
+      "caseName": "Four 10-hour days",
+      "answer": "40 hours: 32 hours regular and 8 hours at time and a half ($37.50 an hour).",
+      "lines": [
+        ["Regular pay (32 hours × $25.00)", "$800.00"],
+        ["Overtime pay (8 hours × $37.50)", "$300.00"],
+        ["Double time pay (0 hours × $50.00)", "$0.00"],
+        ["Pay for the week", "$1,100.00"]
+      ],
+      "notes": [
+        "Federal law alone, which counts only hours over 40 in the week, would pay $1,000.00: California's daily rules add $100.00."
+      ]
+    },
+    {
+      "caseName": "Seven 10-hour days",
+      "answer": "70 hours: 40 hours regular, 28 hours at time and a half ($45.00 an hour) and 2 hours at double time ($60.00 an hour).",
+      "lines": [
+        ["Regular pay (40 hours × $30.00)", "$1,200.00"],
+        ["Overtime pay (28 hours × $45.00)", "$1,260.00"],
+        ["Double time pay (2 hours × $60.00)", "$120.00"],
+        ["Pay for the week", "$2,580.00"]
+      ],
+      "notes": [
+        "You worked all 7 days of the workweek, so day 7 is your seventh consecutive day: its first 8 hours are time and a half and any more are double time.",
+        "8 hours of overtime come from going over 40 regular hours in the week; hours already paid as daily overtime don't count toward the 40.",
+        "Federal law alone, which counts only hours over 40 in the week, would pay $2,550.00: California's daily rules add $30.00."
+      ]
+    },
+    {
+      "caseName": "DIR FAQ: Monday to Thursday and Saturday, 8 hours each",
+      "answer": "40 hours, all at your regular rate: no day went over the daily limit and the week didn't go over the weekly limit.",
+      "lines": [
+        ["Regular pay (40 hours × $20.00)", "$800.00"],
+        ["Overtime pay (0 hours × $30.00)", "$0.00"],
+        ["Double time pay (0 hours × $40.00)", "$0.00"],
+        ["Pay for the week", "$800.00"]
+      ],
+      "notes": []
+    },
+    {
+      "caseName": "Nothing entered",
+      "answer": "Enter the hours you worked each day to see your overtime.",
+      "lines": [
+        ["Regular pay (0 hours × $0.00)", "$0.00"],
+        ["Overtime pay (0 hours × $0.00)", "$0.00"],
+        ["Double time pay (0 hours × $0.00)", "$0.00"],
+        ["Pay for the week", "$0.00"]
+      ],
+      "notes": []
+    }
+  ]
+}

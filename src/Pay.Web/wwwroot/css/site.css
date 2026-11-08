@@ -208,6 +208,11 @@ main { padding-block: 1.25rem 3rem; }
 .field { display: flex; flex-direction: column; gap: .3rem; font-weight: 650; font-size: .95rem; min-width: 0; }
 .field small { font-weight: 400; color: var(--ink-muted); }
 .field--wide { grid-column: 1 / -1; }
+.day-hours { border: 0; padding: 0; margin: .9rem 0 0; min-width: 0; }
+.day-hours legend { font-weight: 650; font-size: .95rem; padding: 0; margin-bottom: .45rem; }
+.day-hours > small { display: block; margin-top: .5rem; color: var(--ink-muted); }
+.day-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 560px) { .day-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .rate-rows { display: grid; gap: .9rem; margin-bottom: .9rem; }
 .rate-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; }
 .explain blockquote { margin: 1rem 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--line); color: var(--ink-muted); }

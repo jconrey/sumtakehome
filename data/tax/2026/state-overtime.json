@@ -1,0 +1,31 @@
+{
+  "_comment": "State overtime rules that go beyond the federal weekly rule, by state code. Each names its source; pages quote each cite verbatim. Read by StateOvertimeRules (Pay.Core) and california-overtime.js. Alternative workweek schedules, exemptions and industry exceptions aren't modeled.",
+  "taxYear": 2026,
+  "stateOvertime": {
+    "CA": {
+      "name": "California",
+      "source": "dir-overtime",
+      "cite": "Eight hours of labor constitutes a day's work, and employment beyond eight hours in any workday or more than six days in any workweek requires the employee to be compensated for the overtime at not less than: One and one-half times the employee's regular rate of pay for all hours worked in excess of eight hours up to and including 12 hours in any workday, and for the first eight hours worked on the seventh consecutive day of work in a workweek; and Double the employee's regular rate of pay for all hours worked in excess of 12 hours in any workday and for all hours worked in excess of eight on the seventh consecutive day of work in a workweek.",
+      "dailyOvertimeAfter": 8,
+      "dailyDoubleTimeAfter": 12,
+      "seventhDayDoubleTimeAfter": 8,
+      "overtimeMultiplier": 1.5,
+      "doubleTimeMultiplier": 2,
+      "weekly": {
+        "source": "dlse-55",
+        "cite": "hours in excess of 40 regular hours in a workweek",
+        "regularHours": 40
+      },
+      "workday": {
+        "source": "dlse-55",
+        "cite": "Workday is defined by Labor Code section 500(a) as any consecutive 24-hour period beginning at the same time each calendar day.",
+        "hours": 24
+      },
+      "workweek": {
+        "source": "dlse-55",
+        "cite": "Workweek is defined by Labor Code section 500(b) as any seven (7) consecutive days starting with the same calendar day each week.",
+        "days": 7
+      }
+    }
+  }
+}

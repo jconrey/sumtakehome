@@ -42,6 +42,7 @@ public static class SiteCatalog
 
         new("tools", "salary-to-hourly-calculator", "Salary to hourly calculator", "Hourly rate from a yearly salary, and salary from an hourly rate.", IsLive: false),
         new("tools", "overtime-calculator", "Overtime calculator", "Overtime pay at time and a half or double time, by week.", IsLive: true),
+        new("tools", "california-overtime-calculator", "California overtime calculator", "California daily overtime, double time and the seventh-day rule, by week.", IsLive: true),
         new("tools", "weighted-overtime-calculator", "Weighted overtime calculator", "Overtime on the weighted average when a week mixes pay rates or adds a bonus.", IsLive: true),
         new("tools", "no-tax-on-overtime-calculator", "No tax on overtime calculator", "The new federal overtime deduction: how much you can deduct and the tax it saves.", IsLive: true),
         new("tools", "time-card-calculator", "Time card calculator", "Hours worked from clock-in and clock-out times, with breaks.", IsLive: false),

@@ -256,8 +256,18 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   `overtime.js`, checked against `data/test-vectors/overtime.json` from `tools/test-vectors/overtime.py`. Federal rule
   from `federal.json` (`overtime`); the user may pick double time, never less than the federal multiple. Per paycheck
   equals the paycheck engine's hourly gross pay, and both reference scripts and test suites check it. Take-home pay is
-  a link to the paycheck calculator with the hours filled in. Later: state daily overtime ("california overtime
-  calculator" 600 a month, difficulty 0).
+  a link to the paycheck calculator with the hours filled in.
+- `/california-overtime-calculator` (November 2026; "california overtime calculator" 600 a month, difficulty 0): one
+  rate and the hours on each of the workweek's seven days. Rules in `data/tax/<year>/state-overtime.json`
+  (`stateOvertime.CA`, read into `TaxTables.StateOvertime`): time and one-half over 8 up to 12 hours a day, double
+  time over 12, the seventh consecutive day of work in the workweek at time and one-half for its first 8 hours and
+  double time after, and time and one-half for regular hours over 40 (DLSE Form 55: "40 regular hours", so daily
+  overtime hours don't count twice). Seventh-day pay applies only when all seven days have hours (DLSE Manual
+  48.1.3.2). `StateOvertimeCalculator` and its twin `state-overtime.js`, checked against
+  `data/test-vectors/california-overtime.json` from `tools/test-vectors/california_overtime.py`; golden cases from the
+  DLSE Manual (48.1.2.1, 48.1.3.2), the DIR overtime FAQ and DLSE Form 55. The page also shows the federal-only
+  figure. Not modeled: alternative workweek schedules, exemptions, industry orders, bonuses. Alaska, Nevada and
+  Colorado daily rules (10-20 searches a month each) can reuse the engine with their own `stateOvertime` entries.
 - `/weighted-overtime-calculator` (November 2026; "weighted overtime calculator" 1.1K a month, difficulty 0): up to
   three rates and hours in one workweek plus promised bonuses. The regular rate is all the week's pay over all its
   hours (29 CFR 778.109 and 778.115, quoted from `federal.json`'s `regularRate`), and each overtime hour adds
