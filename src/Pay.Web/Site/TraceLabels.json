@@ -62,6 +62,16 @@
     "overtime.perPaycheck": { "label": "Per paycheck", "formula": "Pay for the week × weeks in a year ÷ paychecks in a year, to the cent", "format": "money" },
     "overtime.yearlyPay": { "label": "Per year", "formula": "Pay for the week × weeks in a year, to the cent", "format": "money" },
 
+    "weighted.ratePay": { "label": "Pay at your hourly rates", "formula": "Each rate × the hours at that rate, added together", "format": "money" },
+    "weighted.otherPay": { "label": "Bonuses and other pay", "formula": "As entered: pay for the week that counts toward the regular rate", "format": "money" },
+    "weighted.straightPay": { "label": "Straight-time pay", "formula": "Pay at your rates + bonuses and other pay (pay for the week − the overtime premium)", "format": "money" },
+    "weighted.hoursWorked": { "label": "Hours worked this week", "formula": "Hours at all rates, added together", "format": "hours" },
+    "weighted.regularRate": { "label": "Regular rate (weighted average)", "formula": "Straight-time pay ÷ hours worked, not rounded", "format": "money" },
+    "weighted.overtimeHours": { "label": "Overtime hours", "formula": "Hours worked past the federal overtime threshold in a workweek", "format": "hours" },
+    "weighted.halfRate": { "label": "Overtime premium per hour", "formula": "Regular rate × (the overtime multiple − 1): the half in time and a half, not rounded", "format": "money" },
+    "weighted.overtimePremium": { "label": "Overtime premium", "formula": "Premium per hour × overtime hours, to the cent (every hour is already paid at straight time)", "format": "money" },
+    "weighted.weeklyPay": { "label": "Pay for the week", "formula": "Straight-time pay + the overtime premium, to the cent", "format": "money" },
+
     "otd.qualified": { "label": "Qualified overtime for the year", "formula": "The overtime pay the FLSA requires over your regular rate: the half in time and a half (as entered, or hourly rate × ½ × overtime hours a week × weeks)", "format": "money" },
     "otd.cap": { "label": "Most you can deduct", "formula": "The yearly cap for your filing status", "format": "money" },
     "otd.limited": { "label": "Qualified overtime, up to the cap", "formula": "The smaller of qualified overtime and the cap (Schedule 1-A, line 15)", "format": "money" },

@@ -256,8 +256,14 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   `overtime.js`, checked against `data/test-vectors/overtime.json` from `tools/test-vectors/overtime.py`. Federal rule
   from `federal.json` (`overtime`); the user may pick double time, never less than the federal multiple. Per paycheck
   equals the paycheck engine's hourly gross pay, and both reference scripts and test suites check it. Take-home pay is
-  a link to the paycheck calculator with the hours filled in. Later: weighted overtime (several rates in a week) and
-  state daily overtime.
+  a link to the paycheck calculator with the hours filled in. Later: state daily overtime ("california overtime
+  calculator" 600 a month, difficulty 0).
+- `/weighted-overtime-calculator` (November 2026; "weighted overtime calculator" 1.1K a month, difficulty 0): up to
+  three rates and hours in one workweek plus promised bonuses. The regular rate is all the week's pay over all its
+  hours (29 CFR 778.109 and 778.115, quoted from `federal.json`'s `regularRate`), and each overtime hour adds
+  (multiple − 1) × that rate (29 CFR 778.110(b)). `WeightedOvertimeCalculator` and its twin `weighted-overtime.js`,
+  checked against `data/test-vectors/weighted-overtime.json` from `tools/test-vectors/weighted_overtime.py`, whose
+  golden cases are 778.110(a) and (b) and DOL Fact Sheet #23's salary example. Federal rule only, time and a half.
 - `/no-tax-on-overtime-calculator`: the 2025 law's deduction for qualified overtime ("no tax on overtime calculator"
   14K, "overtime tax calculator" 6.2K, "overtime tax refund calculator" 3.1K and the "deduction" terms, nearly all
   difficulty under 5). `OvertimeDeductionCalculator` in Pay.Core and its twin `overtime-deduction.js`, checked against

@@ -1,0 +1,207 @@
+@page "/weighted-overtime-calculator"
+@model Pay.Web.Pages.WeightedOvertimeModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using OT = Pay.Web.Site.OvertimeText
+@using T = Pay.Web.Site.WeightedOvertimeText
+@{
+    var t = Model.Tables;
+    var r = Model.Result;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var threshold = t.OvertimeWeeklyHours;
+    var flsa = t.OvertimeMultiplier;
+    var src = t.Sources;
+    ViewData["Title"] = $"Weighted Overtime Calculator {year}: regular rate for two pay rates or a bonus";
+    ViewData["Description"] = WeightedOvertimeModel.Description;
+
+    // Worked examples, computed by the engine, never typed.
+    const double aRate = 20, aHours = 30, bRate = 25, bHours = 15;
+    var ex = Model.Example(0, (aRate, aHours), (bRate, bHours));
+    var exHalf = T.HalfRate(ex, t);
+    // 29 CFR 778.110(b)'s own example: $12 an hour for 46 hours plus a $46 production bonus.
+    const double cfrRate = 12, cfrHours = 46, cfrBonus = 46;
+    var cfr = Model.Example(cfrBonus, (cfrRate, cfrHours));
+    var cfrNoBonus = Model.Example(0, (cfrRate, cfrHours));
+    // Fact Sheet #23's example: a $405 weekly salary for a 45-hour workweek.
+    const double salary = 405, salaryHours = 45;
+    var fs = Model.Example(0, (salary / salaryHours, salaryHours));
+    var sourcesUsed = WeightedOvertimeModel.SourceKeys.Select(k => src[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>Weighted overtime calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>Weighted overtime calculator</h1>
+    <p class="promise">Worked at two pay rates in one week, or earned a bonus? Enter each rate and its hours to see your regular rate (the weighted average) and the overtime you're owed.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="weighted-overtime" aria-label="Weighted overtime calculator">
+    <form class="calc-form" method="get" novalidate>
+        <div class="rate-rows">
+            @for (var i = 0; i < WeightedOvertimeModel.RowCount; i++)
+            {
+                var n = i + 1;
+                var (rate, hours) = Model.Rows[i];
+                <div class="rate-row">
+                    <label class="field">
+                        <span>Rate @n</span>
+                        <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate@(n)" type="number" inputmode="decimal" min="0" step="0.01" value="@rate" /></span>
+                    </label>
+                    <label class="field">
+                        <span>Hours at rate @n</span>
+                        <span class="input-unit"><input name="hours@(n)" type="number" inputmode="decimal" min="0" step="0.25" value="@hours" /></span>
+                    </label>
+                </div>
+            }
+        </div>
+        <div class="field-grid">
+            <label class="field field--wide">
+                <span>Bonus or other pay this week</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="bonus" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Bonus" placeholder="0" /></span>
+                <small>Bonuses you were promised, commissions and shift premiums paid as a sum. Leave out holiday or sick pay and gifts.</small>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Pay for the week, before taxes</p>
+        <p class="result-primary"><span data-out="primary">@Money(r.WeeklyPay)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r, t)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, t))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">Gross pay before taxes for one workweek under federal law, an estimate and not legal or tax advice. State overtime rules, such as daily overtime, aren't included. One pay rate? Use the <a href="/overtime-calculator">overtime calculator</a>.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How weighted overtime works, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How weighted overtime works</h2>
+    <p>Overtime is figured on your <em>regular rate</em>, and the regular rate is an hourly rate even when your pay isn't one rate (<a href="@src["cfr-778-109"].Url">29 CFR 778.109</a>). When one workweek mixes pay rates, the federal rule (<a href="@src["cfr-778-115"].Url">29 CFR 778.115</a>) says:</p>
+    <blockquote><p>“@t.RegularRateCite”</p></blockquote>
+    <p>A bonus you were promised for the week's work, such as a production bonus, is added in the same way before dividing (<a href="@src["cfr-778-110"].Url">29 CFR 778.110</a>). Every hour, overtime included, has already been paid at straight time, so each hour over @Format(threshold, 2) in the workweek adds the other @Format(flsa - 1, 2) × the regular rate: the “half” in time and a half.</p>
+    <div class="worked-example">
+        <h3>Example: @Format(aHours, 2) hours at @Money(aRate) and @Format(bHours, 2) hours at @Money(bRate)</h3>
+        <ol class="formula">
+            <li>Straight-time pay: @OT.Hours(aHours) × @Money(aRate) + @OT.Hours(bHours) × @Money(bRate) = @Money(ex.StraightPay)</li>
+            <li>Regular rate: @Money(ex.StraightPay) ÷ @OT.Hours(ex.HoursWorked) = @OT.Rate(ex.RegularRate!.Value) an hour</li>
+            <li>Overtime premium: @OT.Hours(ex.OvertimeHours) × @OT.Rate(exHalf) (half the regular rate) = @Money(ex.OvertimePremium)</li>
+        </ol>
+        <p><strong>@Money(ex.WeeklyPay) for the week.</strong> The overtime hours are worth @OT.Rate(ex.OvertimeRate!.Value) each, @OT.MultipleText(flsa) of the weighted average, not of either rate alone.</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Rules for @year pay. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>What is weighted overtime?</h3>
+    <p>It's overtime figured on the weighted average of the rates you worked that week. Add up your pay at every rate, divide by all your hours, and that's your regular rate. Overtime is @OT.MultipleText(flsa) of that rate for hours over @Format(threshold, 2), the same rule the <a href="@src["dol-overtime"].Url">Department of Labor</a> applies to a single rate.</p>
+
+    <h3>Do bonuses count toward overtime?</h3>
+    <p>A bonus you're promised, such as for production, attendance or hitting a goal, does. The regulation's own example: @Money(cfrRate) an hour for @Format(cfrHours, 2) hours plus a @Money(cfrBonus) production bonus is a regular rate of @OT.Rate(cfr.RegularRate!.Value), so the week pays @Money(cfr.WeeklyPay) instead of the @Money(cfrNoBonus.WeeklyPay) it pays without the bonus (<a href="@src["cfr-778-110"].Url">29 CFR 778.110</a>). A bonus left to your employer's discretion, decided at or near the end of the period and not promised in advance, doesn't count (<a href="@src["dol-fs-56a"].Url">Fact Sheet #56A</a>).</p>
+
+    <h3>Why is the overtime premium only half the regular rate?</h3>
+    <p>Because your straight-time pay already covers every hour, overtime hours included. The overtime adds only the extra: @Format(flsa - 1, 2) × the regular rate for each hour over @Format(threshold, 2). Paying the full @OT.MultipleText(flsa) on top of straight time would count those hours twice.</p>
+
+    <h3>What doesn't count toward the regular rate?</h3>
+    <p>The Department of Labor's <a href="@src["dol-fs-56a"].Url">Fact Sheet #56A</a> lists the exclusions, among them gifts on special occasions, pay for vacation, holidays and sick time, reimbursed business expenses, discretionary bonuses, and overtime or holiday premiums themselves. Leave those out of the bonus box.</p>
+
+    <h3>Does this work if I'm paid a salary?</h3>
+    <p>If your weekly salary is meant to cover every hour you work and you're not exempt, yes: divide the salary by the hours and enter that as one rate. <a href="@src["dol-fs-23"].Url">Fact Sheet #23</a>'s example is @Money(salary) for @Format(salaryHours, 2) hours, a regular rate of @OT.Rate(fs.RegularRate!.Value), plus @Money(fs.OvertimePremium) for the @OT.Hours(fs.OvertimeHours) of overtime.</p>
+
+    <h3>Is weighted overtime taxed differently?</h3>
+    <p>No. It's wages like the rest of your paycheck. The <a href="/no-tax-on-overtime-calculator">no tax on overtime calculator</a> estimates the new federal deduction for the overtime premium, and the <a href="/">paycheck calculator</a> shows take-home pay after taxes.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/weighted-overtime-page.js" asp-append-version="true"></script>
+}

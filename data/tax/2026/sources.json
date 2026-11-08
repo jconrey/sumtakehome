@@ -30,7 +30,7 @@
       "title": "Overtime Pay",
       "url": "https://www.dol.gov/agencies/whd/overtime",
       "publisher": "U.S. Department of Labor, Wage and Hour Division",
-      "retrieved": "2026-10-25"
+      "retrieved": "2026-11-08"
     },
     "estimated": {
       "title": "Estimated taxes",
@@ -181,6 +181,36 @@
       "url": "https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction",
       "publisher": "Internal Revenue Service",
       "retrieved": "2026-11-06"
+    },
+    "cfr-778-109": {
+      "title": "29 CFR 778.109, The regular rate is an hourly rate",
+      "url": "https://www.law.cornell.edu/cfr/text/29/778.109",
+      "publisher": "Legal Information Institute, Cornell Law School (Code of Federal Regulations)",
+      "retrieved": "2026-11-08"
+    },
+    "cfr-778-110": {
+      "title": "29 CFR 778.110, Hourly rate employee",
+      "url": "https://www.law.cornell.edu/cfr/text/29/778.110",
+      "publisher": "Legal Information Institute, Cornell Law School (Code of Federal Regulations)",
+      "retrieved": "2026-11-08"
+    },
+    "cfr-778-115": {
+      "title": "29 CFR 778.115, Employees working at two or more rates",
+      "url": "https://www.law.cornell.edu/cfr/text/29/778.115",
+      "publisher": "Legal Information Institute, Cornell Law School (Code of Federal Regulations)",
+      "retrieved": "2026-11-08"
+    },
+    "dol-fs-23": {
+      "title": "Fact Sheet #23: Overtime Pay Requirements of the FLSA",
+      "url": "https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "retrieved": "2026-11-08"
+    },
+    "dol-fs-56a": {
+      "title": "Fact Sheet #56A: Overview of the Regular Rate of Pay Under the Fair Labor Standards Act (FLSA)",
+      "url": "https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate",
+      "publisher": "U.S. Department of Labor, Wage and Hour Division",
+      "retrieved": "2026-11-08"
     }
   }
 }

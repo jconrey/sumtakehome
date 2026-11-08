@@ -1,0 +1,51 @@
+{
+  "_comment": "What the weighted overtime page says, written by hand for a few results from weighted-overtime.json. Checked against WeightedOvertimeText.cs (xUnit) and weighted-overtime-text.js (Node) so live results read the same as the server render. Each case names a weighted-overtime.json case for its input.",
+  "cases": [
+    {
+      "weightedCase": "Two rates: $20 for 30 hours, $25 for 15 hours",
+      "answer": "45 hours at a weighted average of $21.667 an hour: 5 hours of overtime add $54.17 on top of straight-time pay.",
+      "lines": [
+        ["Straight-time pay (45 hours)", "$975.00"],
+        ["Regular rate (weighted average)", "$21.667"],
+        ["Overtime premium (5 hours × $10.833)", "$54.17"],
+        ["Pay for the week", "$1,029.17"]
+      ],
+      "notes": [
+        "That's $32.50 for each overtime hour (time and a half of the regular rate): straight time, already in your pay, plus a $10.833 premium."
+      ]
+    },
+    {
+      "weightedCase": "29 CFR 778.110(b): $12/hour, 46 hours, $46 bonus",
+      "answer": "46 hours at a weighted average of $13.00 an hour: 6 hours of overtime add $39.00 on top of straight-time pay.",
+      "lines": [
+        ["Straight-time pay (46 hours)", "$598.00"],
+        ["Regular rate (weighted average)", "$13.00"],
+        ["Overtime premium (6 hours × $6.50)", "$39.00"],
+        ["Pay for the week", "$637.00"]
+      ],
+      "notes": [
+        "That's $19.50 for each overtime hour (time and a half of the regular rate): straight time, already in your pay, plus a $6.50 premium."
+      ]
+    },
+    {
+      "weightedCase": "Two rates, no overtime: $18 for 20 hours, $22 for 20 hours",
+      "answer": "40 hours at a weighted average of $20.00 an hour, with no overtime: it starts after 40 hours in a workweek.",
+      "lines": [
+        ["Straight-time pay (40 hours)", "$800.00"],
+        ["Regular rate (weighted average)", "$20.00"],
+        ["Overtime premium (0 hours × $10.00)", "$0.00"],
+        ["Pay for the week", "$800.00"]
+      ],
+      "notes": []
+    },
+    {
+      "weightedCase": "Bonus only, no hours",
+      "answer": "Enter the hours you worked at each rate to see your regular rate and overtime.",
+      "lines": [
+        ["Straight-time pay (0 hours)", "$100.00"],
+        ["Pay for the week", "$100.00"]
+      ],
+      "notes": []
+    }
+  ]
+}

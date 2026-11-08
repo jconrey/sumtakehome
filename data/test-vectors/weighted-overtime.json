@@ -1,0 +1,781 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "29 CFR 778.110(a): $12/hour, 46 hours",
+      "input": {
+        "rows": [
+          {
+            "rate": "12",
+            "hours": "46"
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 46.0,
+        "overtimeHours": 6.0,
+        "regularRate": 12.0,
+        "overtimeRate": 18.0,
+        "straightPay": 552.0,
+        "overtimePremium": 36.0,
+        "weeklyPay": 588.0,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 552.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 552.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 46.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 12.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 6.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 6.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 36.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 588.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "29 CFR 778.110(b): $12/hour, 46 hours, $46 bonus",
+      "input": {
+        "rows": [
+          {
+            "rate": "12",
+            "hours": "46"
+          }
+        ],
+        "otherPay": "46"
+      },
+      "expected": {
+        "hoursWorked": 46.0,
+        "overtimeHours": 6.0,
+        "regularRate": 13.0,
+        "overtimeRate": 19.5,
+        "straightPay": 598.0,
+        "overtimePremium": 39.0,
+        "weeklyPay": 637.0,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 552.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 46.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 598.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 46.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 13.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 6.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 6.5,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 39.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 637.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "DOL Fact Sheet #23: $9/hour, 45 hours",
+      "input": {
+        "rows": [
+          {
+            "rate": "9",
+            "hours": "45"
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 45.0,
+        "overtimeHours": 5.0,
+        "regularRate": 9.0,
+        "overtimeRate": 13.5,
+        "straightPay": 405.0,
+        "overtimePremium": 22.5,
+        "weeklyPay": 427.5,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 405.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 405.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 9.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 4.5,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 22.5,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 427.5,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Two rates: $20 for 30 hours, $25 for 15 hours",
+      "input": {
+        "rows": [
+          {
+            "rate": "20",
+            "hours": "30"
+          },
+          {
+            "rate": "25",
+            "hours": "15"
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 45.0,
+        "overtimeHours": 5.0,
+        "regularRate": 21.666667,
+        "overtimeRate": 32.5,
+        "straightPay": 975.0,
+        "overtimePremium": 54.17,
+        "weeklyPay": 1029.17,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 975.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 975.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 21.666667,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 10.833333,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 54.17,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 1029.17,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Two rates, no overtime: $18 for 20 hours, $22 for 20 hours",
+      "input": {
+        "rows": [
+          {
+            "rate": "18",
+            "hours": "20"
+          },
+          {
+            "rate": "22",
+            "hours": "20"
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "overtimeHours": 0.0,
+        "regularRate": 20.0,
+        "overtimeRate": 30.0,
+        "straightPay": 800.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 800.0,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 800.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 20.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 10.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 800.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Three rates and a $75 shift bonus, 52 hours",
+      "input": {
+        "rows": [
+          {
+            "rate": "17.50",
+            "hours": "24"
+          },
+          {
+            "rate": "21",
+            "hours": "16"
+          },
+          {
+            "rate": "26.25",
+            "hours": "12"
+          }
+        ],
+        "otherPay": "75"
+      },
+      "expected": {
+        "hoursWorked": 52.0,
+        "overtimeHours": 12.0,
+        "regularRate": 22.038462,
+        "overtimeRate": 33.057692,
+        "straightPay": 1146.0,
+        "overtimePremium": 132.23,
+        "weeklyPay": 1278.23,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 1071.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 75.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 1146.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 52.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 22.038462,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 12.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 11.019231,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 132.23,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 1278.23,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Two rates, quarter hours: $19.99 for 32.5 hours, $24.37 for 9.75 hours",
+      "input": {
+        "rows": [
+          {
+            "rate": "19.99",
+            "hours": "32.5"
+          },
+          {
+            "rate": "24.37",
+            "hours": "9.75"
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 42.25,
+        "overtimeHours": 2.25,
+        "regularRate": 21.000769,
+        "overtimeRate": 31.501154,
+        "straightPay": 887.28,
+        "overtimePremium": 23.63,
+        "weeklyPay": 910.91,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 887.2825,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 887.28,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 42.25,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 21.000769,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 2.25,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 10.500385,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 23.63,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 910.91,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Two rates with an empty middle row",
+      "input": {
+        "rows": [
+          {
+            "rate": "20",
+            "hours": "30"
+          },
+          {
+            "rate": "",
+            "hours": ""
+          },
+          {
+            "rate": "25",
+            "hours": "15"
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 45.0,
+        "overtimeHours": 5.0,
+        "regularRate": 21.666667,
+        "overtimeRate": 32.5,
+        "straightPay": 975.0,
+        "overtimePremium": 54.17,
+        "weeklyPay": 1029.17,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 975.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 975.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 45.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 21.666667,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 5.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 10.833333,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 54.17,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 1029.17,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bonus only, no hours",
+      "input": {
+        "rows": [
+          {
+            "rate": "",
+            "hours": ""
+          }
+        ],
+        "otherPay": "100"
+      },
+      "expected": {
+        "hoursWorked": 0.0,
+        "overtimeHours": 0.0,
+        "regularRate": null,
+        "overtimeRate": null,
+        "straightPay": 100.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 100.0,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 0.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 100.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 100.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 0.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 100.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nothing entered",
+      "input": {
+        "rows": [
+          {
+            "rate": "",
+            "hours": ""
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 0.0,
+        "overtimeHours": 0.0,
+        "regularRate": null,
+        "overtimeRate": null,
+        "straightPay": 0.0,
+        "overtimePremium": 0.0,
+        "weeklyPay": 0.0,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 0.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 0.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Negative hours and rate count as zero",
+      "input": {
+        "rows": [
+          {
+            "rate": "20",
+            "hours": "-5"
+          },
+          {
+            "rate": "-10",
+            "hours": "50"
+          },
+          {
+            "rate": "15",
+            "hours": "45"
+          }
+        ]
+      },
+      "expected": {
+        "hoursWorked": 95.0,
+        "overtimeHours": 55.0,
+        "regularRate": 7.105263,
+        "overtimeRate": 10.657895,
+        "straightPay": 675.0,
+        "overtimePremium": 195.39,
+        "weeklyPay": 870.39,
+        "trace": [
+          {
+            "id": "weighted.ratePay",
+            "amount": 675.0,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.otherPay",
+            "amount": 0.0,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.straightPay",
+            "amount": 675.0,
+            "source": null
+          },
+          {
+            "id": "weighted.hoursWorked",
+            "amount": 95.0,
+            "source": null
+          },
+          {
+            "id": "weighted.regularRate",
+            "amount": 7.105263,
+            "source": "cfr-778-115"
+          },
+          {
+            "id": "weighted.overtimeHours",
+            "amount": 55.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "weighted.halfRate",
+            "amount": 3.552632,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.overtimePremium",
+            "amount": 195.39,
+            "source": "cfr-778-110"
+          },
+          {
+            "id": "weighted.weeklyPay",
+            "amount": 870.39,
+            "source": null
+          }
+        ]
+      }
+    }
+  ]
+}
