@@ -1,0 +1,2555 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "DLSE Manual 48.1.2.1: a 16-hour workday",
+      "input": {
+        "rate": "20",
+        "days": [
+          "",
+          "",
+          "16",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 16.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 4.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 8.0,
+        "overtimeHours": 4.0,
+        "doubleTimeHours": 4.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 160.0,
+        "overtimePay": 120.0,
+        "doubleTimePay": 160.0,
+        "weeklyPay": 440.0,
+        "federalPay": 320.0,
+        "stateExtra": 120.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 16.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 4.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 4.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 30.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 440.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 320.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DLSE Manual 48.1.3.2: five 8-hour days starting mid-week",
+      "input": {
+        "rate": "20",
+        "days": [
+          "",
+          "",
+          "8",
+          "8",
+          "8",
+          "8",
+          "8"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 800.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 800.0,
+        "federalPay": 800.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 30.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 800.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DIR FAQ: Monday to Thursday and Saturday, 8 hours each",
+      "input": {
+        "rate": "20",
+        "days": [
+          "",
+          "8",
+          "8",
+          "8",
+          "8",
+          "",
+          "8"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 800.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 800.0,
+        "federalPay": 800.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 30.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 800.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DLSE Form 55: $10 an hour, a 13-hour day",
+      "input": {
+        "rate": "10",
+        "days": [
+          "13",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 13.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 1.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 8.0,
+        "overtimeHours": 4.0,
+        "doubleTimeHours": 1.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 15.0,
+        "doubleTimeRate": 20.0,
+        "regularPay": 80.0,
+        "overtimePay": 60.0,
+        "doubleTimePay": 20.0,
+        "weeklyPay": 160.0,
+        "federalPay": 130.0,
+        "stateExtra": 30.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 13.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 4.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 1.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 1.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 15.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 20.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 80.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 60.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 20.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 130.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Four 10-hour days",
+      "input": {
+        "rate": "25",
+        "days": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 32.0,
+        "overtimeHours": 8.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 37.5,
+        "doubleTimeRate": 50.0,
+        "regularPay": 800.0,
+        "overtimePay": 300.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1100.0,
+        "federalPay": 1000.0,
+        "stateExtra": 100.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 8.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 32.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 37.5,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 50.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 300.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1100.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 1000.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Five 10-hour days",
+      "input": {
+        "rate": "25",
+        "days": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 50.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 10.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 37.5,
+        "doubleTimeRate": 50.0,
+        "regularPay": 1000.0,
+        "overtimePay": 375.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1375.0,
+        "federalPay": 1375.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 10.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 37.5,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 50.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 375.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1375.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 1375.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Six 8-hour days (weekly overtime only)",
+      "input": {
+        "rate": "22.50",
+        "days": [
+          "8",
+          "8",
+          "8",
+          "8",
+          "8",
+          "8",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 48.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 8.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 8.0,
+        "overtimeRate": 33.75,
+        "doubleTimeRate": 45.0,
+        "regularPay": 900.0,
+        "overtimePay": 270.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1170.0,
+        "federalPay": 1170.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 48.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 8.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 33.75,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 45.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 270.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1170.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 1170.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Seven 8-hour days (seventh-day premium)",
+      "input": {
+        "rate": "22.50",
+        "days": [
+          "8",
+          "8",
+          "8",
+          "8",
+          "8",
+          "8",
+          "8"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 56.0,
+        "seventhDay": true,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 8.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 16.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 8.0,
+        "overtimeRate": 33.75,
+        "doubleTimeRate": 45.0,
+        "regularPay": 900.0,
+        "overtimePay": 540.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1440.0,
+        "federalPay": 1440.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 56.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 8.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 8.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 16.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 33.75,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 45.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 540.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1440.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 1440.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Seven 10-hour days",
+      "input": {
+        "rate": "30",
+        "days": [
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 70.0,
+        "seventhDay": true,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 8.0,
+            "doubleTime": 2.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 28.0,
+        "doubleTimeHours": 2.0,
+        "weeklyOvertimeHours": 8.0,
+        "overtimeRate": 45.0,
+        "doubleTimeRate": 60.0,
+        "regularPay": 1200.0,
+        "overtimePay": 1260.0,
+        "doubleTimePay": 120.0,
+        "weeklyPay": 2580.0,
+        "federalPay": 2550.0,
+        "stateExtra": 30.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 70.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 12.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 8.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 2.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 8.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 28.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 2.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 45.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 60.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 1260.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 2580.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 2550.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Six days, one of them 14 hours",
+      "input": {
+        "rate": "19.75",
+        "days": [
+          "8",
+          "8",
+          "14",
+          "8",
+          "8",
+          "6",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 52.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 2.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 6.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 10.0,
+        "doubleTimeHours": 2.0,
+        "weeklyOvertimeHours": 6.0,
+        "overtimeRate": 29.625,
+        "doubleTimeRate": 39.5,
+        "regularPay": 790.0,
+        "overtimePay": 296.25,
+        "doubleTimePay": 79.0,
+        "weeklyPay": 1165.25,
+        "federalPay": 1145.5,
+        "stateExtra": 19.75,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 52.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 4.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 2.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 6.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 2.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 29.625,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 39.5,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 790.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 296.25,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 79.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1165.25,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 1145.5,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Six 9-hour days",
+      "input": {
+        "rate": "21",
+        "days": [
+          "9",
+          "9",
+          "9",
+          "9",
+          "9",
+          "9",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 54.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 14.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 8.0,
+        "overtimeRate": 31.5,
+        "doubleTimeRate": 42.0,
+        "regularPay": 840.0,
+        "overtimePay": 441.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1281.0,
+        "federalPay": 1281.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 54.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 6.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 8.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 14.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 31.5,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 42.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 840.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 441.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1281.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 1281.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Quarter hours: 8.5, 9.25, 12.75 and 7.5",
+      "input": {
+        "rate": "24.37",
+        "days": [
+          "8.5",
+          "9.25",
+          "12.75",
+          "7.5",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 38.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 0.5,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.25,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 0.75
+          },
+          {
+            "regular": 7.5,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 31.5,
+        "overtimeHours": 5.75,
+        "doubleTimeHours": 0.75,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 36.555,
+        "doubleTimeRate": 48.74,
+        "regularPay": 767.65,
+        "overtimePay": 210.19,
+        "doubleTimePay": 36.56,
+        "weeklyPay": 1014.4,
+        "federalPay": 926.06,
+        "stateExtra": 88.34,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 38.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 5.75,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.75,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 31.5,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 5.75,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.75,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 36.555,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 48.74,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 767.65,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 210.19,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 36.56,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1014.4,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 926.06,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Seven days with a 0 in the middle (no seventh day)",
+      "input": {
+        "rate": "20",
+        "days": [
+          "8",
+          "8",
+          "8",
+          "0",
+          "8",
+          "8",
+          "8"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 48.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 8.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 8.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 800.0,
+        "overtimePay": 240.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1040.0,
+        "federalPay": 1040.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 48.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 8.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 30.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 240.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 1040.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 1040.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "A day entered over 24 hours counts as 24",
+      "input": {
+        "rate": "20",
+        "days": [
+          "30",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 24.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 12.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 8.0,
+        "overtimeHours": 4.0,
+        "doubleTimeHours": 12.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 160.0,
+        "overtimePay": 120.0,
+        "doubleTimePay": 480.0,
+        "weeklyPay": 760.0,
+        "federalPay": 480.0,
+        "stateExtra": 280.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 24.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 4.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 12.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 12.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 30.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 480.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 760.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 480.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Negative and non-numeric hours count as zero",
+      "input": {
+        "rate": "20",
+        "days": [
+          "-4",
+          "abc",
+          "10",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 10.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 8.0,
+        "overtimeHours": 2.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 40.0,
+        "regularPay": 160.0,
+        "overtimePay": 60.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 220.0,
+        "federalPay": 200.0,
+        "stateExtra": 20.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 2.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 2.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 30.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 40.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 60.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 220.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 200.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Blank rate",
+      "input": {
+        "rate": "",
+        "days": [
+          "10",
+          "10",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 20.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 16.0,
+        "overtimeHours": 4.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 0.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 0.0,
+        "federalPay": 0.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 20.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 4.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 16.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nothing entered",
+      "input": {
+        "rate": "",
+        "days": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 0.0,
+        "seventhDay": false,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 0.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 0.0,
+        "federalPay": 0.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dailyot.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.dailyOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.dailyDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayOvertime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.seventhDayDoubleTime",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "dlse-55"
+          },
+          {
+            "id": "dailyot.regularHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimeRate",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.doubleTimeRate",
+            "amount": 0.0,
+            "source": "dir-overtime"
+          },
+          {
+            "id": "dailyot.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.doubleTimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dailyot.federalPay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    }
+  ]
+}

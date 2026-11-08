@@ -211,6 +211,24 @@
       "url": "https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate",
       "publisher": "U.S. Department of Labor, Wage and Hour Division",
       "retrieved": "2026-11-08"
+    },
+    "dir-overtime": {
+      "title": "Overtime (frequently asked questions)",
+      "url": "https://www.dir.ca.gov/dlse/faq_overtime.htm",
+      "publisher": "California Department of Industrial Relations, Labor Commissioner's Office",
+      "retrieved": "2026-11-08"
+    },
+    "dlse-55": {
+      "title": "Instructions (DLSE Form 55), overtime computation worksheet",
+      "url": "https://www.dir.ca.gov/dlse/OvertimeWorksheet.pdf",
+      "publisher": "California Department of Industrial Relations, Labor Commissioner's Office",
+      "retrieved": "2026-11-08"
+    },
+    "dlse-manual": {
+      "title": "DLSE Enforcement Policies and Interpretations Manual, sections 48 and 49 (overtime)",
+      "url": "https://www.dir.ca.gov/dlse/DLSEManual/dlse_enfcmanual.pdf",
+      "publisher": "California Department of Industrial Relations, Labor Commissioner's Office",
+      "retrieved": "2026-11-08"
     }
   }
 }

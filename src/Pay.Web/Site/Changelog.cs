@@ -11,6 +11,7 @@ public static class Changelog
 {
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
+        new(new DateOnly(2026, 11, 8), "Added the California overtime calculator: daily overtime after 8 hours, double time after 12, the seventh-day rule and weekly overtime on regular hours, from the Labor Commissioner's Office, checked against its worked examples."),
         new(new DateOnly(2026, 11, 8), "Added the weighted overtime calculator: overtime on the regular rate when a workweek mixes pay rates or adds a bonus (29 CFR 778.109, 778.110 and 778.115), checked against the regulation's and the Department of Labor's worked examples."),
         new(new DateOnly(2026, 11, 8), "The overtime calculator now quotes the Department of Labor's overtime rule word for word."),
         new(new DateOnly(2026, 11, 6), "Added the no tax on overtime calculator: the qualified overtime deduction for 2025 and 2026 returns (26 U.S.C. 225 and Schedule 1-A), with the federal income tax it saves from the IRS's 2025 and 2026 tax rate tables and standard deductions."),

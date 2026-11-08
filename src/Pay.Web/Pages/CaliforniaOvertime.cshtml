@@ -1,0 +1,202 @@
+@page "/california-overtime-calculator"
+@model Pay.Web.Pages.CaliforniaOvertimeModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using OT = Pay.Web.Site.OvertimeText
+@using T = Pay.Web.Site.StateOvertimeText
+@{
+    var t = Model.Tables;
+    var rule = Model.Rule;
+    var r = Model.Result;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var src = t.Sources;
+    var daily = rule.DailyOvertimeAfter;
+    var dtAfter = rule.DailyDoubleTimeAfter;
+    var weekly = rule.WeeklyRegularHours;
+    ViewData["Title"] = $"California Overtime Calculator {year}: daily overtime and double time";
+    ViewData["Description"] = CaliforniaOvertimeModel.Description;
+
+    // Worked examples, computed by the engine, never typed.
+    const double exRate = 25, exDay = 10;
+    var ex = Model.Example(exRate, 0, exDay, exDay, exDay, exDay, 0, 0);
+    const double longDay = 13;
+    var exLong = Model.Example(exRate, 0, longDay);
+    const double sevenRate = 22.50, sevenDay = 8;
+    var exSeven = Model.Example(sevenRate, sevenDay, sevenDay, sevenDay, sevenDay, sevenDay, sevenDay, sevenDay);
+    const double nineDay = 9;
+    var exSixNines = Model.Example(exRate, 0, nineDay, nineDay, nineDay, nineDay, nineDay, nineDay);
+    var sourcesUsed = CaliforniaOvertimeModel.SourceKeys.Select(k => src[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>California overtime calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>California overtime calculator</h1>
+    <p class="promise">California pays overtime by the day, not just the week. Enter your hourly rate and the hours you worked each day to see your overtime, double time and pay for the week.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="state-overtime" data-state="@CaliforniaOvertimeModel.StateCode" aria-label="California overtime calculator">
+    <form class="calc-form" method="get" novalidate>
+        <div class="field-grid">
+            <label class="field field--wide">
+                <span>Hourly rate</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" /></span>
+            </label>
+        </div>
+        <fieldset class="day-hours">
+            <legend>Hours worked each day</legend>
+            <div class="day-grid">
+                @for (var i = 0; i < CaliforniaOvertimeModel.DayNames.Count; i++)
+                {
+                    <label class="field">
+                        <span>@CaliforniaOvertimeModel.DayNames[i]</span>
+                        <span class="input-unit"><input name="d@(i + 1)" type="number" inputmode="decimal" min="0" max="@Format(rule.WorkdayHours, 0)" step="0.25" value="@Model.Days[i]" placeholder="0" /></span>
+                    </label>
+                }
+            </div>
+            <small>Start with the first day of your workweek. If you don't know it, the Labor Commissioner uses Sunday to Saturday.</small>
+        </fieldset>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Pay for the week, before taxes</p>
+        <p class="result-primary"><span data-out="primary">@Money(r.WeeklyPay)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, Model.Input.Rate))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, rule, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">Gross pay before taxes for one workweek under California's general overtime rules, an estimate and not legal or tax advice. Alternative workweek schedules, exempt jobs and industry exceptions aren't included.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How California overtime works, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How California overtime works</h2>
+    <p>Federal law only counts hours over @Format(t.OvertimeWeeklyHours, 2) in a workweek. California also counts each day. In the words of the Labor Commissioner's Office (<a href="@src[rule.Source].Url">@src[rule.Source].Title</a>):</p>
+    <blockquote><p>“@rule.Cite”</p></blockquote>
+    <p>On top of the daily rules, regular hours over @Format(weekly, 2) in the week are overtime too. The Labor Commissioner's <a href="@src[rule.WeeklySource].Url">overtime worksheet instructions</a> put it as “@rule.WeeklyCite”, so hours already paid as daily overtime don't count toward the @Format(weekly, 2) a second time. The seventh-day rule applies only when you work every day of one workweek; seven days in a row that straddle two workweeks don't count (<a href="@src["dlse-manual"].Url">DLSE Manual</a> 48.1.3.2).</p>
+    <div class="worked-example">
+        <h3>Example: four @Format(exDay, 2)-hour days at @Money(exRate) an hour</h3>
+        <ol class="formula">
+            <li>Each day: @OT.Hours(daily) regular and @OT.Hours(exDay - daily) of daily overtime</li>
+            <li>Regular pay: @OT.Hours(ex.RegularHours) × @OT.Rate(exRate) = @Money(ex.RegularPay)</li>
+            <li>Overtime pay: @OT.Hours(ex.OvertimeHours) × @OT.Rate(ex.OvertimeRate) = @Money(ex.OvertimePay)</li>
+        </ol>
+        <p><strong>@Money(ex.WeeklyPay) for the week.</strong> Under federal law alone the same @OT.Hours(ex.HoursWorked) would pay @Money(ex.FederalPay), because the week never goes over @Format(t.OvertimeWeeklyHours, 2) hours.</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Rules for @year pay. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>When does daily overtime start in California?</h3>
+    <p>After @OT.Hours(daily) in a workday: hours over @Format(daily, 2) up to @Format(dtAfter, 2) are time and a half, and hours over @Format(dtAfter, 2) are double time. A @Format(longDay, 2)-hour day at @Money(exRate) an hour is @OT.Hours(exLong.RegularHours) regular, @OT.Hours(exLong.OvertimeHours) at @OT.Rate(exLong.OvertimeRate) and @OT.Hours(exLong.DoubleTimeHours) at @OT.Rate(exLong.DoubleTimeRate), @Money(exLong.WeeklyPay) in all.</p>
+
+    <h3>What is California's seventh-day rule?</h3>
+    <p>If you work all seven days of a workweek, the seventh day pays time and a half from the first hour and double time after @OT.Hours(rule.SeventhDayDoubleTimeAfter). Seven @Format(sevenDay, 2)-hour days at @Money(sevenRate) an hour pay @Money(exSeven.WeeklyPay): @OT.Hours(exSeven.RegularHours) regular and @OT.Hours(exSeven.OvertimeHours) of overtime.</p>
+
+    <h3>Do daily overtime hours count toward 40 hours?</h3>
+    <p>No. Weekly overtime starts after @Format(weekly, 2) <em>regular</em> hours, so hours already paid as daily overtime aren't counted again. Six @Format(nineDay, 2)-hour days are @OT.Hours(exSixNines.HoursWorked): @OT.Hours(exSixNines.RegularHours) regular and @OT.Hours(exSixNines.OvertimeHours) of overtime, @OT.Hours(exSixNines.OvertimeHours - exSixNines.WeeklyOvertimeHours) of it daily and @OT.Hours(exSixNines.WeeklyOvertimeHours) weekly.</p>
+
+    <h3>How is California overtime different from federal overtime?</h3>
+    <p>Federal law (<a href="@src["dol-overtime"].Url">Department of Labor</a>) only pays time and a half for hours over @Format(t.OvertimeWeeklyHours, 2) in a week and never requires double time. California adds daily overtime, double time and the seventh-day rule. When California's rules add to your pay, the results above show what federal law alone would pay.</p>
+
+    <h3>What about 4/10 schedules?</h3>
+    <p>With a valid alternative workweek schedule, adopted under the state's rules, different overtime rules apply, and this calculator doesn't model them. Without one, a @Format(exDay, 2)-hour day earns @OT.Hours(exDay - daily) of daily overtime, as in the example above.</p>
+
+    <h3>Who doesn't get California overtime?</h3>
+    <p>The <a href="@src[rule.Source].Url">overtime law</a> has exemptions for some kinds of jobs, and exceptions with their own rules. The Labor Commissioner's <a href="@src["dlse-55"].Url">worksheet instructions</a> name two: agricultural work, which has different overtime requirements, and many truck drivers, who aren't required to be paid overtime.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/state-overtime-page.js" asp-append-version="true"></script>
+}
