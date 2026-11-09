@@ -27,7 +27,7 @@ function initPage(root) {
     const rate = Number(input.rate) > 0 ? Number(input.rate) : 0;
     setOut('primary', money(r.weeklyPay));
     setOut('answer', text.answerText(r));
-    root.querySelector('[data-lines]').replaceChildren(...text.lines(r, rate).map(([label, value]) => {
+    root.querySelector('[data-lines]').replaceChildren(...text.lines(r, rate, rule).map(([label, value]) => {
       const div = document.createElement('div');
       div.append(Object.assign(document.createElement('dt'), { textContent: label }), Object.assign(document.createElement('dd'), { textContent: value }));
       return div;

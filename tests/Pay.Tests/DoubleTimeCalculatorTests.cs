@@ -51,7 +51,7 @@ public class DoubleTimeCalculatorTests
     public void Double_time_rate_is_the_california_rule()
     {
         var r = DoubleTimeCalculator.Calculate(new DoubleTimeInput(10, 0, 0, 0), Tables);
-        Assert.Equal(10 * Tables.StateOvertime["CA"].DoubleTimeMultiplier, r.DoubleTimeRate);
+        Assert.Equal(10 * Tables.StateOvertime["CA"].DoubleTimeMultiplier!.Value, r.DoubleTimeRate);
         Assert.Equal(10 * Tables.OvertimeMultiplier, r.OvertimeRate);
     }
 

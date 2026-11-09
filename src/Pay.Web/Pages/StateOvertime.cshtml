@@ -1,0 +1,237 @@
+@page "/{state}-overtime-calculator"
+@model Pay.Web.Pages.StateOvertimeModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using OT = Pay.Web.Site.OvertimeText
+@using T = Pay.Web.Site.StateOvertimeText
+@{
+    var t = Model.Tables;
+    var rule = Model.Rule;
+    var code = Model.StateCode;
+    var name = rule.Name;
+    var r = Model.Result;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var src = t.Sources;
+    var daily = rule.DailyOvertimeAfter;
+    var weekly = rule.WeeklyRegularHours;
+    var federalAfter = t.OvertimeWeeklyHours;
+    var limit = rule.DailyRateLimit;
+    ViewData["Title"] = StateOvertimeModel.Title(rule, year);
+    ViewData["Description"] = StateOvertimeModel.Description(rule);
+
+    // Worked examples, computed by the engine, never typed.
+    var baseRate = Model.ExampleRate;
+    double longDay = daily + 4;
+    var exLong = Model.Example(baseRate, longDay);
+    double tenDay = 10;
+    var exTens = Model.Example(baseRate, tenDay, tenDay, tenDay, tenDay);
+    double plusOne = daily + 1;
+    var plusOneDays = Enumerable.Repeat(plusOne, daily <= 8 ? 6 : 4).ToArray();
+    var plusOneCount = plusOneDays.Length == 6 ? "Six" : "Four";
+    var exPlusOne = Model.Example(baseRate, plusOneDays);
+    var sourcesUsed = Model.SourceKeys.Select(k => src[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+    var publisher = src[rule.Source].Publisher;
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>@Model.PageInfo.Name</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>@Model.PageInfo.Name</h1>
+    <p class="promise">@name pays overtime by the day as well as the week: after @OT.Hours(daily) in a workday or @OT.Hours(weekly) in a workweek@(limit is { } l ? $" if you're paid less than {Money(l)} an hour" : ""). Enter your hourly rate and the hours you worked each day to see your overtime and pay for the week.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="state-overtime" data-state="@code" aria-label="@Model.PageInfo.Name">
+    <form class="calc-form" method="get" novalidate>
+        <div class="field-grid">
+            <label class="field field--wide">
+                <span>Hourly rate</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" /></span>
+            </label>
+        </div>
+        <fieldset class="day-hours">
+            <legend>Hours worked each day</legend>
+            <div class="day-grid">
+                @for (var i = 0; i < StateOvertimeModel.DayNames.Count; i++)
+                {
+                    <label class="field">
+                        <span>@StateOvertimeModel.DayNames[i]</span>
+                        <span class="input-unit"><input name="d@(i + 1)" type="number" inputmode="decimal" min="0" max="@Format(rule.WorkdayHours, 0)" step="0.25" value="@Model.Days[i]" placeholder="0" /></span>
+                    </label>
+                }
+            </div>
+            <small>One workweek, starting with its first day. Enter the hours in each workday; a day counts at most @OT.Hours(rule.WorkdayHours).</small>
+        </fieldset>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Pay for the week, before taxes</p>
+        <p class="result-primary"><span data-out="primary">@Money(r.WeeklyPay)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, Model.Input.Rate, rule))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, rule, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">Gross pay before taxes for one workweek under @name's general overtime rules, an estimate and not legal or tax advice. @(code switch
+            {
+                "AK" => "Exempt jobs, small employers and approved flexible work plans aren't included.",
+                "NV" => "Exempt jobs and agreed 4/10 schedules aren't included.",
+                _ => $"Exempt jobs, and {Format(daily, 2)} consecutive hours that span two workdays, aren't included.",
+            })</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How the state's overtime works, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How @name overtime works</h2>
+    <p>Federal law only counts hours over @Format(federalAfter, 2) in a workweek. @name also counts each workday. In the words of the @publisher (<a href="@src[rule.Source].Url">@src[rule.Source].Title</a>):</p>
+    <blockquote><p>“@rule.Cite”</p></blockquote>
+    @if (rule.DailyRateLimit is { } rateLimit)
+    {
+        <p>The daily part applies only to lower-paid employees. For @year, the Labor Commissioner's <a href="@src[rule.DailyRateLimitSource!].Url">daily overtime bulletin</a> puts the line at @Money(rateLimit) an hour:</p>
+        <blockquote><p>“@rule.DailyRateLimitCite”</p></blockquote>
+    }
+    <p>Daily and weekly overtime don't add up for the same hours. @(code switch
+        {
+            "AK" => "Alaska's law says so directly: ",
+            "NV" => "When both apply, the Labor Commissioner's advisory opinion AO-2025-05 has the employer pay whichever gives more overtime hours: ",
+            _ => "Colorado's order says ",
+        })“@rule.WeeklyCite” (<a href="@src[rule.WeeklySource].Url">@src[rule.WeeklySource].Title</a>). In practice that's the same as paying the greater of your daily overtime hours and your hours over @Format(weekly, 2) for the week.</p>
+    <p>A workday here is not necessarily midnight to midnight (<a href="@src[rule.WorkdaySource].Url">@src[rule.WorkdaySource].Title</a>):</p>
+    <blockquote><p>@rule.WorkdayCite</p></blockquote>
+    <p>Enter each workday's hours as your employer counts them.</p>
+    <div class="worked-example">
+        <h3>Example: one @Format(longDay, 2)-hour workday at @Money(baseRate) an hour</h3>
+        <ol class="formula">
+            <li>Regular pay: @OT.Hours(exLong.RegularHours) × @OT.Rate(baseRate) = @Money(exLong.RegularPay)</li>
+            <li>Overtime pay: @OT.Hours(exLong.OvertimeHours) over @Format(daily, 2) × @OT.Rate(exLong.OvertimeRate) = @Money(exLong.OvertimePay)</li>
+        </ol>
+        <p><strong>@Money(exLong.WeeklyPay) for the day.</strong> Under federal law alone the same @OT.Hours(exLong.HoursWorked) would pay @Money(exLong.FederalPay), because the week never goes over @Format(federalAfter, 2) hours.</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Rules for @year pay. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>When does daily overtime start in @name?</h3>
+    <p>After @OT.Hours(daily) in a workday@(limit is { } l2 ? $", for employees paid less than {Money(l2)} an hour" : ""). Every hour past that is time and a half: at @Money(baseRate) an hour, @OT.Rate(exLong.OvertimeRate). @name has no double time; the overtime rate stays @Format(rule.OvertimeMultiplier, 2) times your regular rate however long the day.</p>
+
+    <h3>Do daily overtime hours count toward 40 hours?</h3>
+    <p>Not a second time. @plusOneCount @Format(plusOne, 2)-hour days are @OT.Hours(exPlusOne.HoursWorked): @OT.Hours(exPlusOne.OvertimeHours - exPlusOne.WeeklyOvertimeHours) of daily overtime, and @OT.Hours(exPlusOne.HoursWorked - federalAfter) over @Format(weekly, 2) for the week. You're owed the larger, @OT.Hours(exPlusOne.OvertimeHours) of overtime, not both added together, so the week pays @Money(exPlusOne.WeeklyPay) at @Money(baseRate) an hour.</p>
+
+    @if (limit is { } l3)
+    {
+        <h3>Who gets daily overtime in Nevada?</h3>
+        <p>Employees paid less than @Money(l3) an hour, which is one and a half times Nevada's minimum wage. At @Money(l3) or more, overtime is only for hours over @Format(weekly, 2) in the week, as under federal law. Four @Format(tenDay, 2)-hour days at @Money(baseRate) an hour pay @Money(exTens.WeeklyPay), @Money(exTens.StateExtra) more than federal law alone; the calculator applies the line from the rate you enter.</p>
+    }
+
+    <h3>What about 4/10 schedules?</h3>
+    <p>@(code switch
+        {
+            "AK" => $"Without an approved plan, four {Format(tenDay, 2)}-hour days earn {OT.Hours(exTens.OvertimeHours)} of daily overtime, {Money(exTens.WeeklyPay)} at {Money(baseRate)} an hour instead of {Money(exTens.FederalPay)}. Alaska exempts an employee under a voluntary flexible work plan that the employer and employee have signed and the Department has approved (Summary of Alaska Wage and Hour Act); this calculator doesn't model those plans.",
+            "NV" => $"Nevada's law makes an exception when, by mutual agreement, you work a scheduled 10 hours a day for 4 days in the week (quoted above). Without that agreement, four {Format(tenDay, 2)}-hour days earn {OT.Hours(exTens.OvertimeHours)} of daily overtime at {Money(baseRate)} an hour. This calculator assumes no agreement.",
+            _ => $"They don't trigger daily overtime in Colorado, where the daily limit is {OT.Hours(daily)}: four {Format(tenDay, 2)}-hour days at {Money(baseRate)} an hour are {OT.Hours(exTens.RegularHours)} regular and {OT.Hours(exTens.OvertimeHours)} of overtime, {Money(exTens.WeeklyPay)} for the week.",
+        })</p>
+
+    <h3>How is @name overtime different from federal overtime?</h3>
+    <p>Federal law (<a href="@src["dol-overtime"].Url">Department of Labor</a>) only pays time and a half for hours over @Format(federalAfter, 2) in a week. @name adds overtime for long workdays, so a week can have overtime without going over @Format(federalAfter, 2) hours. When the state's rule adds to your pay, the results above show what federal law alone would pay.</p>
+
+    <h3>Who doesn't get @name overtime?</h3>
+    <p>@(code switch
+        {
+            "AK" => "Alaska's overtime law doesn't cover " + "“" + rule.CoverageCite!.Substring(rule.CoverageCite.IndexOf("an employee", StringComparison.Ordinal)) + "”" + " (AS 23.10.060). The Wage and Hour Act also exempts some jobs, among them agricultural work, executive, administrative and professional employees, and employees under an approved flexible work plan.",
+            "NV" => "Besides employees paid too much for daily overtime, NRS 608.018 lists exemptions, among them executive, administrative and professional employees, agricultural employees, employees whose union contract provides otherwise for overtime, and businesses with small yearly sales.",
+            _ => "Rule 2 of COMPS Order #40 lists jobs that are exempt or partly exempt. Some ski-area food and beverage jobs, for example, are exempt from the weekly requirement but still get overtime after " + OT.Hours(daily) + ".",
+        })</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/state-overtime-page.js" asp-append-version="true"></script>
+}

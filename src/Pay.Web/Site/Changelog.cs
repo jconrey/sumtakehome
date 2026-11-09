@@ -12,6 +12,7 @@ public static class Changelog
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
         new(new DateOnly(2026, 11, 8), "Added the double time calculator: the double-time rate and pay for regular, time-and-a-half and double-time hours, with the Department of Labor's statement that federal law doesn't require double time and California's rule that does."),
+        new(new DateOnly(2026, 11, 8), "Added overtime calculators for Alaska, Nevada and Colorado: daily and weekly overtime from each state's statute, regulation or order, including Nevada's $18.00-an-hour line for daily overtime, checked against the Nevada Labor Commissioner's worked examples."),
         new(new DateOnly(2026, 11, 8), "Added the California overtime calculator: daily overtime after 8 hours, double time after 12, the seventh-day rule and weekly overtime on regular hours, from the Labor Commissioner's Office, checked against its worked examples."),
         new(new DateOnly(2026, 11, 8), "Added the weighted overtime calculator: overtime on the regular rate when a workweek mixes pay rates or adds a bonus (29 CFR 778.109, 778.110 and 778.115), checked against the regulation's and the Department of Labor's worked examples."),
         new(new DateOnly(2026, 11, 8), "The overtime calculator now quotes the Department of Labor's overtime rule word for word."),

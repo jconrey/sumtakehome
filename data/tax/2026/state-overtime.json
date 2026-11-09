@@ -1,5 +1,5 @@
 {
-  "_comment": "State overtime rules that go beyond the federal weekly rule, by state code. Each names its source; pages quote each cite verbatim. Read by StateOvertimeRules (Pay.Core) and california-overtime.js. Alternative workweek schedules, exemptions and industry exceptions aren't modeled.",
+  "_comment": "State overtime rules that go beyond the federal weekly rule, by state code. Each names its source; pages quote each cite verbatim. Read by StateOvertimeRule (Pay.Core) and state-overtime.js. Double time and the seventh-day rule are California's only; dailyRateLimit (Nevada) turns daily overtime off at or above that hourly rate. Alternative workweek schedules (such as 4/10 agreements), exemptions and industry exceptions aren't modeled.",
   "taxYear": 2026,
   "stateOvertime": {
     "CA": {
@@ -24,6 +24,83 @@
       "workweek": {
         "source": "dlse-55",
         "cite": "Workweek is defined by Labor Code section 500(b) as any seven (7) consecutive days starting with the same calendar day each week.",
+        "days": 7
+      }
+    },
+    "AK": {
+      "name": "Alaska",
+      "source": "ak-wh-summary",
+      "cite": "The standard workweek shall not exceed 40 hours per week or eight hours per day. Should an employer find it necessary to employ an employee in excess of these standards, overtime hours shall be compensated at the rate of one and one-half times the regular rate of pay.",
+      "dailyOvertimeAfter": 8,
+      "overtimeMultiplier": 1.5,
+      "coverage": {
+        "source": "ak-23-10-060",
+        "cite": "This section does not apply to (1) an employee employed by an employer employing fewer than four employees in the regular course of business"
+      },
+      "weekly": {
+        "source": "ak-23-10-060",
+        "cite": "in determining whether an employee has worked more than 40 hours a week, the number of hours worked shall be determined without including hours that are worked in excess of eight hours in a day because the employee has or will be separately awarded overtime compensation based on those hours.",
+        "regularHours": 40
+      },
+      "workday": {
+        "source": "ak-8-aac-15-910",
+        "cite": "“workday” means a fixed and regularly recurring period of 24 consecutive hours",
+        "hours": 24
+      },
+      "workweek": {
+        "source": "ak-8-aac-15-910",
+        "cite": "“workweek” means a fixed and regularly recurring period of 168 hours that is seven consecutive 24-hour periods",
+        "days": 7
+      }
+    },
+    "NV": {
+      "name": "Nevada",
+      "source": "nrs-608",
+      "cite": "An employer shall pay 1 1/2 times an employee’s regular wage rate whenever an employee who receives compensation for employment at a rate less than 1 1/2 times the minimum rate set forth in NRS 608.250 works: (a) More than 40 hours in any scheduled week of work; or (b) More than 8 hours in any workday unless by mutual agreement the employee works a scheduled 10 hours per day for 4 calendar days within any scheduled week of work.",
+      "dailyOvertimeAfter": 8,
+      "overtimeMultiplier": 1.5,
+      "dailyRateLimit": {
+        "_comment": "The bulletin sets this sentence in capitals; quoted here in sentence case.",
+        "source": "nv-daily-ot-2026",
+        "cite": "Effective July 1, 2026, employees who earn less than $18.00 per hour are eligible for overtime at one and a half (1.5) times the employee’s regular rate of pay for over 8 hours of work in a 24-hour period; or over 40 hours of work in a work week.",
+        "rate": 18.0
+      },
+      "weekly": {
+        "source": "nv-ao-2025-05",
+        "cite": "The Labor Commissioner recommends, when in doubt, the overtime calculation that is more advantageous to the employee should be applied.",
+        "regularHours": 40
+      },
+      "workday": {
+        "source": "nrs-608",
+        "cite": "“Workday” means a period of 24 consecutive hours which begins when the employee begins work.",
+        "hours": 24
+      },
+      "workweek": {
+        "source": "nrs-608",
+        "cite": "“Week of work” means 7 consecutive periods of 24 hours which may begin on any day and at any hour of the day.",
+        "days": 7
+      }
+    },
+    "CO": {
+      "name": "Colorado",
+      "source": "co-comps-40",
+      "_comment": "Rule 4.1.1. The adopted text of the third item reads \"consecutive hours without regard to the start and end time of the workday\"; the bracketed [12] is from Rule 4.1.5 (\"the Rule 4.1.1 requirement of overtime after 12 hours\"). Twelve consecutive hours that span two workdays aren't modeled.",
+      "cite": "Employees shall be paid time and one-half of the regular rate of pay for any work in excess of any of the following, except as provided in exemptions or variances in Rule 2: 40 hours per workweek; 12 hours per workday; or [12] consecutive hours without regard to the start and end time of the workday.",
+      "dailyOvertimeAfter": 12,
+      "overtimeMultiplier": 1.5,
+      "weekly": {
+        "source": "co-comps-40",
+        "cite": "Whichever of the three calculations in Rule 4.1.1 results in the greater payment of wages shall apply in any particular situation.",
+        "regularHours": 40
+      },
+      "workday": {
+        "source": "co-comps-40",
+        "cite": "“Workday” means any consecutive 24-hour period starting with the same hour each day and the same hour as the beginning of the workweek.",
+        "hours": 24
+      },
+      "workweek": {
+        "source": "co-comps-40",
+        "cite": "“Workweek” means any consecutive set period of 168 hours (7 days) starting with the same calendar day and hour each week.",
         "days": 7
       }
     }

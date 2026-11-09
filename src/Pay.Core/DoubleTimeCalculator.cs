@@ -46,7 +46,7 @@ public static class DoubleTimeCalculator
         var doubleHours = Units.NonNegative(input.DoubleTimeHours);
         var hours = regularHours + overtimeHours + doubleHours;
         var overtimeRate = rate * t.OvertimeMultiplier;
-        var doubleRate = rate * t.StateOvertime[DoubleTimeState].DoubleTimeMultiplier;
+        var doubleRate = rate * t.StateOvertime[DoubleTimeState].DoubleTimeMultiplier!.Value;
         var overtimeExact = overtimeRate * overtimeHours;
         var doubleExact = doubleRate * doubleHours;
         var totalExact = rate * regularHours + overtimeExact + doubleExact;

@@ -14,7 +14,7 @@
     var year = t.Year;
     var src = t.Sources;
     var daily = rule.DailyOvertimeAfter;
-    var dtAfter = rule.DailyDoubleTimeAfter;
+    var dtAfter = rule.DailyDoubleTimeAfter!.Value;
     var weekly = rule.WeeklyRegularHours;
     ViewData["Title"] = $"California Overtime Calculator {year}: daily overtime and double time";
     ViewData["Description"] = CaliforniaOvertimeModel.Description;
@@ -100,7 +100,7 @@
         <p class="result-primary"><span data-out="primary">@Money(r.WeeklyPay)</span></p>
         <p class="result-answer" data-out="answer">@T.AnswerText(r)</p>
         <dl class="result-list" data-lines>
-            @foreach (var (label, value) in T.Lines(r, Model.Input.Rate))
+            @foreach (var (label, value) in T.Lines(r, Model.Input.Rate, rule))
             {
                 <div><dt>@label</dt><dd>@value</dd></div>
             }
@@ -175,7 +175,7 @@
     <p>After @OT.Hours(daily) in a workday: hours over @Format(daily, 2) up to @Format(dtAfter, 2) are time and a half, and hours over @Format(dtAfter, 2) are double time. A @Format(longDay, 2)-hour day at @Money(exRate) an hour is @OT.Hours(exLong.RegularHours) regular, @OT.Hours(exLong.OvertimeHours) at @OT.Rate(exLong.OvertimeRate) and @OT.Hours(exLong.DoubleTimeHours) at @OT.Rate(exLong.DoubleTimeRate), @Money(exLong.WeeklyPay) in all.</p>
 
     <h3>What is California's seventh-day rule?</h3>
-    <p>If you work all seven days of a workweek, the seventh day pays time and a half from the first hour and double time after @OT.Hours(rule.SeventhDayDoubleTimeAfter). Seven @Format(sevenDay, 2)-hour days at @Money(sevenRate) an hour pay @Money(exSeven.WeeklyPay): @OT.Hours(exSeven.RegularHours) regular and @OT.Hours(exSeven.OvertimeHours) of overtime.</p>
+    <p>If you work all seven days of a workweek, the seventh day pays time and a half from the first hour and double time after @OT.Hours(rule.SeventhDayDoubleTimeAfter!.Value). Seven @Format(sevenDay, 2)-hour days at @Money(sevenRate) an hour pay @Money(exSeven.WeeklyPay): @OT.Hours(exSeven.RegularHours) regular and @OT.Hours(exSeven.OvertimeHours) of overtime.</p>
 
     <h3>Do daily overtime hours count toward 40 hours?</h3>
     <p>No. Weekly overtime starts after @Format(weekly, 2) <em>regular</em> hours, so hours already paid as daily overtime aren't counted again. Six @Format(nineDay, 2)-hour days are @OT.Hours(exSixNines.HoursWorked): @OT.Hours(exSixNines.RegularHours) regular and @OT.Hours(exSixNines.OvertimeHours) of overtime, @OT.Hours(exSixNines.OvertimeHours - exSixNines.WeeklyOvertimeHours) of it daily and @OT.Hours(exSixNines.WeeklyOvertimeHours) weekly.</p>
