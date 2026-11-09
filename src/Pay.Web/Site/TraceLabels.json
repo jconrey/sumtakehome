@@ -79,6 +79,14 @@
     "dailyot.weeklyPay": { "label": "Pay for the week", "formula": "Regular + overtime + double-time pay before rounding, to the cent", "format": "money" },
     "dailyot.federalPay": { "label": "Under federal law alone", "formula": "Hourly rate × hours up to 40 + hourly rate × 1.5 × hours over 40, to the cent", "format": "money" },
 
+    "doubletime.hoursWorked": { "label": "Hours worked", "formula": "Regular + time-and-a-half + double-time hours, as entered", "format": "hours" },
+    "doubletime.overtimeRate": { "label": "Time-and-a-half rate", "formula": "Hourly rate × 1.5, not rounded", "format": "money" },
+    "doubletime.doubleTimeRate": { "label": "Double-time rate", "formula": "Hourly rate × 2, not rounded", "format": "money" },
+    "doubletime.regularPay": { "label": "Regular pay", "formula": "Hourly rate × regular hours (total pay − time-and-a-half pay − double-time pay)", "format": "money" },
+    "doubletime.overtimePay": { "label": "Time-and-a-half pay", "formula": "Time-and-a-half rate × those hours, to the cent", "format": "money" },
+    "doubletime.doubleTimePay": { "label": "Double-time pay", "formula": "Double-time rate × those hours, to the cent", "format": "money" },
+    "doubletime.totalPay": { "label": "Total pay", "formula": "Regular + time-and-a-half + double-time pay, to the cent", "format": "money" },
+
     "weighted.ratePay": { "label": "Pay at your hourly rates", "formula": "Each rate × the hours at that rate, added together", "format": "money" },
     "weighted.otherPay": { "label": "Bonuses and other pay", "formula": "As entered: pay for the week that counts toward the regular rate", "format": "money" },
     "weighted.straightPay": { "label": "Straight-time pay", "formula": "Pay at your rates + bonuses and other pay (pay for the week − the overtime premium)", "format": "money" },

@@ -105,6 +105,11 @@
     "source": "cfr-778-115",
     "cite": "Where an employee in a single workweek works at two or more different types of work for which different nonovertime rates of pay (of not less than the applicable minimum wage) have been established, his regular rate for that week is the weighted average of such rates. That is, his total earnings (except statutory exclusions) are computed to include his compensation during the workweek from all such rates, and are then divided by the total number of hours worked at all jobs."
   },
+  "doubleTime": {
+    "_comment": "Federal law sets no double time; the double time calculator takes its multiple from California's rule (stateOvertime.CA.doubleTimeMultiplier). Pages quote the cite verbatim.",
+    "source": "dol-overtime-pay",
+    "cite": "The FLSA does not require extra pay for weekend or night work or double time pay."
+  },
   "pretax": {
     "_comment": "Which taxes each pre-tax payroll deduction is excluded from: true means the amount isn't wages for that tax. Read by both engines; states get their own flags.",
     "k401": {

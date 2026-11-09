@@ -26,6 +26,7 @@ python3 tools/test-vectors/overtime.py > data/test-vectors/overtime.json # overt
 python3 tools/test-vectors/overtime_deduction.py > data/test-vectors/overtime-deduction.json  # no tax on overtime
 python3 tools/test-vectors/weighted_overtime.py > data/test-vectors/weighted-overtime.json  # weighted overtime
 python3 tools/test-vectors/california_overtime.py > data/test-vectors/california-overtime.json  # California overtime
+python3 tools/test-vectors/double_time.py > data/test-vectors/double-time.json  # double time
 python3 tools/review/packet.py --pdf        # reviewer's packet into out/review-packet (needs the site running)
 ```
 

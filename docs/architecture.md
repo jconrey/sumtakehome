@@ -274,6 +274,13 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   (multiple − 1) × that rate (29 CFR 778.110(b)). `WeightedOvertimeCalculator` and its twin `weighted-overtime.js`,
   checked against `data/test-vectors/weighted-overtime.json` from `tools/test-vectors/weighted_overtime.py`, whose
   golden cases are 778.110(a) and (b) and DOL Fact Sheet #23's salary example. Federal rule only, time and a half.
+- `/double-time-calculator` (November 2026; "double time calculator" about 350 a month): an hourly rate and hours
+  already sorted into regular, time-and-a-half and double-time hours; it doesn't decide which hours are overtime (the
+  overtime and California pages do). Time and a half is `federal.json`'s overtime multiple; federal law sets no double
+  time (`federal.json`'s `doubleTime` cite, DOL), so the double-time multiple is California's
+  (`stateOvertime.CA.doubleTimeMultiplier`). `DoubleTimeCalculator` and its twin `double-time.js`, checked against
+  `data/test-vectors/double-time.json` from `tools/test-vectors/double_time.py`; golden case DLSE Form 55's $10 → $15
+  and $20 rates.
 - `/no-tax-on-overtime-calculator`: the 2025 law's deduction for qualified overtime ("no tax on overtime calculator"
   14K, "overtime tax calculator" 6.2K, "overtime tax refund calculator" 3.1K and the "deduction" terms, nearly all
   difficulty under 5). `OvertimeDeductionCalculator` in Pay.Core and its twin `overtime-deduction.js`, checked against

@@ -1,0 +1,53 @@
+{
+  "_comment": "What the double time page says, written by hand for a few results from double-time.json. Checked against DoubleTimeText.cs (xUnit) and double-time-text.js (Node) so live results read the same as the server render. Each case names a double-time.json case for its input.",
+  "cases": [
+    {
+      "doubleTimeCase": "$25/hour: 40 regular, 8 time and a half, 4 double time",
+      "answer": "52 hours pay $1,500.00: double time on $25.00 an hour is $50.00 an hour, and time and a half is $37.50.",
+      "lines": [
+        ["Regular pay (40 hours × $25.00)", "$1,000.00"],
+        ["Time and a half (8 hours × $37.50)", "$300.00"],
+        ["Double time (4 hours × $50.00)", "$200.00"],
+        ["Total pay", "$1,500.00"]
+      ],
+      "notes": [
+        "That averages $28.846 an hour across all 52 hours."
+      ]
+    },
+    {
+      "doubleTimeCase": "Rate only, no hours",
+      "answer": "Double time on $25.00 an hour is $50.00 an hour, and time and a half is $37.50.",
+      "lines": [
+        ["Regular pay (0 hours × $25.00)", "$0.00"],
+        ["Time and a half (0 hours × $37.50)", "$0.00"],
+        ["Double time (0 hours × $50.00)", "$0.00"],
+        ["Total pay", "$0.00"]
+      ],
+      "notes": []
+    },
+    {
+      "doubleTimeCase": "$20/hour: 45 regular hours, no overtime entered",
+      "answer": "45 hours pay $900.00: double time on $20.00 an hour is $40.00 an hour, and time and a half is $30.00.",
+      "lines": [
+        ["Regular pay (45 hours × $20.00)", "$900.00"],
+        ["Time and a half (0 hours × $30.00)", "$0.00"],
+        ["Double time (0 hours × $40.00)", "$0.00"],
+        ["Total pay", "$900.00"]
+      ],
+      "notes": [
+        "If these are one workweek's hours, federal law makes the 5 hours over 40 overtime at time and a half, unless you're exempt."
+      ]
+    },
+    {
+      "doubleTimeCase": "Nothing entered",
+      "answer": "Enter your hourly rate to see your double time rate and pay.",
+      "lines": [
+        ["Regular pay (0 hours × $0.00)", "$0.00"],
+        ["Time and a half (0 hours × $0.00)", "$0.00"],
+        ["Double time (0 hours × $0.00)", "$0.00"],
+        ["Total pay", "$0.00"]
+      ],
+      "notes": []
+    }
+  ]
+}
