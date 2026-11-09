@@ -1,0 +1,2323 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "Alaska: four 10-hour days at $20",
+      "input": {
+        "state": "AK",
+        "rate": "20",
+        "days": [
+          "",
+          "10",
+          "10",
+          "10",
+          "10",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 32.0,
+        "overtimeHours": 8.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 640.0,
+        "overtimePay": 240.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 880.0,
+        "federalPay": 800.0,
+        "stateExtra": 80.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 8.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "ak-23-10-060"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 32.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 30.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 640.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 240.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 880.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 800.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alaska: five 10-hour days at $20",
+      "input": {
+        "state": "AK",
+        "rate": "20",
+        "days": [
+          "",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 50.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 10.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 800.0,
+        "overtimePay": 300.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1100.0,
+        "federalPay": 1100.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 10.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "ak-23-10-060"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 30.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 300.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 1100.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 1100.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alaska: six 9-hour days at $24.50",
+      "input": {
+        "state": "AK",
+        "rate": "24.50",
+        "days": [
+          "",
+          "9",
+          "9",
+          "9",
+          "9",
+          "9",
+          "9"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 54.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 14.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 8.0,
+        "overtimeRate": 36.75,
+        "doubleTimeRate": 0.0,
+        "regularPay": 980.0,
+        "overtimePay": 514.5,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1494.5,
+        "federalPay": 1494.5,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 54.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 6.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 8.0,
+            "source": "ak-23-10-060"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 14.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 36.75,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 980.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 514.5,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 1494.5,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 1494.5,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alaska: five 8-hour days, no overtime",
+      "input": {
+        "state": "AK",
+        "rate": "22",
+        "days": [
+          "",
+          "8",
+          "8",
+          "8",
+          "8",
+          "8",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 33.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 880.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 880.0,
+        "federalPay": 880.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 0.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "ak-23-10-060"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 33.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 880.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 880.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 880.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alaska: seven 8-hour days (no seventh-day rule)",
+      "input": {
+        "state": "AK",
+        "rate": "18",
+        "days": [
+          "8",
+          "8",
+          "8",
+          "8",
+          "8",
+          "8",
+          "8"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 56.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 16.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 16.0,
+        "overtimeRate": 27.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 720.0,
+        "overtimePay": 432.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1152.0,
+        "federalPay": 1152.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 56.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 0.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 16.0,
+            "source": "ak-23-10-060"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 16.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 27.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 720.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 432.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 1152.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 1152.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alaska: a 30-hour entry counts as 24",
+      "input": {
+        "state": "AK",
+        "rate": "20",
+        "days": [
+          "",
+          "30",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 24.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 16.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 8.0,
+        "overtimeHours": 16.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 160.0,
+        "overtimePay": 480.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 640.0,
+        "federalPay": 480.0,
+        "stateExtra": 160.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 24.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 16.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "ak-23-10-060"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 16.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 30.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 480.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 640.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 480.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nevada AO-2025-05 scenario 1 at $15",
+      "input": {
+        "state": "NV",
+        "rate": "15",
+        "days": [
+          "",
+          "10",
+          "4",
+          "12",
+          "12",
+          "6",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 44.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 4.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 6.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 34.0,
+        "overtimeHours": 10.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 22.5,
+        "doubleTimeRate": 0.0,
+        "regularPay": 510.0,
+        "overtimePay": 225.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 735.0,
+        "federalPay": 690.0,
+        "stateExtra": 45.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 44.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 10.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "nv-ao-2025-05"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 34.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 22.5,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 510.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 225.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 735.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 690.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nevada AO-2025-05 scenario 2 at $15",
+      "input": {
+        "state": "NV",
+        "rate": "15",
+        "days": [
+          "",
+          "9",
+          "8",
+          "9",
+          "4",
+          "8",
+          "6"
+        ]
+      },
+      "expected": {
+        "hoursWorked": 44.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 4.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 6.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 4.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 2.0,
+        "overtimeRate": 22.5,
+        "doubleTimeRate": 0.0,
+        "regularPay": 600.0,
+        "overtimePay": 90.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 690.0,
+        "federalPay": 690.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 44.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 2.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 2.0,
+            "source": "nv-ao-2025-05"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 22.5,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 600.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 90.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 690.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 690.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nevada: scenario 1 at $17.99, daily overtime applies",
+      "input": {
+        "state": "NV",
+        "rate": "17.99",
+        "days": [
+          "",
+          "10",
+          "4",
+          "12",
+          "12",
+          "6",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 44.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 4.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 4.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 6.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 34.0,
+        "overtimeHours": 10.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 26.985,
+        "doubleTimeRate": 0.0,
+        "regularPay": 611.66,
+        "overtimePay": 269.85,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 881.51,
+        "federalPay": 827.54,
+        "stateExtra": 53.97,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 44.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 10.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "nv-ao-2025-05"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 34.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 26.985,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 611.66,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 269.85,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 881.51,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 827.54,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nevada: scenario 1 at $18.00, weekly overtime only",
+      "input": {
+        "state": "NV",
+        "rate": "18.00",
+        "days": [
+          "",
+          "10",
+          "4",
+          "12",
+          "12",
+          "6",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 44.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": false,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 4.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 6.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 4.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 4.0,
+        "overtimeRate": 27.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 720.0,
+        "overtimePay": 108.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 828.0,
+        "federalPay": 828.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 44.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 0.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 4.0,
+            "source": "nv-ao-2025-05"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 4.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 27.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 720.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 108.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 828.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 828.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nevada: four 10-hour days at $16.50",
+      "input": {
+        "state": "NV",
+        "rate": "16.50",
+        "days": [
+          "",
+          "10",
+          "10",
+          "10",
+          "10",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 32.0,
+        "overtimeHours": 8.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 24.75,
+        "doubleTimeRate": 0.0,
+        "regularPay": 528.0,
+        "overtimePay": 198.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 726.0,
+        "federalPay": 660.0,
+        "stateExtra": 66.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 8.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "nv-ao-2025-05"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 32.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 24.75,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 528.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 198.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 726.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 660.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nevada: four 10-hour days at $20, weekly overtime only",
+      "input": {
+        "state": "NV",
+        "rate": "20",
+        "days": [
+          "",
+          "10",
+          "10",
+          "10",
+          "10",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 40.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": false,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 800.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 800.0,
+        "federalPay": 800.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 0.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "nv-ao-2025-05"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 30.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 800.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Colorado: four 13-hour days at $22",
+      "input": {
+        "state": "CO",
+        "rate": "22",
+        "days": [
+          "",
+          "13",
+          "13",
+          "13",
+          "13",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 52.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 12.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 8.0,
+        "overtimeRate": 33.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 880.0,
+        "overtimePay": 396.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1276.0,
+        "federalPay": 1276.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 52.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 4.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 8.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 12.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 33.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 880.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 396.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 1276.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 1276.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Colorado: three 14-hour days at $25",
+      "input": {
+        "state": "CO",
+        "rate": "25",
+        "days": [
+          "",
+          "14",
+          "14",
+          "14",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 42.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 36.0,
+        "overtimeHours": 6.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 37.5,
+        "doubleTimeRate": 0.0,
+        "regularPay": 900.0,
+        "overtimePay": 225.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1125.0,
+        "federalPay": 1075.0,
+        "stateExtra": 50.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 42.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 6.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 36.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 6.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 37.5,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 225.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 1125.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 1075.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Colorado: five 10-hour days at $21.75",
+      "input": {
+        "state": "CO",
+        "rate": "21.75",
+        "days": [
+          "",
+          "10",
+          "10",
+          "10",
+          "10",
+          "10",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 50.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 10.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 10.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 10.0,
+        "overtimeRate": 32.625,
+        "doubleTimeRate": 0.0,
+        "regularPay": 870.0,
+        "overtimePay": 326.25,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1196.25,
+        "federalPay": 1196.25,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 0.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 10.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 32.625,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 870.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 326.25,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 1196.25,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 1196.25,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Colorado: one 12-hour day, no overtime",
+      "input": {
+        "state": "CO",
+        "rate": "30",
+        "days": [
+          "",
+          "12",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 12.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 12.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 45.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 360.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 360.0,
+        "federalPay": 360.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 12.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 0.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 12.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 45.0,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 360.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 360.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 360.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Colorado: quarter hours at $19.37",
+      "input": {
+        "state": "CO",
+        "rate": "19.37",
+        "days": [
+          "",
+          "12.25",
+          "13.5",
+          "8.75",
+          "11",
+          "9.5",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 55.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 0.25,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 12.0,
+            "overtime": 1.5,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.75,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 11.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 9.5,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 40.0,
+        "overtimeHours": 15.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 13.25,
+        "overtimeRate": 29.055,
+        "doubleTimeRate": 0.0,
+        "regularPay": 774.8,
+        "overtimePay": 435.83,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 1210.63,
+        "federalPay": 1210.63,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 55.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 1.75,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 13.25,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 15.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 29.055,
+            "source": "co-comps-40"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 774.8,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 435.83,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 1210.63,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 1210.63,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nothing entered (Alaska)",
+      "input": {
+        "state": "AK",
+        "rate": "",
+        "days": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 0.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 0.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 0.0,
+        "federalPay": 0.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 0.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "ak-23-10-060"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 0.0,
+            "source": "ak-wh-summary"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Negative and non-numeric entries count as zero (Nevada)",
+      "input": {
+        "state": "NV",
+        "rate": "abc",
+        "days": [
+          "-4",
+          "10",
+          "x",
+          "9",
+          "",
+          "",
+          ""
+        ]
+      },
+      "expected": {
+        "hoursWorked": 19.0,
+        "seventhDay": false,
+        "dailyOvertimeApplies": true,
+        "days": [
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 2.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 8.0,
+            "overtime": 1.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          },
+          {
+            "regular": 0.0,
+            "overtime": 0.0,
+            "doubleTime": 0.0
+          }
+        ],
+        "regularHours": 16.0,
+        "overtimeHours": 3.0,
+        "doubleTimeHours": 0.0,
+        "weeklyOvertimeHours": 0.0,
+        "overtimeRate": 0.0,
+        "doubleTimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "doubleTimePay": 0.0,
+        "weeklyPay": 0.0,
+        "federalPay": 0.0,
+        "stateExtra": 0.0,
+        "trace": [
+          {
+            "id": "dayot.hoursWorked",
+            "amount": 19.0,
+            "source": null
+          },
+          {
+            "id": "dayot.dailyOvertime",
+            "amount": 3.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.weeklyOvertime",
+            "amount": 0.0,
+            "source": "nv-ao-2025-05"
+          },
+          {
+            "id": "dayot.regularHours",
+            "amount": 16.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeHours",
+            "amount": 3.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimeRate",
+            "amount": 0.0,
+            "source": "nrs-608"
+          },
+          {
+            "id": "dayot.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.overtimePay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.weeklyPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "dayot.federalPay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          }
+        ]
+      }
+    }
+  ]
+}

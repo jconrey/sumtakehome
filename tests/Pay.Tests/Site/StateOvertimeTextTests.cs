@@ -36,7 +36,7 @@ public class StateOvertimeTextTests
         var r = StateOvertimeCalculator.Calculate(input, rule, Tables);
 
         Assert.Equal(c.Answer, StateOvertimeText.AnswerText(r));
-        Assert.Equal(c.Lines.Select(l => (l[0], l[1])), StateOvertimeText.Lines(r, input.Rate));
+        Assert.Equal(c.Lines.Select(l => (l[0], l[1])), StateOvertimeText.Lines(r, input.Rate, rule));
         Assert.Equal(c.Notes, StateOvertimeText.Notes(r, rule, Tables));
         Assert.Equal(r.Trace.Count, PaycheckText.MathRows(r.Trace, Labels).Count);
     }

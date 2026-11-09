@@ -266,8 +266,17 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   48.1.3.2). `StateOvertimeCalculator` and its twin `state-overtime.js`, checked against
   `data/test-vectors/california-overtime.json` from `tools/test-vectors/california_overtime.py`; golden cases from the
   DLSE Manual (48.1.2.1, 48.1.3.2), the DIR overtime FAQ and DLSE Form 55. The page also shows the federal-only
-  figure. Not modeled: alternative workweek schedules, exemptions, industry orders, bonuses. Alaska, Nevada and
-  Colorado daily rules (10-20 searches a month each) can reuse the engine with their own `stateOvertime` entries.
+  figure. Not modeled: alternative workweek schedules, exemptions, industry orders, bonuses.
+- `/{state}-overtime-calculator` for Alaska, Nevada and Colorado (November 2026; 10-20 searches a month each): one
+  template (`Pages/StateOvertime.cshtml`) and the same engine, driven by `stateOvertime.AK`, `.NV` and `.CO`. Time and
+  a half after 8 hours a day (Colorado 12) or 40 a week, never both for the same hours: Alaska's statute excludes daily
+  overtime hours from the 40, Nevada's Labor Commissioner (AO-2025-05) and Colorado's COMPS Order #40 (Rule 4.1.2) pay
+  whichever is more, which is the same arithmetic. No double time or seventh-day rule (those fields are absent, the
+  trace uses `dayot.*` ids). Nevada's daily overtime only below `dailyRateLimit` ($18.00 from July 1, 2026, the Labor
+  Commissioner's annual bulletin). Checked against `data/test-vectors/state-overtime.json` from
+  `tools/test-vectors/state_overtime.py`, which computes the greater-of form independently; golden cases AO-2025-05's
+  two scenarios. Not modeled: exemptions, Alaska's small-employer exemption and flexible work plans, Nevada's agreed
+  4/10 schedules, Colorado's 12 consecutive hours across two workdays.
 - `/weighted-overtime-calculator` (November 2026; "weighted overtime calculator" 1.1K a month, difficulty 0): up to
   three rates and hours in one workweek plus promised bonuses. The regular rate is all the week's pay over all its
   hours (29 CFR 778.109 and 778.115, quoted from `federal.json`'s `regularRate`), and each overtime hour adds

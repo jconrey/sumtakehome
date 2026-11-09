@@ -27,6 +27,7 @@ python3 tools/test-vectors/overtime_deduction.py > data/test-vectors/overtime-de
 python3 tools/test-vectors/weighted_overtime.py > data/test-vectors/weighted-overtime.json  # weighted overtime
 python3 tools/test-vectors/california_overtime.py > data/test-vectors/california-overtime.json  # California overtime
 python3 tools/test-vectors/double_time.py > data/test-vectors/double-time.json  # double time
+python3 tools/test-vectors/state_overtime.py > data/test-vectors/state-overtime.json  # Alaska, Nevada, Colorado overtime
 python3 tools/review/packet.py --pdf        # reviewer's packet into out/review-packet (needs the site running)
 ```
 

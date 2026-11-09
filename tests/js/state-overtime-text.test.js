@@ -20,7 +20,7 @@ for (const c of vectors.cases) {
     const r = computeStateOvertime(input, rule, data);
     const rate = Number(input.rate) > 0 ? Number(input.rate) : 0;
     assert.equal(text.answerText(r), c.answer);
-    assert.deepEqual(text.lines(r, rate), c.lines);
+    assert.deepEqual(text.lines(r, rate, rule), c.lines);
     assert.deepEqual(text.notes(r, rule, data), c.notes);
     assert.equal(mathRows(r, labels).length, r.trace.length);
   });

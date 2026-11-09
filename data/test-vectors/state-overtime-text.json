@@ -1,0 +1,77 @@
+{
+  "_comment": "What the Alaska, Nevada and Colorado overtime pages say, written by hand for a few results from state-overtime.json. Checked against StateOvertimeText.cs (xUnit) and state-overtime-text.js (Node) so live results read the same as the server render. Each case names a state-overtime.json case for its input (which names the state).",
+  "cases": [
+    {
+      "caseName": "Nevada AO-2025-05 scenario 1 at $15",
+      "answer": "44 hours: 34 hours regular and 10 hours at time and a half ($22.50 an hour).",
+      "lines": [
+        ["Regular pay (34 hours × $15.00)", "$510.00"],
+        ["Overtime pay (10 hours × $22.50)", "$225.00"],
+        ["Pay for the week", "$735.00"]
+      ],
+      "notes": [
+        "Daily overtime counts because you're paid less than $18.00 an hour; at $18.00 or more, Nevada pays overtime only for hours over 40 in the week.",
+        "Federal law alone, which counts only hours over 40 in the week, would pay $690.00: Nevada's daily rules add $45.00."
+      ]
+    },
+    {
+      "caseName": "Nevada: scenario 1 at $18.00, weekly overtime only",
+      "answer": "44 hours: 40 hours regular and 4 hours at time and a half ($27.00 an hour).",
+      "lines": [
+        ["Regular pay (40 hours × $18.00)", "$720.00"],
+        ["Overtime pay (4 hours × $27.00)", "$108.00"],
+        ["Pay for the week", "$828.00"]
+      ],
+      "notes": [
+        "At $18.00 an hour or more, Nevada pays overtime only for hours over 40 in the week: daily overtime is for employees paid less than that.",
+        "4 hours of overtime come from going over 40 regular hours in the week; hours already paid as daily overtime don't count toward the 40."
+      ]
+    },
+    {
+      "caseName": "Nevada: four 10-hour days at $20, weekly overtime only",
+      "answer": "40 hours, all at your regular rate: at your pay rate only the weekly limit counts, and the week didn't go over it.",
+      "lines": [
+        ["Regular pay (40 hours × $20.00)", "$800.00"],
+        ["Overtime pay (0 hours × $30.00)", "$0.00"],
+        ["Pay for the week", "$800.00"]
+      ],
+      "notes": [
+        "At $18.00 an hour or more, Nevada pays overtime only for hours over 40 in the week: daily overtime is for employees paid less than that."
+      ]
+    },
+    {
+      "caseName": "Alaska: six 9-hour days at $24.50",
+      "answer": "54 hours: 40 hours regular and 14 hours at time and a half ($36.75 an hour).",
+      "lines": [
+        ["Regular pay (40 hours × $24.50)", "$980.00"],
+        ["Overtime pay (14 hours × $36.75)", "$514.50"],
+        ["Pay for the week", "$1,494.50"]
+      ],
+      "notes": [
+        "8 hours of overtime come from going over 40 regular hours in the week; hours already paid as daily overtime don't count toward the 40."
+      ]
+    },
+    {
+      "caseName": "Colorado: three 14-hour days at $25",
+      "answer": "42 hours: 36 hours regular and 6 hours at time and a half ($37.50 an hour).",
+      "lines": [
+        ["Regular pay (36 hours × $25.00)", "$900.00"],
+        ["Overtime pay (6 hours × $37.50)", "$225.00"],
+        ["Pay for the week", "$1,125.00"]
+      ],
+      "notes": [
+        "Federal law alone, which counts only hours over 40 in the week, would pay $1,075.00: Colorado's daily rules add $50.00."
+      ]
+    },
+    {
+      "caseName": "Nothing entered (Alaska)",
+      "answer": "Enter the hours you worked each day to see your overtime.",
+      "lines": [
+        ["Regular pay (0 hours × $0.00)", "$0.00"],
+        ["Overtime pay (0 hours × $0.00)", "$0.00"],
+        ["Pay for the week", "$0.00"]
+      ],
+      "notes": []
+    }
+  ]
+}
