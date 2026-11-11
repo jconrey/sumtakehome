@@ -1,0 +1,122 @@
+{
+  "_comment": "What the PTO page says, written by hand for a few results from pto.json. Checked against PtoText.cs (xUnit) and pto-text.js (Node) so live results read the same as the server render. Each case names a pto.json case for its input.",
+  "cases": [
+    {
+      "ptoCase": "15 days a year, 8-hour days, biweekly",
+      "answer": "You earn 4.62 hours of PTO each paycheck, 120 hours (15 days) a year.",
+      "lines": [
+        ["PTO earned a year", "120 hours (15 days)"],
+        ["Per paycheck (every two weeks)", "4.62 hours"],
+        ["Balance now", "0 hours (0 days)"]
+      ],
+      "notes": []
+    },
+    {
+      "ptoCase": "120 hours a year, semimonthly, 10 paychecks from 16 hours",
+      "answer": "You earn 5 hours of PTO each paycheck, 120 hours (15 days) a year. In 10 paychecks your balance would be 66 hours (8.25 days).",
+      "lines": [
+        ["PTO earned a year", "120 hours (15 days)"],
+        ["Per paycheck (twice a month)", "5 hours"],
+        ["Balance after 10 paychecks", "66 hours (8.25 days)"]
+      ],
+      "notes": []
+    },
+    {
+      "ptoCase": "10 days a year, weekly, at $22.50 an hour",
+      "answer": "You earn 1.54 hours of PTO each paycheck, 80 hours (10 days) a year. In 13 paychecks your balance would be 60 hours (7.5 days).",
+      "lines": [
+        ["PTO earned a year", "80 hours (10 days)"],
+        ["Per paycheck (weekly)", "1.54 hours"],
+        ["Balance after 13 paychecks", "60 hours (7.5 days)"],
+        ["Balance at $22.50 an hour", "$1,350.00"],
+        ["A year's PTO at $22.50 an hour", "$1,800.00"]
+      ],
+      "notes": []
+    },
+    {
+      "ptoCase": "15 days a year, biweekly, 200-hour cap reached",
+      "answer": "You earn 4.62 hours of PTO each paycheck, 120 hours (15 days) a year. In 10 paychecks your balance would be 200 hours (25 days), held there by the cap of 200 hours.",
+      "lines": [
+        ["PTO earned a year", "120 hours (15 days)"],
+        ["Per paycheck (every two weeks)", "4.62 hours"],
+        ["Balance after 10 paychecks", "200 hours (25 days)"],
+        ["Balance at $30.00 an hour", "$6,000.00"],
+        ["A year's PTO at $30.00 an hour", "$3,600.00"]
+      ],
+      "notes": [
+        "Your balance reaches the cap of 200 hours after 5 paychecks and stops there."
+      ]
+    },
+    {
+      "ptoCase": "15 days a year, biweekly, cap not yet reached",
+      "answer": "You earn 4.62 hours of PTO each paycheck, 120 hours (15 days) a year. In 5 paychecks your balance would be 43.08 hours (5.38 days).",
+      "lines": [
+        ["PTO earned a year", "120 hours (15 days)"],
+        ["Per paycheck (every two weeks)", "4.62 hours"],
+        ["Balance after 5 paychecks", "43.08 hours (5.38 days)"]
+      ],
+      "notes": [
+        "At this rate your balance reaches the cap of 200 hours after 39 paychecks."
+      ]
+    },
+    {
+      "ptoCase": "Balance over the cap earns nothing",
+      "answer": "You earn 4.62 hours of PTO each paycheck, 120 hours (15 days) a year. In 4 paychecks your balance would be 210 hours (26.25 days), held there by the cap of 200 hours.",
+      "lines": [
+        ["PTO earned a year", "120 hours (15 days)"],
+        ["Per paycheck (every two weeks)", "4.62 hours"],
+        ["Balance after 4 paychecks", "210 hours (26.25 days)"],
+        ["Balance at $25.00 an hour", "$5,250.00"],
+        ["A year's PTO at $25.00 an hour", "$3,000.00"]
+      ],
+      "notes": [
+        "Your balance is already at or over the cap of 200 hours, so no more PTO is added until it drops below."
+      ]
+    },
+    {
+      "ptoCase": "1 hour per 30 worked, 40 hours a week, biweekly",
+      "answer": "You earn 2.67 hours of PTO each paycheck, 69.33 hours (8.67 days) a year.",
+      "lines": [
+        ["PTO earned a year", "69.33 hours (8.67 days)"],
+        ["Per paycheck (every two weeks)", "2.67 hours"],
+        ["Balance now", "0 hours (0 days)"]
+      ],
+      "notes": [
+        "Based on 2,080 hours worked a year: your hours a week × 52 weeks."
+      ]
+    },
+    {
+      "ptoCase": "1 per 30 worked with a 48-hour cap",
+      "answer": "You earn 2.67 hours of PTO each paycheck, 69.33 hours (8.67 days) a year. In 10 paychecks your balance would be 48 hours (6 days), held there by the cap of 48 hours.",
+      "lines": [
+        ["PTO earned a year", "69.33 hours (8.67 days)"],
+        ["Per paycheck (every two weeks)", "2.67 hours"],
+        ["Balance after 10 paychecks", "48 hours (6 days)"]
+      ],
+      "notes": [
+        "Based on 2,080 hours worked a year: your hours a week × 52 weeks.",
+        "Your balance reaches the cap of 48 hours after 7 paychecks and stops there."
+      ]
+    },
+    {
+      "ptoCase": "Days with no workday length",
+      "answer": "Enter the paid time off you earn, as a yearly allowance or hours per hours worked, to see what each paycheck adds.",
+      "lines": [
+        ["PTO earned a year", "0 hours"],
+        ["Per paycheck (every two weeks)", "0 hours"],
+        ["Balance now", "0 hours"]
+      ],
+      "notes": []
+    },
+    {
+      "ptoCase": "Nothing entered",
+      "answer": "Enter the paid time off you earn, as a yearly allowance or hours per hours worked, to see what each paycheck adds.",
+      "lines": [
+        ["PTO earned a year", "0 hours"],
+        ["Per paycheck (weekly)", "0 hours"],
+        ["Balance now", "0 hours"]
+      ],
+      "notes": []
+    }
+  ]
+}
