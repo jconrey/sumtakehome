@@ -1,0 +1,244 @@
+@page "/salary-to-hourly-calculator"
+@model Pay.Web.Pages.SalaryToHourlyModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using OT = Pay.Web.Site.OvertimeText
+@using T = Pay.Web.Site.SalaryToHourlyText
+@{
+    var t = Model.Tables;
+    var r = Model.Result;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var src = t.Sources;
+    var weeks = t.PayPeriods[PayFrequency.Weekly];
+    var fullWeek = t.OvertimeWeeklyHours;
+    var (primaryLabel, primaryValue) = T.Primary(r);
+    ViewData["Title"] = $"Salary to Hourly Calculator {year}: hourly to salary and back";
+    ViewData["Description"] = SalaryToHourlyModel.Description;
+
+    // Worked examples, computed by the engine, never typed.
+    const double exSalary = 60000, exRate = 25, exMonthly = 5000, exUnpaid = 2;
+    var ex = Model.Example(exSalary, PayPer.Year);
+    var exHourly = Model.Example(exRate, PayPer.Hour);
+    var exMonth = Model.Example(exMonthly, PayPer.Month);
+    var exUnpaidWeeks = Model.Example(exRate, PayPer.Hour, unpaidWeeks: exUnpaid);
+    // 29 CFR 778.113's own examples: $375 for a 40-hour week, and $1,560 a month for 40 hours a week.
+    const double cfrWeekly = 375, cfrMonthly = 1560;
+    var cfrWeek = Model.Example(cfrWeekly, PayPer.Week);
+    var cfrMonth = Model.Example(cfrMonthly, PayPer.Month);
+    // Quick lookups for common rates and salaries, each computed by the engine.
+    double[] rates = [15, 18, 20, 22, 25, 28, 30, 35, 40, 45, 50];
+    double[] salaries = [40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 90000, 100000];
+    var sourcesUsed = SalaryToHourlyModel.SourceKeys.Select(k => src[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>Salary to hourly calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>Salary to hourly calculator</h1>
+    <p class="promise">Turn a yearly salary into an hourly rate, or an hourly wage into a salary, and see the same pay per week, per paycheck and per month.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="salary-to-hourly" aria-label="Salary to hourly calculator">
+    <form class="calc-form" method="get" novalidate>
+        <div class="field-grid">
+            <label class="field">
+                <span>Your pay, before taxes</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="amount" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Amount" /></span>
+            </label>
+            <label class="field">
+                <span>That amount is</span>
+                <select name="per">
+                    @foreach (var (per, label) in SalaryToHourlyModel.Pers)
+                    {
+                        var key = SalaryToHourlyCalculator.Key(per);
+                        <option value="@key" selected="@(Model.Per == key)">@label</option>
+                    }
+                </select>
+                <small>Choose “Per hour” to go from hourly to salary.</small>
+            </label>
+            <label class="field">
+                <span>Hours per week</span>
+                <span class="input-unit"><input name="hours" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Hours" /></span>
+            </label>
+            <label class="field">
+                <span>Unpaid weeks off a year</span>
+                <span class="input-unit"><input name="unpaid" type="number" inputmode="decimal" min="0" max="@weeks" step="1" value="@Model.Unpaid" placeholder="0" /></span>
+                <small>Paid vacation and holidays don't count here.</small>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label" data-out="primaryLabel">@primaryLabel</p>
+        <p class="result-primary"><span data-out="primary">@primaryValue</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">Pay before taxes, an estimate and not legal or tax advice. It leaves out overtime, bonuses, tips and commissions, and the weekly to monthly figures are averages over the year. <a href="@SalaryToHourlyModel.PaycheckLink(r.YearlyPay)" data-paycheck-link>See take-home pay after taxes</a> for this salary in the paycheck calculator.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How the conversion works, from the data, with examples computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How to convert salary to hourly</h2>
+    <p>Divide your yearly salary by the hours you work in a year. A full-time year is @Format(weeks, 0) weeks of @Format(fullWeek, 2) hours, @OT.Hours(ex.HoursPerYear) (@Format(fullWeek, 2) hours is also where federal overtime starts). To go the other way, multiply your hourly rate by those hours.</p>
+    <p>This is the method federal wage law uses to find a salaried employee's hourly rate. The <a href="@src["cfr-778-113"].Url">regulation</a> says:</p>
+    <blockquote><p>“@t.SalaryRateCite”</p></blockquote>
+    <p>and, for pay that covers more than a week:</p>
+    <blockquote><p>“@t.SalaryRatePeriodCite”</p></blockquote>
+    <p>Its own examples: @Money(cfrWeekly) for a @Format(fullWeek, 2)-hour week is @Money(cfrWeek.HourlyRate!.Value) an hour, and a monthly salary of @Money(cfrMonthly) for @Format(fullWeek, 2) hours a week is @Money(cfrMonth.HourlyRate!.Value) an hour. This calculator gives the same answers.</p>
+    <div class="worked-example">
+        <h3>Example: @Money(exSalary) a year at @Format(fullWeek, 2) hours a week</h3>
+        <ol class="formula">
+            <li>Hours in a year: @OT.Hours(fullWeek) × @Format(weeks, 0) weeks = @OT.Hours(ex.HoursPerYear)</li>
+            <li>Hourly rate: @Money(exSalary) ÷ @OT.Hours(ex.HoursPerYear) = @Money(ex.HourlyRate!.Value) an hour</li>
+            <li>Monthly: @Money(exSalary) ÷ @Format(t.PayPeriods[PayFrequency.Monthly], 0) = @Money(ex.MonthlyPay); every two weeks: ÷ @Format(t.PayPeriods[PayFrequency.Biweekly], 0) = @Money(ex.BiweeklyPay)</li>
+        </ol>
+        <p><strong>@Money(ex.HourlyRate!.Value) an hour</strong>, before taxes.</p>
+    </div>
+</section>
+
+<section class="explain" aria-labelledby="lookup-heading">
+    <h2 id="lookup-heading">Common hourly rates and salaries</h2>
+    <p>At @Format(fullWeek, 2) hours a week for all @Format(weeks, 0) weeks of the year, before taxes.</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Hourly</th><th scope="col">Monthly</th><th scope="col">Yearly</th></tr></thead>
+            <tbody>
+                @foreach (var rate in rates)
+                {
+                    var x = Model.Example(rate, PayPer.Hour);
+                    <tr><th scope="row">@Money(rate) an hour</th><td>@Money(x.MonthlyPay)</td><td>@Money(x.YearlyPay)</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Yearly</th><th scope="col">Monthly</th><th scope="col">Hourly</th></tr></thead>
+            <tbody>
+                @foreach (var salary in salaries)
+                {
+                    var x = Model.Example(salary, PayPer.Year);
+                    <tr><th scope="row">@Dollars(salary) a year</th><td>@Money(x.MonthlyPay)</td><td>@Money(x.HourlyRate!.Value)</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Rules for @year pay. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>How much is @Money(exRate) an hour a year?</h3>
+    <p>@Money(exHourly.YearlyPay) a year before taxes, at @Format(fullWeek, 2) hours a week for @Format(weeks, 0) weeks. That's @Money(exHourly.MonthlyPay) a month or @Money(exHourly.BiweeklyPay) every two weeks. With @Format(exUnpaid, 0) unpaid weeks off it's @Money(exUnpaidWeeks.YearlyPay).</p>
+
+    <h3>How much is @Dollars(exSalary) a year an hour?</h3>
+    <p>@Money(ex.HourlyRate!.Value) an hour: @Money(exSalary) ÷ @OT.Hours(ex.HoursPerYear). If you work more hours for the same salary, your hourly rate is lower; enter your real hours above.</p>
+
+    <h3>How do I convert a monthly salary to hourly?</h3>
+    <p>Multiply by @Format(t.PayPeriods[PayFrequency.Monthly], 0) for the year, then divide by your hours in a year. @Money(exMonthly) a month at @Format(fullWeek, 2) hours a week is @Money(exMonth.YearlyPay) a year, or @Money(exMonth.HourlyRate!.Value) an hour. Choose “Per month” above to do it for your pay.</p>
+
+    <h3>How many work hours are in a year?</h3>
+    <p>@OT.Hours(ex.HoursPerYear) for a full-time job: @Format(fullWeek, 2) hours a week for @Format(weeks, 0) weeks. Paid holidays and vacation are part of those hours, because your pay doesn't stop. Unpaid weeks off do lower them: @Format(exUnpaid, 0) unpaid weeks leave @OT.Hours(exUnpaidWeeks.HoursPerYear).</p>
+
+    <h3>Does this include overtime?</h3>
+    <p>No, every hour is paid at the same rate. Unless you're exempt, federal law requires time and a half for hours over @Format(t.OvertimeWeeklyHours, 2) in a workweek, for salaried workers as well as hourly ones (<a href="@src["dol-overtime"].Url">Department of Labor</a>). The <a href="/overtime-calculator">overtime calculator</a> works out a week with overtime.</p>
+
+    <h3>Is this before or after taxes?</h3>
+    <p>Before. Federal income tax, Social Security, Medicare and any state tax come out of each paycheck. The <a href="@SalaryToHourlyModel.PaycheckLink(ex.YearlyPay)">paycheck calculator</a> shows take-home pay for a salary or an hourly rate.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/salary-to-hourly-page.js" asp-append-version="true"></script>
+}

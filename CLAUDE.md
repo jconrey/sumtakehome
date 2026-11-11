@@ -22,6 +22,7 @@ dotnet run --project src/Pay.Web            # http://localhost:5215
 node tools/export-static.js <url> out       # static export (needs the site running)
 python3 tools/test-vectors/federal.py > data/test-vectors/federal.json   # regenerate expected values
 python3 tools/test-vectors/states.py > data/test-vectors/states.json     # state figures, transcribed separately
+python3 tools/test-vectors/salary_to_hourly.py > data/test-vectors/salary-to-hourly.json
 python3 tools/test-vectors/overtime.py > data/test-vectors/overtime.json # overtime calculator
 python3 tools/test-vectors/overtime_deduction.py > data/test-vectors/overtime-deduction.json  # no tax on overtime
 python3 tools/test-vectors/weighted_overtime.py > data/test-vectors/weighted-overtime.json  # weighted overtime

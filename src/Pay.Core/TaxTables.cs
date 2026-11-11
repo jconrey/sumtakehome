@@ -98,6 +98,10 @@ public sealed class TaxTables
     public string RegularRateCite { get; private init; } = "";
     /// <summary>The Department of Labor's statement that federal law requires no double time, quoted on the double time page.</summary>
     public string DoubleTimeCite { get; private init; } = "";
+    /// <summary>How a weekly salary becomes an hourly rate (29 CFR 778.113(a)), in the source's own words.</summary>
+    public string SalaryRateCite { get; private init; } = "";
+    /// <summary>How a monthly or semimonthly salary becomes a weekly one (29 CFR 778.113(b)), in the source's own words.</summary>
+    public string SalaryRatePeriodCite { get; private init; } = "";
     /// <summary>State daily overtime rules by state code (data/tax/&lt;year&gt;/state-overtime.json).</summary>
     public IReadOnlyDictionary<string, StateOvertimeRule> StateOvertime { get; private init; } = null!;
     public double SocialSecurityRate { get; private init; }
@@ -163,6 +167,8 @@ public sealed class TaxTables
             OvertimeCite = root.GetProperty("overtime").GetProperty("cite").GetString()!,
             RegularRateCite = root.GetProperty("regularRate").GetProperty("cite").GetString()!,
             DoubleTimeCite = root.GetProperty("doubleTime").GetProperty("cite").GetString()!,
+            SalaryRateCite = root.GetProperty("salaryRate").GetProperty("cite").GetString()!,
+            SalaryRatePeriodCite = root.GetProperty("salaryRate").GetProperty("periodCite").GetString()!,
             StateOvertime = root.GetProperty("stateOvertime").EnumerateObject()
                 .Where(p => p.Value.ValueKind == JsonValueKind.Object)
                 .ToDictionary(p => p.Name, p => StateOvertimeRule.From(p.Value)),

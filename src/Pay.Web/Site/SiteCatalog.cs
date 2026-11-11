@@ -40,7 +40,7 @@ public static class SiteCatalog
         new("states", "washington-paycheck-calculator", "Washington paycheck calculator", "Washington take-home pay: no state income tax, with paid leave and WA Cares premiums.", IsLive: true, StateCode: "WA"),
         new("states", "wyoming-paycheck-calculator", "Wyoming paycheck calculator", "Wyoming take-home pay: no state income tax.", IsLive: true, StateCode: "WY"),
 
-        new("tools", "salary-to-hourly-calculator", "Salary to hourly calculator", "Hourly rate from a yearly salary, and salary from an hourly rate.", IsLive: false),
+        new("tools", "salary-to-hourly-calculator", "Salary to hourly calculator", "Hourly rate from a yearly salary, and salary from an hourly rate.", IsLive: true),
         new("tools", "overtime-calculator", "Overtime calculator", "Overtime pay at time and a half or double time, by week.", IsLive: true),
         new("tools", "california-overtime-calculator", "California overtime calculator", "California daily overtime, double time and the seventh-day rule, by week.", IsLive: true),
         new("tools", "double-time-calculator", "Double time calculator", "Your double time rate, and pay for regular, time-and-a-half and double-time hours.", IsLive: true),
