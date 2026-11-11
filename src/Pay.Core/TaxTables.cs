@@ -104,6 +104,8 @@ public sealed class TaxTables
     public string SalaryRatePeriodCite { get; private init; } = "";
     /// <summary>State daily overtime rules by state code (data/tax/&lt;year&gt;/state-overtime.json).</summary>
     public IReadOnlyDictionary<string, StateOvertimeRule> StateOvertime { get; private init; } = null!;
+    /// <summary>Federal rules for adding up hours worked (data/tax/&lt;year&gt;/time-card.json).</summary>
+    public TimeCardRules TimeCard { get; private init; } = null!;
     public double SocialSecurityRate { get; private init; }
     public double SocialSecurityWageBase { get; private init; }
     public double MedicareRate { get; private init; }
@@ -172,6 +174,7 @@ public sealed class TaxTables
             StateOvertime = root.GetProperty("stateOvertime").EnumerateObject()
                 .Where(p => p.Value.ValueKind == JsonValueKind.Object)
                 .ToDictionary(p => p.Name, p => StateOvertimeRule.From(p.Value)),
+            TimeCard = TimeCardRules.From(root.GetProperty("timeCard")),
             Pretax = new PretaxRules(
                 Exemption(root.GetProperty("pretax").GetProperty("k401")),
                 Exemption(root.GetProperty("pretax").GetProperty("hsa")),

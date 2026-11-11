@@ -553,3 +553,10 @@ html.embed body { background: var(--bg); }
 }
 .sources { max-width: 46rem; }
 .sources ul { padding-left: 1.2rem; }
+
+/* Time card calculator: the hint under the days, and the day-by-day table on the results sign */
+.form-hint { display: block; margin: .5rem 0 0; }
+.day-table { margin: 0 0 .9rem; font-size: .88rem; }
+.day-table caption { text-align: left; color: var(--sign-muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 650; padding-bottom: .25rem; }
+.day-table th, .day-table td { color: var(--sign-ink); border-bottom-color: rgb(255 255 255 / .12); padding: .35rem .4rem; }
+.day-table thead th { color: var(--sign-muted); }
