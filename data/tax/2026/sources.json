@@ -26,6 +26,42 @@
       "publisher": "Internal Revenue Service",
       "retrieved": "2026-10-25"
     },
+    "f1040es-2026": {
+      "title": "Form 1040-ES (2026), Estimated Tax for Individuals",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-11"
+    },
+    "p505-2026": {
+      "title": "Publication 505 (2026), Tax Withholding and Estimated Tax",
+      "url": "https://www.irs.gov/pub/irs-pdf/p505.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-11"
+    },
+    "sch-se-2026": {
+      "title": "Schedule SE (Form 1040) 2026, Self-Employment Tax",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040sse.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-11"
+    },
+    "f8995": {
+      "title": "Form 8995 (2025), Qualified Business Income Deduction Simplified Computation",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8995.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-11"
+    },
+    "i8995": {
+      "title": "Instructions for Form 8995 (2025), Qualified Business Income Deduction Simplified Computation",
+      "url": "https://www.irs.gov/pub/irs-pdf/i8995.pdf",
+      "publisher": "Internal Revenue Service",
+      "retrieved": "2026-11-11"
+    },
+    "irc-199a": {
+      "title": "26 U.S. Code § 199A, Qualified business income",
+      "url": "https://www.law.cornell.edu/uscode/text/26/199A",
+      "publisher": "Legal Information Institute, Cornell Law School (U.S. Code)",
+      "retrieved": "2026-11-11"
+    },
     "dol-overtime": {
       "title": "Overtime Pay",
       "url": "https://www.dol.gov/agencies/whd/overtime",

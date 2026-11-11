@@ -134,6 +134,25 @@
     "otd.taxBefore": { "label": "Income tax without the deduction", "formula": "From the year's tax rate table", "format": "money" },
     "otd.taxableAfter": { "label": "Taxable income with the deduction", "formula": "Taxable income − the overtime deduction, not below zero", "format": "money" },
     "otd.taxAfter": { "label": "Income tax with the deduction", "formula": "From the year's tax rate table", "format": "money" },
-    "otd.taxSaved": { "label": "Federal income tax saved", "formula": "Tax without − tax with the deduction, to the cent", "format": "money" }
+    "otd.taxSaved": { "label": "Federal income tax saved", "formula": "Tax without − tax with the deduction, to the cent", "format": "money" },
+
+    "c1099.income": { "label": "1099 income for the year", "formula": "As entered: what clients pay you", "format": "money" },
+    "c1099.expenses": { "label": "Business expenses", "formula": "As entered", "format": "money" },
+    "c1099.netProfit": { "label": "Net profit", "formula": "1099 income − business expenses, not below zero (Schedule C, line 31)", "format": "money" },
+    "c1099.netEarnings": { "label": "Net earnings from self-employment", "formula": "Net profit × the share subject to self-employment tax (Schedule SE, line 4a)", "format": "money" },
+    "c1099.seSocialSecurity": { "label": "Social Security part", "formula": "Net earnings, up to the wage base, × the Social Security rate; none if net earnings are under the Schedule SE minimum", "format": "money" },
+    "c1099.seMedicare": { "label": "Medicare part", "formula": "Net earnings × the Medicare rate; none if net earnings are under the Schedule SE minimum", "format": "money" },
+    "c1099.seTax": { "label": "Self-employment tax", "formula": "Social Security part + Medicare part, to the cent (Schedule SE, line 12)", "format": "money" },
+    "c1099.seDeduction": { "label": "Deduction for half of self-employment tax", "formula": "Self-employment tax × the deductible share, to the cent (Schedule SE, line 13)", "format": "money" },
+    "c1099.agi": { "label": "Adjusted gross income", "formula": "Net profit − the deduction for half of self-employment tax", "format": "money" },
+    "c1099.standardDeduction": { "label": "Standard deduction", "formula": "For the year and your filing status", "format": "money" },
+    "c1099.taxableBeforeQbi": { "label": "Taxable income before the QBI deduction", "formula": "Adjusted gross income − standard deduction, not below zero (Form 8995, line 11)", "format": "money" },
+    "c1099.qbi": { "label": "Qualified business income", "formula": "Net profit − the deduction for half of self-employment tax", "format": "money" },
+    "c1099.qbiDeduction": { "label": "Qualified business income (QBI) deduction", "formula": "The smaller of the QBI rate × QBI and the same rate × taxable income before it, but at least the minimum deduction when QBI reaches the minimum (Form 8995 and section 199A(i)); not estimated above the Form 8995 income limit", "format": "money" },
+    "c1099.taxableIncome": { "label": "Taxable income", "formula": "Taxable income before the QBI deduction − the QBI deduction, not below zero", "format": "money" },
+    "c1099.incomeTax": { "label": "Federal income tax", "formula": "From the year's tax rate schedule for your filing status, to the cent", "format": "money" },
+    "c1099.additionalMedicare": { "label": "Additional Medicare Tax", "formula": "The Additional Medicare rate × net earnings over the threshold for your filing status, to the cent", "format": "money" },
+    "c1099.totalTax": { "label": "Total federal tax for the year", "formula": "Income tax + self-employment tax + Additional Medicare Tax", "format": "money" },
+    "c1099.quarterly": { "label": "Each quarterly estimated payment", "formula": "Total federal tax in four equal payments, to the cent (Form 1040-ES)", "format": "money" }
   }
 }

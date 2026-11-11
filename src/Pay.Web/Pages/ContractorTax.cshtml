@@ -1,0 +1,226 @@
+@page "/1099-tax-calculator"
+@model Pay.Web.Pages.ContractorTaxModel
+@using System.Globalization
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using T = Pay.Web.Site.ContractorTaxText
+@{
+    var r = Model.Result;
+    var d = Model.Data;
+    var t = Model.Tables;
+    var y = d.Annual;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var src = t.Sources;
+    var en = CultureInfo.GetCultureInfo("en-US");
+    ViewData["Title"] = $"1099 Tax Calculator {year}: self-employment tax and quarterly payments";
+    ViewData["Description"] = Pay.Web.Pages.ContractorTaxModel.Description;
+
+    var seRate = t.SelfEmploymentSocialSecurityRate + t.SelfEmploymentMedicareRate;
+    var single = ReturnStatus.Single;
+    // Worked example, computed by the engine, never typed: single, $60,000 of 1099 income, $5,000 of expenses.
+    const double exIncome = 60000, exExpenses = 5000;
+    var ex = Model.Example(single, exIncome, exExpenses);
+    double[] tableIncomes = [30000, 60000, 100000, 150000];
+    var schedule = T.Schedule(r, d);
+    var dueDates = d.DueDates.Select(T.DateText).ToList();
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>1099 tax calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>1099 tax calculator</h1>
+    <p class="promise">See the self-employment tax and federal income tax on your @year 1099 income, how much of each payment to set aside, and your quarterly estimated payments.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="contractor-tax" aria-label="1099 tax calculator">
+    <form class="calc-form" method="get" novalidate>
+        <div class="field-grid">
+            <label class="field">
+                <span>1099 income for @year</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="income" type="number" inputmode="decimal" min="0" step="1" value="@Model.Income" /></span>
+                <small>Everything clients pay you for the year (Forms 1099-NEC, 1099-K and any not reported). Paid monthly? Multiply by 12.</small>
+            </label>
+            <label class="field">
+                <span>Business expenses for @year</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="expenses" type="number" inputmode="decimal" min="0" step="1" value="@Model.Expenses" /></span>
+                <small>What you spend to do the work: supplies, software, business mileage and the like.</small>
+            </label>
+            <label class="field">
+                <span>Filing status</span>
+                <select name="status">
+                    @foreach (var (value, _, label) in Pay.Web.Pages.ContractorTaxModel.Statuses)
+                    {
+                        <option value="@value" selected="@(Model.Status == value)">@label</option>
+                    }
+                </select>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Federal tax for @year</p>
+        <p class="result-primary"><span data-out="primary">@Money(r.TotalTax)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r, year)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <div data-schedule-wrap hidden="@(schedule.Count == 0)">
+            <p class="results-label">Quarterly estimated payments</p>
+            <dl class="result-list" data-schedule>
+                @foreach (var (due, amount) in schedule)
+                {
+                    <div><dt>@due</dt><dd>@amount</dd></div>
+                }
+            </dl>
+        </div>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, d))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">An estimate, not tax advice. It leaves out state and local income tax, credits, itemized deductions, the self-employed health insurance and retirement deductions, and any W-2 wages.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How 1099 income is taxed, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How 1099 income is taxed</h2>
+    <p>Nothing is withheld from 1099 pay, so you pay two federal taxes yourself. <strong>Self-employment tax</strong> is Social Security and Medicare for the self-employed: @Percent(t.SelfEmploymentSocialSecurityRate) Social Security on net earnings up to @Dollars(t.SocialSecurityWageBase) plus @Percent(t.SelfEmploymentMedicareRate) Medicare on all of them, where net earnings are @Percent(t.SelfEmploymentFactor) of your profit (<a href="@src["tc554"].Url">@src["tc554"].Title</a>). Under @Dollars(t.SelfEmploymentMinimum) of net earnings there's none (<a href="@src["sch-se-2026"].Url">Schedule SE</a>). You deduct @Percent(t.SelfEmploymentDeductibleShare) of it.</p>
+    <p><strong>Income tax</strong> applies to what's left after that deduction, the standard deduction (@Dollars(y.StandardDeduction[single]) single, @Dollars(y.StandardDeduction[ReturnStatus.MarriedJointly]) married filing jointly, @Dollars(y.StandardDeduction[ReturnStatus.HeadOfHousehold]) head of household for @year) and the qualified business income (QBI) deduction: @Percent(d.QbiRate) of your business income, limited to @Percent(d.QbiIncomeLimitRate) of taxable income, and at least @Dollars(d.QbiMinimumDeduction) when that income is @Dollars(d.QbiMinimumIncome) or more (<a href="@src["f8995"].Url">Form 8995</a>, <a href="@src["irc-199a"].Url">26 U.S.C. § 199A(i)</a>). The calculator works out the QBI deduction up to @Dollars(d.QbiThreshold[single]) of taxable income (@Dollars(d.QbiThreshold[ReturnStatus.MarriedJointly]) married filing jointly); above that it depends on your type of business, so it's left out.</p>
+    <p>Above @Dollars(d.AdditionalMedicareThreshold[single]) of net earnings (@Dollars(d.AdditionalMedicareThreshold[ReturnStatus.MarriedJointly]) married filing jointly, @Dollars(d.AdditionalMedicareThreshold[ReturnStatus.MarriedSeparately]) married filing separately) there's also @Percent(t.AdditionalMedicareRate) Additional Medicare Tax (<a href="@src["p505-2026"].Url">Publication 505</a>). Business expenses come off before any of this, so each deductible dollar lowers both taxes.</p>
+    <div class="worked-example">
+        <h3>Example: @Dollars(exIncome) of 1099 income, @Dollars(exExpenses) of expenses, single, @year</h3>
+        <ol class="formula">
+            <li>Net profit: @Dollars(exIncome) − @Dollars(exExpenses) = @Money(ex.NetProfit)</li>
+            <li>Net earnings: @Money(ex.NetProfit) × @Percent(t.SelfEmploymentFactor) = @Money(ex.NetEarnings)</li>
+            <li>Self-employment tax: @Money(ex.NetEarnings) × @Percent(seRate) (@Percent(t.SelfEmploymentSocialSecurityRate) + @Percent(t.SelfEmploymentMedicareRate)) = @Money(ex.SelfEmploymentTax)</li>
+            <li>Adjusted gross income: @Money(ex.NetProfit) − @Money(ex.SeDeduction) (half the self-employment tax) = @Money(ex.Agi)</li>
+            <li>Taxable income: @Money(ex.Agi) − @Dollars(ex.StandardDeduction) standard deduction − @Money(ex.QbiDeduction) QBI deduction = @Money(ex.TaxableIncome), which falls in the @Percent(ex.MarginalRate) bracket</li>
+            <li>Income tax from the @year rate schedule: @Money(ex.IncomeTax)</li>
+        </ol>
+        <p><strong>Total: @Money(ex.TotalTax) for the year, or @Format(ex.SetAsidePercent!.Value, 1)% of the 1099 income.</strong> Paid in four quarterly payments, that's @Money(ex.Quarterly) each, and @Money(ex.LeftAfterTax) is left after federal tax.</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Tax year @year. Figures last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", en).</p>
+    <ul>
+        @foreach (var key in Model.SourceKeys.Distinct())
+        {
+            <li><a href="@src[key].Url">@src[key].Title</a>, @src[key].Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>How much should I set aside for taxes on 1099 income?</h3>
+    <p>It depends on your profit and filing status. For a single filer with no other income, no expenses and the standard deduction, @year federal tax works out to about:</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">1099 income</th><th scope="col">Federal tax</th><th scope="col">Share to set aside</th></tr></thead>
+            <tbody>
+                @foreach (var income in tableIncomes)
+                {
+                    var row = Model.Example(single, income);
+                    <tr><td>@Dollars(income)</td><td>@Money(row.TotalTax)</td><td>@Format(row.SetAsidePercent!.Value, 1)%</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p>Add your state's income tax if it has one. Expenses lower the amount; W-2 wages on top of 1099 income raise the income tax rate on it.</p>
+
+    <h3>What is the self-employment tax rate?</h3>
+    <p>@Percent(seRate): @Percent(t.SelfEmploymentSocialSecurityRate) for Social Security and @Percent(t.SelfEmploymentMedicareRate) for Medicare. It applies to @Percent(t.SelfEmploymentFactor) of your net profit, so it comes to about @Format(seRate * t.SelfEmploymentFactor * 100, 1)% of profit, and the Social Security part stops at @Dollars(t.SocialSecurityWageBase) of net earnings for @year. An employee pays half as much (@Percent(t.SocialSecurityRate) and @Percent(t.MedicareRate) of wages, <a href="@src["p15"].Url">Publication 15</a>) because the employer pays the other half.</p>
+
+    <h3>When are quarterly estimated taxes due?</h3>
+    <p>For @year: @dueDates[0], @dueDates[1], @dueDates[2] and @dueDates[3] (<a href="@src["f1040es-2026"].Url">Form 1040-ES</a>). You can pay all of it by the first date instead, or in four equal amounts. Pay online through IRS Direct Pay or your IRS online account.</p>
+
+    <h3>Do I have to make estimated payments?</h3>
+    <p>Generally yes if you expect to owe @Dollars(t.EstimatedTaxThreshold) or more for the year (<a href="@src["estimated"].Url">IRS</a>). To avoid an underpayment penalty, pay at least the smaller of @Format(d.CurrentYearShare * 100, 0)% of this year's tax or @Format(d.PriorYearShare * 100, 0)% of last year's (@Format(d.HigherIncomePriorYearShare * 100, 0)% if last year's adjusted gross income was over @Dollars(d.HigherIncomeAgi[single]), or @Dollars(d.HigherIncomeAgi[ReturnStatus.MarriedSeparately]) married filing separately). If you also have a W-2 job, more withholding there can cover it instead.</p>
+
+    <h3>Do business expenses lower self-employment tax too?</h3>
+    <p>Yes. Self-employment tax and income tax both start from net profit, your 1099 income minus deductible business expenses, so a dollar of expenses lowers both. In the example above, @Dollars(exExpenses) of expenses cut the total by @Money(Model.Example(single, exIncome).TotalTax - ex.TotalTax).</p>
+
+    <h3>What does this leave out?</h3>
+    <p>State and local income tax, W-2 wages and other income, credits such as the child tax credit, itemized deductions, the self-employed health insurance and retirement plan deductions, and the QBI deduction above the Form 8995 income limit. Your actual tax is figured on your return, so treat the result as an estimate.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, for W-2 or 1099 pay per paycheck)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/contractor-tax-page.js" asp-append-version="true"></script>
+}

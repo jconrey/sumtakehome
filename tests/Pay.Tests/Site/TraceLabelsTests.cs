@@ -27,6 +27,8 @@ public class TraceLabelsTests
             .Concat(TestVectors.Load<SalaryToHourlyCalculatorTests.VectorInput, SalaryToHourlyCalculatorTests.VectorExpected>("salary-to-hourly")
                 .Cases.SelectMany(c => c.Expected.Trace))
             .Concat(TestVectors.Load<TimeCardCalculatorTests.VectorInput, TimeCardCalculatorTests.VectorExpected>("time-card")
+                .Cases.SelectMany(c => c.Expected.Trace))
+            .Concat(TestVectors.Load<ContractorTaxCalculatorTests.VectorInput, ContractorTaxCalculatorTests.VectorExpected>("contractor-tax")
                 .Cases.SelectMany(c => c.Expected.Trace));
 
     private static HashSet<string> EmittedIds() => EmittedSteps().Select(s => s.Id).ToHashSet();

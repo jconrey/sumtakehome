@@ -20,6 +20,11 @@
     "netEarningsFactor": 0.9235,
     "socialSecurityRate": 0.124,
     "medicareRate": 0.029,
-    "deductibleShare": 0.5
+    "deductibleShare": 0.5,
+    "minimumNetEarnings": {
+      "source": "sch-se-2026",
+      "cite": "Line 4c: Combine lines 4a and 4b. If less than $400, stop; you don't owe self-employment tax.",
+      "amount": 400
+    }
   }
 }
