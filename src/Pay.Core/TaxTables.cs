@@ -102,6 +102,10 @@ public sealed class TaxTables
     public string SalaryRateCite { get; private init; } = "";
     /// <summary>How a monthly or semimonthly salary becomes a weekly one (29 CFR 778.113(b)), in the source's own words.</summary>
     public string SalaryRatePeriodCite { get; private init; } = "";
+    /// <summary>The Department of Labor's statement that federal law requires no paid vacation, quoted on the PTO page.</summary>
+    public string PaidLeaveCite { get; private init; } = "";
+    /// <summary>Publication 15's rule for withholding on vacation pay, including a payout of unused vacation.</summary>
+    public string VacationPayCite { get; private init; } = "";
     /// <summary>State daily overtime rules by state code (data/tax/&lt;year&gt;/state-overtime.json).</summary>
     public IReadOnlyDictionary<string, StateOvertimeRule> StateOvertime { get; private init; } = null!;
     /// <summary>Federal rules for adding up hours worked (data/tax/&lt;year&gt;/time-card.json).</summary>
@@ -173,6 +177,8 @@ public sealed class TaxTables
             DoubleTimeCite = root.GetProperty("doubleTime").GetProperty("cite").GetString()!,
             SalaryRateCite = root.GetProperty("salaryRate").GetProperty("cite").GetString()!,
             SalaryRatePeriodCite = root.GetProperty("salaryRate").GetProperty("periodCite").GetString()!,
+            PaidLeaveCite = root.GetProperty("paidLeave").GetProperty("cite").GetString()!,
+            VacationPayCite = root.GetProperty("vacationPay").GetProperty("cite").GetString()!,
             StateOvertime = root.GetProperty("stateOvertime").EnumerateObject()
                 .Where(p => p.Value.ValueKind == JsonValueKind.Object)
                 .ToDictionary(p => p.Name, p => StateOvertimeRule.From(p.Value)),

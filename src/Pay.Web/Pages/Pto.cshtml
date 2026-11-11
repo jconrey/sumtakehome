@@ -1,0 +1,270 @@
+@page "/pto-calculator"
+@model Pay.Web.Pages.PtoModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using OT = Pay.Web.Site.OvertimeText
+@using T = Pay.Web.Site.PtoText
+@{
+    var t = Model.Tables;
+    var r = Model.Result;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var src = t.Sources;
+    ViewData["Title"] = $"PTO Calculator {year}: PTO accrual per paycheck, in hours or days";
+    ViewData["Description"] = PtoModel.Description;
+
+    // Worked examples, computed by the engine, never typed.
+    const double exDays = 15, exDay = 8;
+    var biweekly = PayFrequency.Biweekly;
+    var periods = t.PayPeriods[biweekly];
+    var weeks = t.PayPeriods[PayFrequency.Weekly];
+    var ex = Model.YearExample(exDays, exDay, biweekly, paychecks: periods);
+    const double exEarn = 1, exPer = 30, exWeek = 40;
+    var exHours = Model.HoursExample(exEarn, exPer, exWeek, exDay, biweekly);
+    const double tenDays = 10;
+    var ex10 = Model.YearExample(tenDays, exDay, biweekly);
+    const double payoutHours = 80, payoutRate = 25;
+    var exPayout = Model.YearExample(0, exDay, biweekly, balance: payoutHours, rate: payoutRate);
+    const double capStart = 180, capMax = 200;
+    var exCap = Model.YearExample(exDays, exDay, biweekly, balance: capStart, cap: capMax, paychecks: periods);
+    var sourcesUsed = PtoModel.SourceKeys.Select(k => src[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "FinanceApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>PTO calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>PTO calculator</h1>
+    <p class="promise">See how much paid time off you earn each paycheck and each year, in hours or days, what your balance will be later, and what it's worth in pay.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="pto" aria-label="PTO calculator">
+    <form class="calc-form" method="get" novalidate>
+        <fieldset class="shape-toggle mode-toggle">
+            <legend>How do you earn PTO?</legend>
+            <label><input type="radio" name="method" value="year" checked="@(!Model.PerHour)" /> A set amount a year</label>
+            <label><input type="radio" name="method" value="hours" checked="@Model.PerHour" /> By hours worked (for example, 1 hour for every 30 worked)</label>
+        </fieldset>
+
+        <div class="field-grid">
+            <label class="field" data-basis="year" hidden="@Model.PerHour">
+                <span>PTO a year</span>
+                <span class="input-unit"><input name="amount" type="number" inputmode="decimal" min="0" step="0.5" value="@Model.Amount" placeholder="0" /><select name="unit" class="unit-select" aria-label="Unit">
+                    <option value="days" selected="@(Model.Unit == "days")">days</option>
+                    <option value="hours" selected="@(Model.Unit == "hours")">hours</option>
+                </select></span>
+            </label>
+            <label class="field" data-basis="hours" hidden="@(!Model.PerHour)">
+                <span>Hours of PTO earned</span>
+                <span class="input-unit"><input name="earn" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Earn" placeholder="0" /><abbr title="hours">hr</abbr></span>
+            </label>
+            <label class="field" data-basis="hours" hidden="@(!Model.PerHour)">
+                <span>For every this many hours worked</span>
+                <span class="input-unit"><input name="per" type="number" inputmode="decimal" min="0" step="1" value="@Model.Per" placeholder="0" /><abbr title="hours">hr</abbr></span>
+            </label>
+            <label class="field" data-basis="hours" hidden="@(!Model.PerHour)">
+                <span>Hours you work a week</span>
+                <span class="input-unit"><input name="week" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Week" placeholder="0" /><abbr title="hours">hr</abbr></span>
+            </label>
+            <label class="field">
+                <span>Hours in a workday</span>
+                <span class="input-unit"><input name="day" type="number" inputmode="decimal" min="0" step="0.25" value="@Model.Day" placeholder="0" /><abbr title="hours">hr</abbr></span>
+                <small>To turn days into hours and back.</small>
+            </label>
+            <label class="field">
+                <span>How often you're paid</span>
+                <select name="frequency">
+                    @foreach (var (value, _, label) in PaycheckPageModel.Frequencies)
+                    {
+                        <option value="@value" selected="@(Model.Frequency == value)">@label</option>
+                    }
+                </select>
+            </label>
+            <label class="field">
+                <span>PTO balance now (optional)</span>
+                <span class="input-unit"><input name="balance" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Balance" placeholder="0" /><abbr title="hours">hr</abbr></span>
+                <small>From your pay stub, in hours.</small>
+            </label>
+            <label class="field">
+                <span>Paychecks ahead (optional)</span>
+                <span class="input-unit"><input name="paychecks" type="number" inputmode="numeric" min="0" step="1" value="@Model.Paychecks" placeholder="0" /></span>
+                <small>To see your balance later: @Format(periods, 0) is a year of biweekly paychecks.</small>
+            </label>
+            <label class="field">
+                <span>Most PTO you can hold (optional)</span>
+                <span class="input-unit"><input name="cap" type="number" inputmode="decimal" min="0" step="1" value="@Model.Cap" placeholder="No cap" /><abbr title="hours">hr</abbr></span>
+                <small>Your employer's cap or maximum balance, in hours.</small>
+            </label>
+            <label class="field">
+                <span>Hourly pay (optional)</span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" placeholder="0" /></span>
+                <small>To see what your PTO is worth, such as a payout.</small>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">PTO earned each paycheck</p>
+        <p class="result-primary"><span data-out="primary">@OT.Hours(r.PerPaycheck)</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, Model.RateValue, Model.Input.Frequency))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">An estimate for the policy you entered, not legal or tax advice. It spreads PTO evenly over the year's paychecks and doesn't round; your employer may round each paycheck's accrual, start it after a waiting period, give more with years of service, or count only some hours worked (overtime, for example), so your pay stub is the final word. It doesn't subtract time off you take, and dollar values are before taxes.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How PTO accrual works, from the data, with examples computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How PTO accrual works</h2>
+    <p>No federal law sets how much paid time off you get or how it builds up. The <a href="@src["dol-vacation-leave"].Url">Department of Labor</a> says:</p>
+    <blockquote><p>“@t.PaidLeaveCite”</p></blockquote>
+    <p>So the rules come from your employer's policy or your contract. This calculator handles two kinds of policy:</p>
+    <ul>
+        <li><strong>A set amount a year</strong>, such as @Format(exDays, 0) days. Spread over the year, each paycheck adds the yearly hours divided by your paychecks in a year.</li>
+        <li><strong>By hours worked</strong>, such as @Format(exEarn, 0) hour for every @Format(exPer, 0) worked. Each paycheck adds that share of the hours you worked.</li>
+    </ul>
+    <p>Paychecks in a year follow the IRS's table of pay periods (<a href="@src["p15t"].Url">Publication 15-T</a>):</p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Paid</th><th scope="col">Paychecks a year</th><th scope="col">@Format(exDays, 0) days (@OT.Hours(ex.YearlyHours)) a year adds</th></tr></thead>
+            <tbody>
+                @foreach (var (_, frequency, label) in PaycheckPageModel.Frequencies)
+                {
+                    var row = Model.YearExample(exDays, exDay, frequency);
+                    <tr><th scope="row">@label</th><td>@Format(t.PayPeriods[frequency], 0)</td><td>@OT.Hours(row.PerPaycheck) a paycheck</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="worked-example">
+        <h3>Example: @Format(exDays, 0) days a year, @Format(exDay, 0)-hour days, paid every two weeks</h3>
+        <ol class="formula">
+            <li>PTO a year: @Format(exDays, 0) days × @OT.Hours(exDay) = @OT.Hours(ex.YearlyHours)</li>
+            <li>Per paycheck: @OT.Hours(ex.YearlyHours) ÷ @Format(periods, 0) paychecks = @OT.Hours(ex.PerPaycheck)</li>
+        </ol>
+        <p><strong>@OT.Hours(ex.PerPaycheck) each paycheck</strong>, @OT.Hours(ex.Balance) after @Format(periods, 0) paychecks.</p>
+    </div>
+    <div class="worked-example">
+        <h3>Example: @Format(exEarn, 0) hour for every @Format(exPer, 0) worked, @Format(exWeek, 0) hours a week, paid every two weeks</h3>
+        <ol class="formula">
+            <li>Hours worked a year: @OT.Hours(exWeek) × @Format(weeks, 0) weeks = @OT.Hours(exHours.HoursWorkedPerYear!.Value)</li>
+            <li>PTO a year: @OT.Hours(exHours.HoursWorkedPerYear!.Value) ÷ @Format(exPer, 0) = @OT.Hours(exHours.YearlyHours)</li>
+            <li>Per paycheck: @OT.Hours(exHours.YearlyHours) ÷ @Format(periods, 0) paychecks = @OT.Hours(exHours.PerPaycheck)</li>
+        </ol>
+        <p><strong>@OT.Hours(exHours.PerPaycheck) each paycheck</strong>, or @T.Days(exHours.YearlyDays!.Value) a year at @OT.Hours(exDay) a day.</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Figures for @year. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>How do I calculate PTO accrual per pay period?</h3>
+    <p>Turn your yearly PTO into hours, then divide by your paychecks in a year. @Format(exDays, 0) days of @Format(exDay, 0) hours is @OT.Hours(ex.YearlyHours); paid every two weeks, that's @OT.Hours(ex.YearlyHours) ÷ @Format(periods, 0) = @OT.Hours(ex.PerPaycheck) a paycheck.</p>
+
+    <h3>How do I calculate PTO accrued per hour worked?</h3>
+    <p>Divide the hours you earn by the hours you have to work to earn them, and multiply by your hours worked. At @Format(exEarn, 0) hour for every @Format(exPer, 0) worked and @Format(exWeek, 0) hours a week, you work @OT.Hours(exHours.HoursWorkedPerYear!.Value) a year and earn @OT.Hours(exHours.YearlyHours) of PTO, or @OT.Hours(exHours.PerPaycheck) a biweekly paycheck. If your hours change from week to week, enter a typical week.</p>
+
+    <h3>How many hours is @Format(tenDays, 0) days of PTO?</h3>
+    <p>Multiply the days by the hours in your workday: @Format(tenDays, 0) days of @Format(exDay, 0) hours is @OT.Hours(ex10.YearlyHours). To turn hours back into days, divide by the hours in your workday. Set your workday above and the results show both.</p>
+
+    <h3>How much is my PTO payout worth?</h3>
+    <p>Your balance in hours times your hourly pay: @OT.Hours(payoutHours) at @Money(payoutRate) an hour is @Money(exPayout.Value) before taxes. For withholding, the IRS treats vacation pay as wages, and for a payout of unused vacation it tells employers: “@t.VacationPayCite” (<a href="@src["p15"].Url">Publication 15, section 7</a>). Federal law doesn't require paid vacation, so whether unused PTO is paid out when you leave depends on your employer's policy and the law where you work; your state's labor department can tell you its rules. The <a href="/">paycheck calculator</a> estimates take-home pay.</p>
+
+    <h3>Does federal law require paid time off?</h3>
+    <p>No. The Fair Labor Standards Act doesn't require pay for time not worked, such as vacations, sick leave or holidays (<a href="@src["dol-vacation-leave"].Url">Department of Labor</a>). The Department of Labor calls these benefits matters of agreement between employer and employee. This calculator doesn't model any state or local leave law.</p>
+
+    <h3>What happens when I hit my PTO cap?</h3>
+    <p>Under a cap, your balance stops growing once it reaches the most you can hold. With @Format(exDays, 0) days a year paid every two weeks, a balance of @OT.Hours(capStart) reaches the cap of @OT.Hours(capMax) after @T.Paychecks(exCap.PaychecksToCap!.Value) and stops there. Enter your cap above to see when you'd reach it.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/pto-page.js" asp-append-version="true"></script>
+}

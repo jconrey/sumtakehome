@@ -116,6 +116,16 @@
     "source": "dol-overtime-pay",
     "cite": "The FLSA does not require extra pay for weekend or night work or double time pay."
   },
+  "paidLeave": {
+    "_comment": "Federal law requires no paid vacation, so how PTO accrues is the employer's policy; the PTO calculator does the arithmetic for the policy the reader enters. Pages quote the cite verbatim.",
+    "source": "dol-vacation-leave",
+    "cite": "The Fair Labor Standards Act (FLSA) does not require payment for time not worked, such as vacations, sick leave or federal or other holidays."
+  },
+  "vacationPay": {
+    "_comment": "How vacation pay, including a lump-sum payout of unused vacation, is withheld on. Pages quote the cite verbatim.",
+    "source": "p15",
+    "cite": "When vacation pay is in addition to regular wages for the vacation period (for example, an annual lump-sum payment for unused vacation leave), treat it as a supplemental wage payment."
+  },
   "pretax": {
     "_comment": "Which taxes each pre-tax payroll deduction is excluded from: true means the amount isn't wages for that tax. Read by both engines; states get their own flags.",
     "k401": {

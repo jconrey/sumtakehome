@@ -50,7 +50,7 @@ public static class SiteCatalog
         new("tools", "weighted-overtime-calculator", "Weighted overtime calculator", "Overtime on the weighted average when a week mixes pay rates or adds a bonus.", IsLive: true),
         new("tools", "no-tax-on-overtime-calculator", "No tax on overtime calculator", "The new federal overtime deduction: how much you can deduct and the tax it saves.", IsLive: true),
         new("tools", "time-card-calculator", "Time card calculator", "Hours worked from clock-in and clock-out times, with breaks.", IsLive: true),
-        new("tools", "pto-calculator", "PTO calculator", "Paid time off accrued per pay period and per year.", IsLive: false),
+        new("tools", "pto-calculator", "PTO calculator", "Paid time off accrued per paycheck and per year, in hours or days, and what your balance is worth.", IsLive: true),
         new("tools", "1099-tax-calculator", "1099 tax calculator", "Self-employment and income tax to set aside from 1099 pay.", IsLive: true),
     ];
 

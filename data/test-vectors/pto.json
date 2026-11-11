@@ -1,0 +1,1058 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "15 days a year, 8-hour days, biweekly",
+      "input": {
+        "method": "year",
+        "amount": "15",
+        "unit": "days",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "biweekly",
+        "balance": "",
+        "cap": "",
+        "paychecks": "",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 120.0,
+        "perPaycheck": 4.615385,
+        "paychecksPerYear": 26,
+        "paychecks": 0.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 0.0,
+        "balance": 0.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 15.0,
+        "balanceDays": 0.0,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 4.615385,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "120 hours a year, semimonthly, 10 paychecks from 16 hours",
+      "input": {
+        "method": "year",
+        "amount": "120",
+        "unit": "hours",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "semimonthly",
+        "balance": "16",
+        "cap": "",
+        "paychecks": "10",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 120.0,
+        "perPaycheck": 5.0,
+        "paychecksPerYear": 24,
+        "paychecks": 10.0,
+        "startBalance": 16.0,
+        "cap": 0.0,
+        "accrued": 50.0,
+        "balance": 66.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 15.0,
+        "balanceDays": 8.25,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 5.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 66.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "10 days a year, weekly, at $22.50 an hour",
+      "input": {
+        "method": "year",
+        "amount": "10",
+        "unit": "days",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "weekly",
+        "balance": "40",
+        "cap": "",
+        "paychecks": "13",
+        "rate": "22.50"
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 80.0,
+        "perPaycheck": 1.538462,
+        "paychecksPerYear": 52,
+        "paychecks": 13.0,
+        "startBalance": 40.0,
+        "cap": 0.0,
+        "accrued": 20.0,
+        "balance": 60.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 10.0,
+        "balanceDays": 7.5,
+        "value": 1350.0,
+        "yearlyValue": 1800.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 80.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 1.538462,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 20.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 60.0,
+            "source": null
+          },
+          {
+            "id": "pto.value",
+            "amount": 1350.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "20 days a year, monthly, 7.5-hour days",
+      "input": {
+        "method": "year",
+        "amount": "20",
+        "unit": "days",
+        "hoursPerDay": "7.5",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "monthly",
+        "balance": "",
+        "cap": "",
+        "paychecks": "6",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 150.0,
+        "perPaycheck": 12.5,
+        "paychecksPerYear": 12,
+        "paychecks": 6.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 75.0,
+        "balance": 75.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 20.0,
+        "balanceDays": 10.0,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 150.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 12.5,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 75.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 75.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "15 days a year, biweekly, 200-hour cap reached",
+      "input": {
+        "method": "year",
+        "amount": "15",
+        "unit": "days",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "biweekly",
+        "balance": "180",
+        "cap": "200",
+        "paychecks": "10",
+        "rate": "30"
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 120.0,
+        "perPaycheck": 4.615385,
+        "paychecksPerYear": 26,
+        "paychecks": 10.0,
+        "startBalance": 180.0,
+        "cap": 200.0,
+        "accrued": 20.0,
+        "balance": 200.0,
+        "capped": true,
+        "paychecksToCap": 5,
+        "yearlyDays": 15.0,
+        "balanceDays": 25.0,
+        "value": 6000.0,
+        "yearlyValue": 3600.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 4.615385,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 20.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 200.0,
+            "source": null
+          },
+          {
+            "id": "pto.value",
+            "amount": 6000.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "15 days a year, biweekly, cap not yet reached",
+      "input": {
+        "method": "year",
+        "amount": "15",
+        "unit": "days",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "biweekly",
+        "balance": "20",
+        "cap": "200",
+        "paychecks": "5",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 120.0,
+        "perPaycheck": 4.615385,
+        "paychecksPerYear": 26,
+        "paychecks": 5.0,
+        "startBalance": 20.0,
+        "cap": 200.0,
+        "accrued": 23.076923,
+        "balance": 43.076923,
+        "capped": false,
+        "paychecksToCap": 39,
+        "yearlyDays": 15.0,
+        "balanceDays": 5.384615,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 4.615385,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 23.076923,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 43.076923,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cap reached exactly on the 10th paycheck",
+      "input": {
+        "method": "year",
+        "amount": "120",
+        "unit": "hours",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "semimonthly",
+        "balance": "16",
+        "cap": "66",
+        "paychecks": "10",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 120.0,
+        "perPaycheck": 5.0,
+        "paychecksPerYear": 24,
+        "paychecks": 10.0,
+        "startBalance": 16.0,
+        "cap": 66.0,
+        "accrued": 50.0,
+        "balance": 66.0,
+        "capped": false,
+        "paychecksToCap": 10,
+        "yearlyDays": 15.0,
+        "balanceDays": 8.25,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 5.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 50.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 66.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Balance over the cap earns nothing",
+      "input": {
+        "method": "year",
+        "amount": "15",
+        "unit": "days",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "biweekly",
+        "balance": "210",
+        "cap": "200",
+        "paychecks": "4",
+        "rate": "25"
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 120.0,
+        "perPaycheck": 4.615385,
+        "paychecksPerYear": 26,
+        "paychecks": 4.0,
+        "startBalance": 210.0,
+        "cap": 200.0,
+        "accrued": 0.0,
+        "balance": 210.0,
+        "capped": true,
+        "paychecksToCap": null,
+        "yearlyDays": 15.0,
+        "balanceDays": 26.25,
+        "value": 5250.0,
+        "yearlyValue": 3000.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 4.615385,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 210.0,
+            "source": null
+          },
+          {
+            "id": "pto.value",
+            "amount": 5250.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "1 hour per 30 worked, 40 hours a week, biweekly",
+      "input": {
+        "method": "hours",
+        "amount": "",
+        "unit": "",
+        "hoursPerDay": "8",
+        "earn": "1",
+        "per": "30",
+        "hoursPerWeek": "40",
+        "frequency": "biweekly",
+        "balance": "",
+        "cap": "",
+        "paychecks": "",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": 2080.0,
+        "yearlyHours": 69.333333,
+        "perPaycheck": 2.666667,
+        "paychecksPerYear": 26,
+        "paychecks": 0.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 0.0,
+        "balance": 0.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 8.666667,
+        "balanceDays": 0.0,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.hoursWorked",
+            "amount": 2080.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.earnedHours",
+            "amount": 69.333333,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 2.666667,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "1 hour per 40 worked, 32 hours a week, weekly, 26 paychecks at $18",
+      "input": {
+        "method": "hours",
+        "amount": "",
+        "unit": "",
+        "hoursPerDay": "8",
+        "earn": "1",
+        "per": "40",
+        "hoursPerWeek": "32",
+        "frequency": "weekly",
+        "balance": "8",
+        "cap": "",
+        "paychecks": "26",
+        "rate": "18"
+      },
+      "expected": {
+        "hoursWorkedPerYear": 1664.0,
+        "yearlyHours": 41.6,
+        "perPaycheck": 0.8,
+        "paychecksPerYear": 52,
+        "paychecks": 26.0,
+        "startBalance": 8.0,
+        "cap": 0.0,
+        "accrued": 20.8,
+        "balance": 28.8,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 5.2,
+        "balanceDays": 3.6,
+        "value": 518.4,
+        "yearlyValue": 748.8,
+        "trace": [
+          {
+            "id": "pto.hoursWorked",
+            "amount": 1664.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.earnedHours",
+            "amount": 41.6,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 0.8,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 20.8,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 28.8,
+            "source": null
+          },
+          {
+            "id": "pto.value",
+            "amount": 518.4,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "0.0385 hours per hour worked, 40 hours a week, semimonthly",
+      "input": {
+        "method": "hours",
+        "amount": "",
+        "unit": "",
+        "hoursPerDay": "8",
+        "earn": "0.0385",
+        "per": "1",
+        "hoursPerWeek": "40",
+        "frequency": "semimonthly",
+        "balance": "",
+        "cap": "",
+        "paychecks": "12",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": 2080.0,
+        "yearlyHours": 80.08,
+        "perPaycheck": 3.336667,
+        "paychecksPerYear": 24,
+        "paychecks": 12.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 40.04,
+        "balance": 40.04,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 10.01,
+        "balanceDays": 5.005,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.hoursWorked",
+            "amount": 2080.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.earnedHours",
+            "amount": 80.08,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 3.336667,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 40.04,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 40.04,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "1 per 30 worked with a 48-hour cap",
+      "input": {
+        "method": "hours",
+        "amount": "",
+        "unit": "",
+        "hoursPerDay": "8",
+        "earn": "1",
+        "per": "30",
+        "hoursPerWeek": "40",
+        "frequency": "biweekly",
+        "balance": "30",
+        "cap": "48",
+        "paychecks": "10",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": 2080.0,
+        "yearlyHours": 69.333333,
+        "perPaycheck": 2.666667,
+        "paychecksPerYear": 26,
+        "paychecks": 10.0,
+        "startBalance": 30.0,
+        "cap": 48.0,
+        "accrued": 18.0,
+        "balance": 48.0,
+        "capped": true,
+        "paychecksToCap": 7,
+        "yearlyDays": 8.666667,
+        "balanceDays": 6.0,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.hoursWorked",
+            "amount": 2080.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.earnedHours",
+            "amount": 69.333333,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 2.666667,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 18.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 48.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fractional paychecks count down",
+      "input": {
+        "method": "year",
+        "amount": "80",
+        "unit": "hours",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "biweekly",
+        "balance": "",
+        "cap": "",
+        "paychecks": "3.9",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 80.0,
+        "perPaycheck": 3.076923,
+        "paychecksPerYear": 26,
+        "paychecks": 3.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 9.230769,
+        "balance": 9.230769,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 10.0,
+        "balanceDays": 1.153846,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 80.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 3.076923,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 9.230769,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 9.230769,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Days with no workday length",
+      "input": {
+        "method": "year",
+        "amount": "15",
+        "unit": "days",
+        "hoursPerDay": "",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "biweekly",
+        "balance": "",
+        "cap": "",
+        "paychecks": "",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 0.0,
+        "perPaycheck": 0.0,
+        "paychecksPerYear": 26,
+        "paychecks": 0.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 0.0,
+        "balance": 0.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": null,
+        "balanceDays": null,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Per hour worked with nothing per",
+      "input": {
+        "method": "hours",
+        "amount": "",
+        "unit": "",
+        "hoursPerDay": "8",
+        "earn": "1",
+        "per": "",
+        "hoursPerWeek": "40",
+        "frequency": "biweekly",
+        "balance": "",
+        "cap": "",
+        "paychecks": "",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": 2080.0,
+        "yearlyHours": 0.0,
+        "perPaycheck": 0.0,
+        "paychecksPerYear": 26,
+        "paychecks": 0.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 0.0,
+        "balance": 0.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 0.0,
+        "balanceDays": 0.0,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.hoursWorked",
+            "amount": 2080.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.earnedHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unknown frequency counts as weekly",
+      "input": {
+        "method": "year",
+        "amount": "52",
+        "unit": "hours",
+        "hoursPerDay": "8",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "daily",
+        "balance": "",
+        "cap": "",
+        "paychecks": "",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 52.0,
+        "perPaycheck": 1.0,
+        "paychecksPerYear": 52,
+        "paychecks": 0.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 0.0,
+        "balance": 0.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": 6.5,
+        "balanceDays": 0.0,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 52.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 1.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nothing entered",
+      "input": {
+        "method": "year",
+        "amount": "",
+        "unit": "",
+        "hoursPerDay": "",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "",
+        "balance": "",
+        "cap": "",
+        "paychecks": "",
+        "rate": ""
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 0.0,
+        "perPaycheck": 0.0,
+        "paychecksPerYear": 52,
+        "paychecks": 0.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 0.0,
+        "balance": 0.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": null,
+        "balanceDays": null,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Negative and non-numeric entries count as zero",
+      "input": {
+        "method": "year",
+        "amount": "-5",
+        "unit": "days",
+        "hoursPerDay": "abc",
+        "earn": "",
+        "per": "",
+        "hoursPerWeek": "",
+        "frequency": "biweekly",
+        "balance": "-3",
+        "cap": "",
+        "paychecks": "x",
+        "rate": "-1"
+      },
+      "expected": {
+        "hoursWorkedPerYear": null,
+        "yearlyHours": 0.0,
+        "perPaycheck": 0.0,
+        "paychecksPerYear": 26,
+        "paychecks": 0.0,
+        "startBalance": 0.0,
+        "cap": 0.0,
+        "accrued": 0.0,
+        "balance": 0.0,
+        "capped": false,
+        "paychecksToCap": null,
+        "yearlyDays": null,
+        "balanceDays": null,
+        "value": 0.0,
+        "yearlyValue": 0.0,
+        "trace": [
+          {
+            "id": "pto.allowanceHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.perPaycheck",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "pto.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "pto.balance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -360,6 +360,18 @@ tax, income tax, the share of each payment to set aside and the quarterly paymen
 - Update each January with the new Form 1040-ES, Schedule SE, Pub 505, Form 8995 and revenue procedure; the 199A(i)
   $400 and $1,000 are inflation-adjusted after 2026.
 
+**PTO page (November 2026).** `/pto-calculator`. Keyword research (Ahrefs, US, November 11, 2026): "pto calculator"
+3.9K a month, "pto accrual calculator" 1.3K, "pto payout calculator" 500, "pto calculator hours to days" 300, "vacation
+accrual calculator" 250, "pto accrual calculator based on hours worked" 150, all difficulty 0-3. One page covers them:
+a yearly allowance in days or hours, or hours earned per hours worked; pay frequency; an optional balance, paychecks
+ahead, cap and hourly rate; results in hours and days, and the balance's value. Federal law requires no paid vacation
+(`federal.json`'s `paidLeave` cite, DOL Vacation Leave), so the policy is the reader's and the engine is arithmetic:
+PTO a year ÷ paychecks a year (`payPeriods`, Pub 15-T), never rounded; the cap stops the balance; dollar values to the
+cent. A payout's withholding quotes Publication 15 section 7 (`vacationPay`). `PtoCalculator` and its twin `pto.js`,
+checked against `data/test-vectors/pto.json` from `tools/test-vectors/pto.py`; no official worked example exists. Not
+modeled: time off taken, waiting periods, tenure tiers, rollover or use-it-or-lose-it rules, employer rounding, and
+any state or local leave or payout law.
+
 **Claude Code build order for Phase 1**
 
 1. Create the repo by copying SumTakeoff's skeleton: solution, Razor Pages site, CI workflow, export tool, Static Web Apps config, and a CLAUDE.md adapted for pay and tax.
