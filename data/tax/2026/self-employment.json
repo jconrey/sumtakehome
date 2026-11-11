@@ -1,0 +1,55 @@
+{
+  "_comment": "Return figures for self-employed people for 2026, used by the 1099 tax calculator on top of fica.json (self-employment tax) and income-tax.json (rate tables, standard deduction). UPDATE EVERY JANUARY from the new Form 1040-ES, Publication 505, Form 8995 and revenue procedure. Every object holding values names its publication in \"source\" (a key in sources.json) and where in it in \"cite\"; never type tax figures from memory. tools/test-vectors/contractor_tax.py keeps its own transcription to catch typos here.",
+  "taxYear": 2026,
+  "qbiDeduction": {
+    "source": "f8995",
+    "cite": "Line 5: Qualified business income component. Multiply line 4 by 20% (0.20). Line 11: Taxable income before qualified business income deduction. Line 14: Income limitation. Multiply line 13 by 20% (0.20). Line 15: Qualified business income deduction. Enter the smaller of line 10 or line 14.",
+    "rate": 0.2,
+    "incomeLimitRate": 0.2,
+    "includes": {
+      "source": "i8995",
+      "cite": "To figure the total amount of QBI, you must consider all items that are attributable to the trade or business. This includes, but isn't limited to, unreimbursed partnership expenses, business interest expense, deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans."
+    },
+    "threshold": {
+      "_comment": "Form 8995 is for taxable income before the deduction at or below this amount; above it, Form 8995-A's wage, property and service-business limits apply, which the calculator doesn't model.",
+      "source": "rp-25-32",
+      "cite": "Section 4.26, Qualified Business Income: for taxable years beginning in 2026, the threshold amounts under section 199A(e)(2)",
+      "single": 201750,
+      "married": 403500,
+      "headOfHousehold": 201750,
+      "marriedSeparately": 201775
+    },
+    "minimum": {
+      "source": "irc-199a",
+      "cite": "Section 199A(i): for an applicable taxpayer (aggregate qualified business income of at least $1,000 from all active qualified trades or businesses, in which the taxpayer materially participates within the meaning of section 469(h)), the deduction allowed under subsection (a) shall be equal to the greater of the deduction otherwise figured or $400. Rev. Proc. 2025-32 section 2.12: the $400 and $1,000 amounts will be adjusted for inflation for taxable years beginning after 2026.",
+      "deduction": 400,
+      "qualifiedIncome": 1000
+    }
+  },
+  "additionalMedicareTax": {
+    "_comment": "The rate is fica.json's medicare.additionalRate. Self-employment income is Schedule SE, Part I, line 6 (Form 8959, Part II).",
+    "source": "p505-2026",
+    "cite": "Chapter 2, Expected Taxes and Credits, Step 4: A 0.9% Additional Medicare Tax applies to your combined Medicare wages and self-employment income and/or your RRTA compensation that exceeds the amount listed in the following chart, based on your filing status.",
+    "threshold": {
+      "single": 200000,
+      "married": 250000,
+      "headOfHousehold": 200000,
+      "marriedSeparately": 125000
+    }
+  },
+  "estimatedTaxPayments": {
+    "source": "f1040es-2026",
+    "cite": "Payment Due Dates: You can pay all of your estimated tax by April 15, 2026, or in four equal amounts by the dates shown below. 1st payment April 15, 2026; 2nd payment June 15, 2026; 3rd payment Sept. 15, 2026; 4th payment Jan. 15, 2027. General Rule: you must pay estimated tax if you expect to owe at least $1,000 in tax and your withholding and refundable credits will be less than the smaller of 90% of the tax to be shown on your 2026 tax return or 100% of the tax shown on your 2025 tax return. Higher income taxpayers: if your AGI for 2025 was more than $150,000 ($75,000 if your filing status for 2026 is married filing separately), substitute 110% for 100%.",
+    "installments": 4,
+    "dueDates": ["2026-04-15", "2026-06-15", "2026-09-15", "2027-01-15"],
+    "currentYearShare": 0.9,
+    "priorYearShare": 1.0,
+    "higherIncomePriorYearShare": 1.1,
+    "higherIncomeAgi": {
+      "single": 150000,
+      "married": 150000,
+      "headOfHousehold": 150000,
+      "marriedSeparately": 75000
+    }
+  }
+}

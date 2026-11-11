@@ -34,6 +34,20 @@ export function annualTableTax(data, status, adjusted, step2Checked = false) {
   return tentative + rate * (adjusted - atLeast);
 }
 
+/**
+ * Self-employment tax on a year's net profit, before any rounding: net earnings (net profit × the share subject to the
+ * tax) and its Social Security part (up to the wage base) and Medicare part, both zero when net earnings are under the
+ * minimum (Schedule SE line 4c). Shared with the 1099 tax calculator. Mirror of SelfEmploymentTax.Figure.
+ */
+export function selfEmploymentFigures(netProfit, data) {
+  const se = data.selfEmployment;
+  const netEarnings = Math.max(0, netProfit) * se.netEarningsFactor;
+  const owes = netEarnings >= se.minimumNetEarnings.amount;
+  const socialSecurity = owes ? Math.min(netEarnings, data.socialSecurity.wageBase) * se.socialSecurityRate : 0;
+  const medicare = owes ? netEarnings * se.medicareRate : 0;
+  return { netEarnings, owes, socialSecurity, medicare, total: socialSecurity + medicare };
+}
+
 /** One step of "Show the math": id (labels live in TraceLabels.json), amount, and its source key or null. */
 const step = (id, amount, source = null) => ({ id, amount, source });
 
@@ -190,8 +204,8 @@ export function computePaycheck(input, data) {
   }
 
   const se = data.selfEmployment;
-  const seBase = annual * se.netEarningsFactor;
-  const seAnnual = Math.min(seBase, data.socialSecurity.wageBase) * se.socialSecurityRate + seBase * se.medicareRate;
+  const figures = selfEmploymentFigures(annual, data);
+  const seAnnual = figures.total;
   const taxable = Math.max(0, annual - seAnnual * se.deductibleShare - data.withholding.standard.line1g[status]);
   const selfEmploymentTax = roundHalfUp(seAnnual / periods, 2);
   const incomeTaxEstimate = roundHalfUp(annualTableTax(data, status, taxable) / periods, 2);
@@ -199,9 +213,9 @@ export function computePaycheck(input, data) {
   const takeHome = roundHalfUp(pay - setAside, 2);
   trace.push(
     step('se.annualNet', annual, 'tc554'),
-    step('se.base', seBase, 'tc554'),
-    step('se.socialSecurity', Math.min(seBase, data.socialSecurity.wageBase) * se.socialSecurityRate, 'tc554'),
-    step('se.medicare', seBase * se.medicareRate, 'tc554'),
+    step('se.base', figures.netEarnings, 'tc554'),
+    step('se.socialSecurity', figures.socialSecurity, 'tc554'),
+    step('se.medicare', figures.medicare, 'tc554'),
     step('se.annual', seAnnual, 'tc554'),
     step('se.perPeriod', selfEmploymentTax, 'tc554'),
     step('income.deductibleHalf', seAnnual * se.deductibleShare, 'tc554'),

@@ -18,7 +18,8 @@ yearly Social Security and Medicare wages with the wage base and the Additional 
 pay minus the deductions and the taxes. No year-to-date: notes flag yearly pay
 over the Social Security wage base ($184,500) or the Additional Medicare threshold ($200,000).
 1099 (contractor): nothing withheld. Self-employment tax on 92.35% of yearly net (12.4% up to the wage base, 2.9%
-on all; IRS Topic 554), plus an income tax estimate on yearly net minus half the SE tax, through the same 2026
+on all; IRS Topic 554), none when 92.35% of yearly net is under $400 (Schedule SE (2026) line 4c: "If less than
+$400, stop; you don't owe self-employment tax."), plus an income tax estimate on yearly net minus half the SE tax, through the same 2026
 schedules; per pay period and rounded to the cent. No QBI deduction, no Additional Medicare. W-4 entries and
 payroll deductions don't apply.
 
@@ -88,6 +89,7 @@ PRETAX_EXEMPT = {"k401": (True, False), "hsa": (True, True), "section125": (True
 SS_RATE, SS_BASE = F("0.062"), 184500
 MEDICARE_RATE, ADDITIONAL_THRESHOLD = F("0.0145"), 200000
 SE_FACTOR, SE_SS, SE_MEDICARE = F("0.9235"), F("0.124"), F("0.029")
+SE_MINIMUM = 400  # Schedule SE (2026) line 4c
 
 # Pub 15-T 2026 weekly wage-bracket rows containing these wages (Forms W-4 2020 or later), standard withholding.
 IRS_WEEKLY = {
@@ -227,14 +229,17 @@ def expected(case):
                    centsPerDollar=None if pay == 0 else int(half_up(total / pay * 100)))
     else:
         base = annual * SE_FACTOR
-        se_annual = min(base, F(SS_BASE)) * SE_SS + base * SE_MEDICARE
+        owes = base >= SE_MINIMUM
+        se_ss = min(base, F(SS_BASE)) * SE_SS if owes else F(0)
+        se_med = base * SE_MEDICARE if owes else F(0)
+        se_annual = se_ss + se_med
         adjusted = max(F(0), annual - se_annual / 2 - LINE_1G[status])
         se = half_up(se_annual / periods, 2)
         income = half_up(annual_table_tax(status, adjusted) / periods, 2)
         aside = se + income + (state_tax or 0)
         trace += [step("se.annualNet", annual, "tc554"), step("se.base", base, "tc554"),
-                  step("se.socialSecurity", min(base, F(SS_BASE)) * SE_SS, "tc554"),
-                  step("se.medicare", base * SE_MEDICARE, "tc554"), step("se.annual", se_annual, "tc554"),
+                  step("se.socialSecurity", se_ss, "tc554"),
+                  step("se.medicare", se_med, "tc554"), step("se.annual", se_annual, "tc554"),
                   step("se.perPeriod", se, "tc554"),
                   step("income.deductibleHalf", se_annual / 2, "tc554"),
                   step("income.line1g", LINE_1G[status], "p15t"),
@@ -292,6 +297,7 @@ CASES = [
     ("1099 $300 weekly single (no income tax)", case("1099", "300")),
     ("1099 $5,000 weekly single (SE Social Security capped)", case("1099", "5000")),
     ("1099 zero pay", case("1099", "0")),
+    ("1099 $8 weekly single (under $400 of net earnings: no self-employment tax)", case("1099", "8")),
     # Form W-4 Step 2 box checked (multiple jobs or spouse works).
     ("W-2 $1,000 weekly single, Step 2 checked", case("w2", "1000", step2=True)),
     ("W-2 $700 weekly married, Step 2 checked", case("w2", "700", status="married", step2=True)),

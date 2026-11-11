@@ -1,0 +1,151 @@
+{
+  "_comment": "What the 1099 tax calculator page says, written by hand for a few results from contractor-tax.json (tax year 2026). Checked against ContractorTaxText.cs (xUnit) and contractor-tax-text.js (Node) so live results read the same as the server render. Each case names a contractor-tax.json case for its input.",
+  "cases": [
+    {
+      "case": "single, $60,000 of 1099 income, $5,000 of expenses",
+      "answer": "Expect about $10,884.63 in federal tax for 2026 ($7,771.25 self-employment tax and $3,113.38 income tax). Set aside 18.1% of each 1099 payment.",
+      "lines": [
+        ["1099 income", "$60,000.00"],
+        ["Business expenses", "−$5,000.00"],
+        ["Net profit", "$55,000.00"],
+        ["Self-employment tax", "$7,771.25"],
+        ["Federal income tax", "$3,113.38"],
+        ["Total federal tax", "$10,884.63"],
+        ["Each quarterly payment", "$2,721.16"],
+        ["Left after federal tax", "$44,115.37"]
+      ],
+      "schedule": [
+        ["April 15, 2026", "$2,721.16"],
+        ["June 15, 2026", "$2,721.16"],
+        ["September 15, 2026", "$2,721.16"],
+        ["January 15, 2027", "$2,721.16"]
+      ],
+      "notes": [
+        "Federal tax on this income only: no W-2 wages or other income, the standard deduction and no credits. State and local income taxes aren't included.",
+        "To avoid an underpayment penalty, pay at least the smaller of $9,796.17 (90% of this year's tax) or 100% of last year's tax (110% if last year's AGI was over $150,000).",
+        "Includes a $7,002.87 qualified business income deduction, which assumes your 1099 work is a business you actively run."
+      ]
+    },
+    {
+      "case": "single, $250,000 (over the QBI threshold; Additional Medicare Tax)",
+      "answer": "Expect about $76,423.52 in federal tax for 2026 ($29,573.38 self-employment tax, $46,572.26 income tax and $277.88 Additional Medicare Tax). Set aside 30.6% of each 1099 payment.",
+      "lines": [
+        ["1099 income", "$250,000.00"],
+        ["Net profit", "$250,000.00"],
+        ["Self-employment tax", "$29,573.38"],
+        ["Federal income tax", "$46,572.26"],
+        ["Additional Medicare Tax", "$277.88"],
+        ["Total federal tax", "$76,423.52"],
+        ["Each quarterly payment", "$19,105.88"],
+        ["Left after federal tax", "$173,576.48"]
+      ],
+      "schedule": [
+        ["April 15, 2026", "$19,105.88"],
+        ["June 15, 2026", "$19,105.88"],
+        ["September 15, 2026", "$19,105.88"],
+        ["January 15, 2027", "$19,105.88"]
+      ],
+      "notes": [
+        "Federal tax on this income only: no W-2 wages or other income, the standard deduction and no credits. State and local income taxes aren't included.",
+        "To avoid an underpayment penalty, pay at least the smaller of $68,781.17 (90% of this year's tax) or 100% of last year's tax (110% if last year's AGI was over $150,000).",
+        "Above $201,750 of taxable income, the qualified business income deduction depends on your type of business, wages you pay and property (Form 8995-A), so it isn't included. Your tax may be lower.",
+        "The Social Security part of self-employment tax stops at $184,500 of net earnings; this includes that. W-2 wages count toward the same limit."
+      ]
+    },
+    {
+      "case": "married filing separately, $150,000 (Additional Medicare Tax over $125,000)",
+      "answer": "Expect about $37,729.36 in federal tax for 2026 ($21,194.33 self-employment tax, $16,413.30 income tax and $121.73 Additional Medicare Tax). Set aside 25.2% of each 1099 payment.",
+      "lines": [
+        ["1099 income", "$150,000.00"],
+        ["Net profit", "$150,000.00"],
+        ["Self-employment tax", "$21,194.33"],
+        ["Federal income tax", "$16,413.30"],
+        ["Additional Medicare Tax", "$121.73"],
+        ["Total federal tax", "$37,729.36"],
+        ["Each quarterly payment", "$9,432.34"],
+        ["Left after federal tax", "$112,270.64"]
+      ],
+      "schedule": [
+        ["April 15, 2026", "$9,432.34"],
+        ["June 15, 2026", "$9,432.34"],
+        ["September 15, 2026", "$9,432.34"],
+        ["January 15, 2027", "$9,432.34"]
+      ],
+      "notes": [
+        "Federal tax on this income only: no W-2 wages or other income, the standard deduction and no credits. State and local income taxes aren't included.",
+        "To avoid an underpayment penalty, pay at least the smaller of $33,956.42 (90% of this year's tax) or 100% of last year's tax (110% if last year's AGI was over $75,000).",
+        "Includes a $24,660.57 qualified business income deduction, which assumes your 1099 work is a business you actively run."
+      ]
+    },
+    {
+      "case": "single, $6,000 (under $1,000 of tax: no estimated payments required)",
+      "answer": "Expect about $847.77 in federal tax for 2026 ($847.77 self-employment tax and $0.00 income tax). Set aside 14.1% of each 1099 payment.",
+      "lines": [
+        ["1099 income", "$6,000.00"],
+        ["Net profit", "$6,000.00"],
+        ["Self-employment tax", "$847.77"],
+        ["Federal income tax", "$0.00"],
+        ["Total federal tax", "$847.77"],
+        ["Each quarterly payment", "$211.94"],
+        ["Left after federal tax", "$5,152.23"]
+      ],
+      "schedule": [],
+      "notes": [
+        "Federal tax on this income only: no W-2 wages or other income, the standard deduction and no credits. State and local income taxes aren't included.",
+        "With less than $1,000 of tax for the year, you generally don't have to make estimated payments; you can pay it with your return."
+      ]
+    },
+    {
+      "case": "single, $430 (net earnings under $400: no self-employment tax)",
+      "answer": "There's no federal tax on $430.00 of profit for 2026: it's too little for self-employment tax, and under the standard deduction.",
+      "lines": [
+        ["1099 income", "$430.00"],
+        ["Net profit", "$430.00"],
+        ["Self-employment tax", "$0.00"],
+        ["Federal income tax", "$0.00"],
+        ["Total federal tax", "$0.00"],
+        ["Each quarterly payment", "$0.00"],
+        ["Left after federal tax", "$430.00"]
+      ],
+      "schedule": [],
+      "notes": [
+        "Federal tax on this income only: no W-2 wages or other income, the standard deduction and no credits. State and local income taxes aren't included."
+      ]
+    },
+    {
+      "case": "expenses more than income",
+      "answer": "Your expenses are at least your 1099 income, so there's no profit to tax for 2026.",
+      "lines": [
+        ["1099 income", "$20,000.00"],
+        ["Business expenses", "−$25,000.00"],
+        ["Net profit", "$0.00"],
+        ["Self-employment tax", "$0.00"],
+        ["Federal income tax", "$0.00"],
+        ["Total federal tax", "$0.00"],
+        ["Each quarterly payment", "$0.00"],
+        ["Left after federal tax", "$0.00"]
+      ],
+      "schedule": [],
+      "notes": [
+        "Federal tax on this income only: no W-2 wages or other income, the standard deduction and no credits. State and local income taxes aren't included."
+      ]
+    },
+    {
+      "case": "zero income",
+      "answer": "Enter your 1099 income to see the tax to set aside.",
+      "lines": [
+        ["1099 income", "$0.00"],
+        ["Net profit", "$0.00"],
+        ["Self-employment tax", "$0.00"],
+        ["Federal income tax", "$0.00"],
+        ["Total federal tax", "$0.00"],
+        ["Each quarterly payment", "$0.00"],
+        ["Left after federal tax", "$0.00"]
+      ],
+      "schedule": [],
+      "notes": [
+        "Federal tax on this income only: no W-2 wages or other income, the standard deduction and no credits. State and local income taxes aren't included."
+      ]
+    }
+  ]
+}

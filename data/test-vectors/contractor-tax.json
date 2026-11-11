@@ -1,0 +1,2565 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "single, $60,000 of 1099 income, $5,000 of expenses",
+      "input": {
+        "status": "single",
+        "income": "60000",
+        "expenses": "5000"
+      },
+      "expected": {
+        "status": "single",
+        "income": 60000.0,
+        "expenses": 5000.0,
+        "netProfit": 55000.0,
+        "netEarnings": 50792.5,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 6298.27,
+        "seMedicare": 1472.9825,
+        "selfEmploymentTax": 7771.25,
+        "seDeduction": 3885.63,
+        "agi": 51114.37,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 35014.37,
+        "qbi": 51114.37,
+        "qbiEstimated": true,
+        "qbiDeduction": 7002.87,
+        "taxableIncome": 28011.5,
+        "incomeTax": 3113.38,
+        "marginalRate": 0.12,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 10884.63,
+        "quarterly": 2721.16,
+        "currentYearSafeHarbor": 9796.17,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 18.14105,
+        "leftAfterTax": 44115.37,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 60000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 5000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 55000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 50792.5,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 6298.27,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 1472.9825,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 7771.25,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 3885.63,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 51114.37,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 35014.37,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 51114.37,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 7002.87,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 28011.5,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 3113.38,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 10884.63,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 2721.16,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "married filing jointly, $80,000, no expenses",
+      "input": {
+        "status": "married",
+        "income": "80000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "married",
+        "income": 80000.0,
+        "expenses": 0.0,
+        "netProfit": 80000.0,
+        "netEarnings": 73880.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 9161.12,
+        "seMedicare": 2142.52,
+        "selfEmploymentTax": 11303.64,
+        "seDeduction": 5651.82,
+        "agi": 74348.18,
+        "standardDeduction": 32200.0,
+        "taxableBeforeQbi": 42148.18,
+        "qbi": 74348.18,
+        "qbiEstimated": true,
+        "qbiDeduction": 8429.64,
+        "taxableIncome": 33718.54,
+        "incomeTax": 3550.22,
+        "marginalRate": 0.12,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 14853.86,
+        "quarterly": 3713.47,
+        "currentYearSafeHarbor": 13368.47,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 18.567325,
+        "leftAfterTax": 65146.14,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 80000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 80000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 73880.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 9161.12,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 2142.52,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 11303.64,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 5651.82,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 74348.18,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 32200.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 42148.18,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 74348.18,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 8429.64,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 33718.54,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 3550.22,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 14853.86,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 3713.47,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "head of household, $45,000, $3,000 of expenses",
+      "input": {
+        "status": "headOfHousehold",
+        "income": "45000",
+        "expenses": "3000"
+      },
+      "expected": {
+        "status": "headOfHousehold",
+        "income": 45000.0,
+        "expenses": 3000.0,
+        "netProfit": 42000.0,
+        "netEarnings": 38787.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 4809.588,
+        "seMedicare": 1124.823,
+        "selfEmploymentTax": 5934.41,
+        "seDeduction": 2967.21,
+        "agi": 39032.79,
+        "standardDeduction": 24150.0,
+        "taxableBeforeQbi": 14882.79,
+        "qbi": 39032.79,
+        "qbiEstimated": true,
+        "qbiDeduction": 2976.56,
+        "taxableIncome": 11906.23,
+        "incomeTax": 1190.62,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 7125.03,
+        "quarterly": 1781.26,
+        "currentYearSafeHarbor": 6412.53,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 15.8334,
+        "leftAfterTax": 34874.97,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 45000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 3000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 42000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 38787.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 4809.588,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 1124.823,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 5934.41,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 2967.21,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 39032.79,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 24150.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 14882.79,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 39032.79,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 2976.56,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 11906.23,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 1190.62,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 7125.03,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 1781.26,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "married filing separately, $120,000, $10,000 of expenses",
+      "input": {
+        "status": "marriedSeparately",
+        "income": "120000",
+        "expenses": "10000"
+      },
+      "expected": {
+        "status": "marriedSeparately",
+        "income": 120000.0,
+        "expenses": 10000.0,
+        "netProfit": 110000.0,
+        "netEarnings": 101585.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 12596.54,
+        "seMedicare": 2945.965,
+        "selfEmploymentTax": 15542.51,
+        "seDeduction": 7771.26,
+        "agi": 102228.74,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 86128.74,
+        "qbi": 102228.74,
+        "qbiEstimated": true,
+        "qbiDeduction": 17225.75,
+        "taxableIncome": 68902.99,
+        "incomeTax": 9870.66,
+        "marginalRate": 0.22,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 25413.17,
+        "quarterly": 6353.29,
+        "currentYearSafeHarbor": 22871.85,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 21.177642,
+        "leftAfterTax": 84586.83,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 120000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 10000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 110000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 101585.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 12596.54,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 2945.965,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 15542.51,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 7771.26,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 102228.74,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 86128.74,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 102228.74,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 17225.75,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 68902.99,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 9870.66,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 25413.17,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 6353.29,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $35,000.50, $1,234.56 of expenses (cents)",
+      "input": {
+        "status": "single",
+        "income": "35000.50",
+        "expenses": "1234.56"
+      },
+      "expected": {
+        "status": "single",
+        "income": 35000.5,
+        "expenses": 1234.56,
+        "netProfit": 33765.94,
+        "netEarnings": 31182.84559,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 3866.672853,
+        "seMedicare": 904.302522,
+        "selfEmploymentTax": 4770.98,
+        "seDeduction": 2385.49,
+        "agi": 31380.45,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 15280.45,
+        "qbi": 31380.45,
+        "qbiEstimated": true,
+        "qbiDeduction": 3056.09,
+        "taxableIncome": 12224.36,
+        "incomeTax": 1222.44,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 5993.42,
+        "quarterly": 1498.36,
+        "currentYearSafeHarbor": 5394.08,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 17.123813,
+        "leftAfterTax": 27772.52,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 35000.5,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 1234.56,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 33765.94,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 31182.84559,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 3866.672853,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 904.302522,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 4770.98,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 2385.49,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 31380.45,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 15280.45,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 31380.45,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 3056.09,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 12224.36,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 1222.44,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 5993.42,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 1498.36,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $430 (net earnings under $400: no self-employment tax)",
+      "input": {
+        "status": "single",
+        "income": "430",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "single",
+        "income": 430.0,
+        "expenses": 0.0,
+        "netProfit": 430.0,
+        "netEarnings": 397.105,
+        "owesSelfEmploymentTax": false,
+        "seSocialSecurity": 0.0,
+        "seMedicare": 0.0,
+        "selfEmploymentTax": 0.0,
+        "seDeduction": 0.0,
+        "agi": 430.0,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 430.0,
+        "qbiEstimated": true,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 0.0,
+        "quarterly": 0.0,
+        "currentYearSafeHarbor": 0.0,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": 0.0,
+        "leftAfterTax": 430.0,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 430.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 430.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 397.105,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 0.0,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 430.0,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 430.0,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 0.0,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $434 (net earnings just over $400)",
+      "input": {
+        "status": "single",
+        "income": "434",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "single",
+        "income": 434.0,
+        "expenses": 0.0,
+        "netProfit": 434.0,
+        "netEarnings": 400.799,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 49.699076,
+        "seMedicare": 11.623171,
+        "selfEmploymentTax": 61.32,
+        "seDeduction": 30.66,
+        "agi": 403.34,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 403.34,
+        "qbiEstimated": true,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 61.32,
+        "quarterly": 15.33,
+        "currentYearSafeHarbor": 55.19,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": 14.129032,
+        "leftAfterTax": 372.68,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 434.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 434.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 400.799,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 49.699076,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 11.623171,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 61.32,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 30.66,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 403.34,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 403.34,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 61.32,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 15.33,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $1,000 less $100 of expenses (QBI under $1,000: no minimum deduction)",
+      "input": {
+        "status": "single",
+        "income": "1000",
+        "expenses": "100"
+      },
+      "expected": {
+        "status": "single",
+        "income": 1000.0,
+        "expenses": 100.0,
+        "netProfit": 900.0,
+        "netEarnings": 831.15,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 103.0626,
+        "seMedicare": 24.10335,
+        "selfEmploymentTax": 127.17,
+        "seDeduction": 63.59,
+        "agi": 836.41,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 836.41,
+        "qbiEstimated": true,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 127.17,
+        "quarterly": 31.79,
+        "currentYearSafeHarbor": 114.45,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": 12.717,
+        "leftAfterTax": 772.83,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 100.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 900.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 831.15,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 103.0626,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 24.10335,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 127.17,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 63.59,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 836.41,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 836.41,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 127.17,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 31.79,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $3,000 (QBI minimum deduction of $400)",
+      "input": {
+        "status": "single",
+        "income": "3000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "single",
+        "income": 3000.0,
+        "expenses": 0.0,
+        "netProfit": 3000.0,
+        "netEarnings": 2770.5,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 343.542,
+        "seMedicare": 80.3445,
+        "selfEmploymentTax": 423.89,
+        "seDeduction": 211.95,
+        "agi": 2788.05,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 2788.05,
+        "qbiEstimated": true,
+        "qbiDeduction": 400.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 423.89,
+        "quarterly": 105.97,
+        "currentYearSafeHarbor": 381.5,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": 14.129667,
+        "leftAfterTax": 2576.11,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 3000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 3000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 2770.5,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 343.542,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 80.3445,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 423.89,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 211.95,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 2788.05,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 2788.05,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 400.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 423.89,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 105.97,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $230,000 (Social Security part capped; QBI just under the threshold)",
+      "input": {
+        "status": "single",
+        "income": "230000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "single",
+        "income": 230000.0,
+        "expenses": 0.0,
+        "netProfit": 230000.0,
+        "netEarnings": 212405.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 22878.0,
+        "seMedicare": 6159.745,
+        "selfEmploymentTax": 29037.75,
+        "seDeduction": 14518.88,
+        "agi": 215481.12,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 199381.12,
+        "qbi": 215481.12,
+        "qbiEstimated": true,
+        "qbiDeduction": 39876.22,
+        "taxableIncome": 159504.9,
+        "incomeTax": 30879.18,
+        "marginalRate": 0.24,
+        "additionalMedicareTax": 111.65,
+        "totalTax": 60028.58,
+        "quarterly": 15007.15,
+        "currentYearSafeHarbor": 54025.72,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 26.099383,
+        "leftAfterTax": 169971.42,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 230000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 230000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 212405.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 22878.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 6159.745,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 29037.75,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 14518.88,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 215481.12,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 199381.12,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 215481.12,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 39876.22,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 159504.9,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 30879.18,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 111.65,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 60028.58,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 15007.15,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $250,000 (over the QBI threshold; Additional Medicare Tax)",
+      "input": {
+        "status": "single",
+        "income": "250000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "single",
+        "income": 250000.0,
+        "expenses": 0.0,
+        "netProfit": 250000.0,
+        "netEarnings": 230875.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 22878.0,
+        "seMedicare": 6695.375,
+        "selfEmploymentTax": 29573.38,
+        "seDeduction": 14786.69,
+        "agi": 235213.31,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 219113.31,
+        "qbi": 235213.31,
+        "qbiEstimated": false,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 219113.31,
+        "incomeTax": 46572.26,
+        "marginalRate": 0.32,
+        "additionalMedicareTax": 277.88,
+        "totalTax": 76423.52,
+        "quarterly": 19105.88,
+        "currentYearSafeHarbor": 68781.17,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 30.569408,
+        "leftAfterTax": 173576.48,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 250000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 250000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 230875.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 22878.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 6695.375,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 29573.38,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 14786.69,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 235213.31,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 219113.31,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 235213.31,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 219113.31,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 46572.26,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 277.88,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 76423.52,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 19105.88,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "married filing jointly, $300,000 (Additional Medicare Tax over $250,000)",
+      "input": {
+        "status": "married",
+        "income": "300000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "married",
+        "income": 300000.0,
+        "expenses": 0.0,
+        "netProfit": 300000.0,
+        "netEarnings": 277050.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 22878.0,
+        "seMedicare": 8034.45,
+        "selfEmploymentTax": 30912.45,
+        "seDeduction": 15456.23,
+        "agi": 284543.77,
+        "standardDeduction": 32200.0,
+        "taxableBeforeQbi": 252343.77,
+        "qbi": 284543.77,
+        "qbiEstimated": true,
+        "qbiDeduction": 50468.75,
+        "taxableIncome": 201875.02,
+        "incomeTax": 33836.5,
+        "marginalRate": 0.22,
+        "additionalMedicareTax": 243.45,
+        "totalTax": 64992.4,
+        "quarterly": 16248.1,
+        "currentYearSafeHarbor": 58493.16,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 21.664133,
+        "leftAfterTax": 235007.6,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 300000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 300000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 277050.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 22878.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 8034.45,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 30912.45,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 15456.23,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 284543.77,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 32200.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 252343.77,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 284543.77,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 50468.75,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 201875.02,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 33836.5,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 243.45,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 64992.4,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 16248.1,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "married filing separately, $150,000 (Additional Medicare Tax over $125,000)",
+      "input": {
+        "status": "marriedSeparately",
+        "income": "150000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "marriedSeparately",
+        "income": 150000.0,
+        "expenses": 0.0,
+        "netProfit": 150000.0,
+        "netEarnings": 138525.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 17177.1,
+        "seMedicare": 4017.225,
+        "selfEmploymentTax": 21194.33,
+        "seDeduction": 10597.17,
+        "agi": 139402.83,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 123302.83,
+        "qbi": 139402.83,
+        "qbiEstimated": true,
+        "qbiDeduction": 24660.57,
+        "taxableIncome": 98642.26,
+        "incomeTax": 16413.3,
+        "marginalRate": 0.22,
+        "additionalMedicareTax": 121.73,
+        "totalTax": 37729.36,
+        "quarterly": 9432.34,
+        "currentYearSafeHarbor": 33956.42,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 25.152907,
+        "leftAfterTax": 112270.64,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 150000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 150000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 138525.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 17177.1,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 4017.225,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 21194.33,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 10597.17,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 139402.83,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 123302.83,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 139402.83,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 24660.57,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 98642.26,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 16413.3,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 121.73,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 37729.36,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 9432.34,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "head of household, $1,000,000 (37% bracket)",
+      "input": {
+        "status": "headOfHousehold",
+        "income": "1000000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "headOfHousehold",
+        "income": 1000000.0,
+        "expenses": 0.0,
+        "netProfit": 1000000.0,
+        "netEarnings": 923500.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 22878.0,
+        "seMedicare": 26781.5,
+        "selfEmploymentTax": 49659.5,
+        "seDeduction": 24829.75,
+        "agi": 975170.25,
+        "standardDeduction": 24150.0,
+        "taxableBeforeQbi": 951020.25,
+        "qbi": 975170.25,
+        "qbiEstimated": false,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 951020.25,
+        "incomeTax": 306026.49,
+        "marginalRate": 0.37,
+        "additionalMedicareTax": 6511.5,
+        "totalTax": 362197.49,
+        "quarterly": 90549.37,
+        "currentYearSafeHarbor": 325977.74,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 36.219749,
+        "leftAfterTax": 637802.51,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 1000000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 1000000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 923500.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 22878.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 26781.5,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 49659.5,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 24829.75,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 975170.25,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 24150.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 951020.25,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 975170.25,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 951020.25,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 306026.49,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 6511.5,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 362197.49,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 90549.37,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "single, $6,000 (under $1,000 of tax: no estimated payments required)",
+      "input": {
+        "status": "single",
+        "income": "6000",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "single",
+        "income": 6000.0,
+        "expenses": 0.0,
+        "netProfit": 6000.0,
+        "netEarnings": 5541.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 687.084,
+        "seMedicare": 160.689,
+        "selfEmploymentTax": 847.77,
+        "seDeduction": 423.89,
+        "agi": 5576.11,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 5576.11,
+        "qbiEstimated": true,
+        "qbiDeduction": 400.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 847.77,
+        "quarterly": 211.94,
+        "currentYearSafeHarbor": 762.99,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": 14.1295,
+        "leftAfterTax": 5152.23,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 6000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 6000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 5541.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 687.084,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 160.689,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 847.77,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 423.89,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 5576.11,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 5576.11,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 400.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 847.77,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 211.94,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "expenses more than income",
+      "input": {
+        "status": "single",
+        "income": "20000",
+        "expenses": "25000"
+      },
+      "expected": {
+        "status": "single",
+        "income": 20000.0,
+        "expenses": 25000.0,
+        "netProfit": 0.0,
+        "netEarnings": 0.0,
+        "owesSelfEmploymentTax": false,
+        "seSocialSecurity": 0.0,
+        "seMedicare": 0.0,
+        "selfEmploymentTax": 0.0,
+        "seDeduction": 0.0,
+        "agi": 0.0,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 0.0,
+        "qbiEstimated": true,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 0.0,
+        "quarterly": 0.0,
+        "currentYearSafeHarbor": 0.0,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": 0.0,
+        "leftAfterTax": 0.0,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 20000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 25000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 0.0,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 0.0,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 0.0,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero income",
+      "input": {
+        "status": "single",
+        "income": "0",
+        "expenses": "0"
+      },
+      "expected": {
+        "status": "single",
+        "income": 0.0,
+        "expenses": 0.0,
+        "netProfit": 0.0,
+        "netEarnings": 0.0,
+        "owesSelfEmploymentTax": false,
+        "seSocialSecurity": 0.0,
+        "seMedicare": 0.0,
+        "selfEmploymentTax": 0.0,
+        "seDeduction": 0.0,
+        "agi": 0.0,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 0.0,
+        "qbiEstimated": true,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 0.0,
+        "quarterly": 0.0,
+        "currentYearSafeHarbor": 0.0,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": null,
+        "leftAfterTax": 0.0,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 0.0,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 0.0,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 0.0,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blank and negative entries",
+      "input": {
+        "status": "married",
+        "income": "",
+        "expenses": "-500"
+      },
+      "expected": {
+        "status": "married",
+        "income": 0.0,
+        "expenses": 0.0,
+        "netProfit": 0.0,
+        "netEarnings": 0.0,
+        "owesSelfEmploymentTax": false,
+        "seSocialSecurity": 0.0,
+        "seMedicare": 0.0,
+        "selfEmploymentTax": 0.0,
+        "seDeduction": 0.0,
+        "agi": 0.0,
+        "standardDeduction": 32200.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 0.0,
+        "qbiEstimated": true,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 0.0,
+        "quarterly": 0.0,
+        "currentYearSafeHarbor": 0.0,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": null,
+        "leftAfterTax": 0.0,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 0.0,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 32200.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 0.0,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 0.0,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "non-numeric income, unknown status counts as single",
+      "input": {
+        "status": "widow",
+        "income": "abc",
+        "expenses": "10"
+      },
+      "expected": {
+        "status": "single",
+        "income": 0.0,
+        "expenses": 10.0,
+        "netProfit": 0.0,
+        "netEarnings": 0.0,
+        "owesSelfEmploymentTax": false,
+        "seSocialSecurity": 0.0,
+        "seMedicare": 0.0,
+        "selfEmploymentTax": 0.0,
+        "seDeduction": 0.0,
+        "agi": 0.0,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 0.0,
+        "qbi": 0.0,
+        "qbiEstimated": true,
+        "qbiDeduction": 0.0,
+        "taxableIncome": 0.0,
+        "incomeTax": 0.0,
+        "marginalRate": 0.1,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 0.0,
+        "quarterly": 0.0,
+        "currentYearSafeHarbor": 0.0,
+        "estimatedPaymentsRequired": false,
+        "setAsidePercent": null,
+        "leftAfterTax": 0.0,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 0.0,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 0.0,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 0.0,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 0.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 0.0,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown status counts as single",
+      "input": {
+        "status": "widow",
+        "income": "52000",
+        "expenses": "2000"
+      },
+      "expected": {
+        "status": "single",
+        "income": 52000.0,
+        "expenses": 2000.0,
+        "netProfit": 50000.0,
+        "netEarnings": 46175.0,
+        "owesSelfEmploymentTax": true,
+        "seSocialSecurity": 5725.7,
+        "seMedicare": 1339.075,
+        "selfEmploymentTax": 7064.78,
+        "seDeduction": 3532.39,
+        "agi": 46467.61,
+        "standardDeduction": 16100.0,
+        "taxableBeforeQbi": 30367.61,
+        "qbi": 46467.61,
+        "qbiEstimated": true,
+        "qbiDeduction": 6073.52,
+        "taxableIncome": 24294.09,
+        "incomeTax": 2667.29,
+        "marginalRate": 0.12,
+        "additionalMedicareTax": 0.0,
+        "totalTax": 9732.07,
+        "quarterly": 2433.02,
+        "currentYearSafeHarbor": 8758.86,
+        "estimatedPaymentsRequired": true,
+        "setAsidePercent": 18.715519,
+        "leftAfterTax": 40267.93,
+        "trace": [
+          {
+            "id": "c1099.income",
+            "amount": 52000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.expenses",
+            "amount": 2000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netProfit",
+            "amount": 50000.0,
+            "source": null
+          },
+          {
+            "id": "c1099.netEarnings",
+            "amount": 46175.0,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seSocialSecurity",
+            "amount": 5725.7,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seMedicare",
+            "amount": 1339.075,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.seTax",
+            "amount": 7064.78,
+            "source": "sch-se-2026"
+          },
+          {
+            "id": "c1099.seDeduction",
+            "amount": 3532.39,
+            "source": "tc554"
+          },
+          {
+            "id": "c1099.agi",
+            "amount": 46467.61,
+            "source": null
+          },
+          {
+            "id": "c1099.standardDeduction",
+            "amount": 16100.0,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.taxableBeforeQbi",
+            "amount": 30367.61,
+            "source": null
+          },
+          {
+            "id": "c1099.qbi",
+            "amount": 46467.61,
+            "source": "i8995"
+          },
+          {
+            "id": "c1099.qbiDeduction",
+            "amount": 6073.52,
+            "source": "f8995"
+          },
+          {
+            "id": "c1099.taxableIncome",
+            "amount": 24294.09,
+            "source": null
+          },
+          {
+            "id": "c1099.incomeTax",
+            "amount": 2667.29,
+            "source": "rp-25-32"
+          },
+          {
+            "id": "c1099.additionalMedicare",
+            "amount": 0.0,
+            "source": "p505-2026"
+          },
+          {
+            "id": "c1099.totalTax",
+            "amount": 9732.07,
+            "source": null
+          },
+          {
+            "id": "c1099.quarterly",
+            "amount": 2433.02,
+            "source": "f1040es-2026"
+          }
+        ]
+      }
+    }
+  ]
+}

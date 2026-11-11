@@ -115,6 +115,8 @@ public sealed class TaxTables
     public double SelfEmploymentSocialSecurityRate { get; private init; }
     public double SelfEmploymentMedicareRate { get; private init; }
     public double SelfEmploymentDeductibleShare { get; private init; }
+    /// <summary>Net earnings from self-employment under this owe no self-employment tax (Schedule SE line 4c).</summary>
+    public double SelfEmploymentMinimum { get; private init; }
     /// <summary>Expected tax owed at which estimated payments are generally required.</summary>
     public double EstimatedTaxThreshold { get; private init; }
 
@@ -188,6 +190,7 @@ public sealed class TaxTables
             SelfEmploymentSocialSecurityRate = se.GetProperty("socialSecurityRate").GetDouble(),
             SelfEmploymentMedicareRate = se.GetProperty("medicareRate").GetDouble(),
             SelfEmploymentDeductibleShare = se.GetProperty("deductibleShare").GetDouble(),
+            SelfEmploymentMinimum = se.GetProperty("minimumNetEarnings").GetProperty("amount").GetDouble(),
             EstimatedTaxThreshold = root.GetProperty("estimatedTax").GetProperty("threshold").GetDouble(),
             States = root.TryGetProperty("states", out var states)
                 ? states.EnumerateObject().ToDictionary(p => p.Name, p => new StateRules(

@@ -331,6 +331,35 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   amended 2025 returns. The 2026 filing season (January-April 2027) is the main one. Update each January with the
   new revenue procedure; the deduction's amounts are fixed by statute through 2028 (26 U.S.C. 225(g)).
 
+**1099 tax calculator (November 2026).** Keyword research (Ahrefs, US, November 11, 2026): "self employment tax
+calculator" 8.4K a month, "1099 tax calculator" 7.3K, "self employed tax calculator" 5.9K, "self-employment tax
+calculator" 2.8K, "1099 tax calculator with deductions" 1.3K, "1099 calculator" 1.2K, "quarterly tax calculator" 1K,
+"1099 income tax calculator" 700 and "how much to set aside for taxes 1099" 300, nearly all difficulty under 25. One
+page, `/1099-tax-calculator`, covers them: yearly 1099 income, business expenses and filing status in; self-employment
+tax, income tax, the share of each payment to set aside and the quarterly payments with their due dates out.
+
+- Engine: `ContractorTaxCalculator` in Pay.Core (`ContractorTax.cs`) and its twin `contractor-tax.js`, checked against
+  `data/test-vectors/contractor-tax.json` from `tools/test-vectors/contractor_tax.py`, which transcribes the 2026 Form
+  1040-ES (worksheets and rate schedules) separately. It follows the 1040-ES Estimated Tax Worksheet for one person's
+  self-employment income and nothing else: net profit = income − expenses; self-employment tax from the shared
+  `SelfEmploymentTax.Figure` (also used by the paycheck engine's 1099 mode, so both pages give the same SE tax), to the
+  cent, half deducted; the standard deduction and rate tables from `income-tax.json` (`AnnualTax`); the QBI deduction by
+  Form 8995 (the smaller of 20% of QBI and 20% of taxable income before it, at least $400 when QBI is $1,000 or more,
+  199A(i)), where QBI is net profit less the deductible half of SE tax; 0.9% Additional Medicare Tax on net earnings
+  over the filing-status threshold; quarterly payment = total ÷ 4, to the cent.
+- Data: `data/tax/<year>/self-employment.json` (`qbiDeduction` with its Rev. Proc. thresholds and the 199A(i) minimum,
+  `additionalMedicareTax` thresholds from Pub 505, `estimatedTaxPayments` due dates and the 90%/100%/110% rules from
+  Form 1040-ES), read by `ContractorTaxData`; `fica.json`'s `selfEmployment.minimumNetEarnings` (Schedule SE line 4c:
+  under $400 of net earnings, no SE tax), which the paycheck engine's 1099 mode now applies too.
+- Not modeled: W-2 wages alongside 1099 income (they share the Social Security wage base and raise the income tax
+  bracket), state and local tax, credits, itemized deductions, the self-employed health insurance and retirement
+  deductions, losses, and the QBI deduction above the Form 8995 threshold (Form 8995-A's wage, property and
+  service-business limits; the page leaves it at zero and says so). No IRS worked example with self-employment figures
+  was found to use as a golden case; the reference checks Pub 505's $1,800 → $450 quarterly example and that each 1040-ES
+  rate schedule row follows from the one before.
+- Update each January with the new Form 1040-ES, Schedule SE, Pub 505, Form 8995 and revenue procedure; the 199A(i)
+  $400 and $1,000 are inflation-adjusted after 2026.
+
 **Claude Code build order for Phase 1**
 
 1. Create the repo by copying SumTakeoff's skeleton: solution, Razor Pages site, CI workflow, export tool, Static Web Apps config, and a CLAUDE.md adapted for pay and tax.

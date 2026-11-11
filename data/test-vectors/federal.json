@@ -3356,6 +3356,122 @@
       }
     },
     {
+      "name": "1099 $8 weekly single (under $400 of net earnings: no self-employment tax)",
+      "input": {
+        "type": "1099",
+        "pay": "8",
+        "frequency": "weekly",
+        "status": "single"
+      },
+      "expected": {
+        "incomeTax": null,
+        "socialSecurity": null,
+        "medicare": null,
+        "totalTax": null,
+        "takeHome": 8.0,
+        "centsPerDollar": null,
+        "pretaxDeductions": null,
+        "stateIncomeTax": null,
+        "selfEmploymentTax": 0.0,
+        "incomeTaxEstimate": 0.0,
+        "setAside": 0.0,
+        "setAsidePercent": 0.0,
+        "programsTotal": null,
+        "programs": [],
+        "grossPay": 8.0,
+        "overtimePay": null,
+        "overWageBase": false,
+        "overAdditionalMedicare": false,
+        "trace": [
+          {
+            "id": "gross.pay",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "se.annualNet",
+            "amount": 416.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.base",
+            "amount": 384.176,
+            "source": "tc554"
+          },
+          {
+            "id": "se.socialSecurity",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.medicare",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.annual",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "se.perPeriod",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "income.deductibleHalf",
+            "amount": 0.0,
+            "source": "tc554"
+          },
+          {
+            "id": "income.line1g",
+            "amount": 8600.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.adjustedAnnual",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketStart",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketBase",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.bracketRate",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.annualTentative",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "income.perPeriod",
+            "amount": 0.0,
+            "source": "p15t"
+          },
+          {
+            "id": "total.setAside",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "total.takeHome",
+            "amount": 8.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
       "name": "W-2 $1,000 weekly single, Step 2 checked",
       "input": {
         "type": "w2",

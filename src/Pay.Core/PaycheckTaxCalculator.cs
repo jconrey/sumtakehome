@@ -103,7 +103,7 @@ public sealed record PaycheckResult(
 /// W-2: income tax withholding by Pub 15-T Worksheet 1A for a 2020-or-later Form W-4 (<see cref="W4"/>): the tax for
 /// the period is rounded to the dollar, then Step 4(c) is added as entered; Social Security and Medicare from Pub 15,
 /// rounded to the cent, on wages less the pre-tax deductions each tax excludes (<see cref="PretaxRules"/>). 1099: self-employment tax on 92.35% of
-/// yearly net (Topic 554) plus an income tax estimate on net minus half the SE tax through the same tables, per period.
+/// yearly net (Topic 554; none under $400, Schedule SE line 4c; <see cref="SelfEmploymentTax"/>) plus an income tax estimate on net minus half the SE tax through the same tables, per period.
 /// Estimates only: no state tax, no year-to-date limits, no QBI deduction.
 /// Mirror: src/Pay.Web/wwwroot/js/calc/paycheck.js. Both are checked against data/test-vectors/federal.json.
 /// </summary>
@@ -196,9 +196,8 @@ public static class PaycheckTaxCalculator
                 takeHome, overBase, overAdditional, trace, programs, programsTotal);
         }
 
-        var seBase = annual * t.SelfEmploymentFactor;
-        var seAnnual = Math.Min(seBase, t.SocialSecurityWageBase) * t.SelfEmploymentSocialSecurityRate
-            + seBase * t.SelfEmploymentMedicareRate;
+        var seFigures = SelfEmploymentTax.Figure(annual, t);
+        var seAnnual = seFigures.Total;
         var taxable = Math.Max(0, annual - seAnnual * t.SelfEmploymentDeductibleShare - t.Standard.Line1g[input.Status]);
         var se = RoundHalfUp(seAnnual / periods, 2);
         var income = RoundHalfUp(t.AnnualTableTax(input.Status, taxable) / periods, 2);
@@ -208,9 +207,9 @@ public static class PaycheckTaxCalculator
         trace.AddRange(
         [
             new("se.annualNet", annual, "tc554"),
-            new("se.base", seBase, "tc554"),
-            new("se.socialSecurity", Math.Min(seBase, t.SocialSecurityWageBase) * t.SelfEmploymentSocialSecurityRate, "tc554"),
-            new("se.medicare", seBase * t.SelfEmploymentMedicareRate, "tc554"),
+            new("se.base", seFigures.NetEarnings, "tc554"),
+            new("se.socialSecurity", seFigures.SocialSecurity, "tc554"),
+            new("se.medicare", seFigures.Medicare, "tc554"),
             new("se.annual", seAnnual, "tc554"),
             new("se.perPeriod", se, "tc554"),
             new("income.deductibleHalf", seAnnual * t.SelfEmploymentDeductibleShare, "tc554"),

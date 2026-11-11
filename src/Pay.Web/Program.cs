@@ -10,6 +10,8 @@ builder.Services.Configure<RouteOptions>(o => { o.LowercaseUrls = true; o.Append
 builder.Services.AddSingleton(TaxTables.Load());
 // Yearly return figures for each filing year the no-tax-on-overtime calculator covers.
 builder.Services.AddSingleton<IReadOnlyDictionary<int, AnnualTax>>(AnnualTax.Years.ToDictionary(y => y, AnnualTax.Load));
+// The 1099 tax calculator's figures for the current year (self-employment.json on top of the tables above).
+builder.Services.AddSingleton(ContractorTaxData.Load());
 builder.Services.AddSingleton(TraceLabels.Load());
 builder.Services.AddSingleton<ModuleImportMap>();
 
