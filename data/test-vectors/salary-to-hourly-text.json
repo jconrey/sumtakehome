@@ -1,0 +1,122 @@
+{
+  "_comment": "What the salary to hourly page says, written by hand for a few results from salary-to-hourly.json. Checked against SalaryToHourlyText.cs (xUnit) and salary-to-hourly-text.js (Node) so live results read the same as the server render. Each case names a salary-to-hourly.json case for its input.",
+  "cases": [
+    {
+      "salaryCase": "$60,000 a year, 40 hours a week",
+      "primary": ["Hourly rate, before taxes", "$28.85"],
+      "answer": "$60,000.00 a year for 40 hours a week is $28.85 an hour (2,080 hours a year).",
+      "lines": [
+        ["Hourly", "$28.85"],
+        ["Weekly", "$1,153.85"],
+        ["Every two weeks", "$2,307.69"],
+        ["Twice a month", "$2,500.00"],
+        ["Monthly", "$5,000.00"],
+        ["Yearly", "$60,000.00"]
+      ],
+      "notes": []
+    },
+    {
+      "salaryCase": "$25 an hour, 40 hours a week",
+      "primary": ["Yearly salary, before taxes", "$52,000.00"],
+      "answer": "$25.00 an hour for 40 hours a week is $52,000.00 a year (2,080 hours).",
+      "lines": [
+        ["Hourly", "$25.00"],
+        ["Weekly", "$1,000.00"],
+        ["Every two weeks", "$2,000.00"],
+        ["Twice a month", "$2,166.67"],
+        ["Monthly", "$4,333.33"],
+        ["Yearly", "$52,000.00"]
+      ],
+      "notes": []
+    },
+    {
+      "salaryCase": "778.113(a): $375 for a 40-hour week",
+      "primary": ["Hourly rate, before taxes", "$9.38"],
+      "answer": "$375.00 a week for 40 hours a week is $9.38 an hour (2,080 hours a year).",
+      "lines": [
+        ["Hourly", "$9.38"],
+        ["Weekly", "$375.00"],
+        ["Every two weeks", "$750.00"],
+        ["Twice a month", "$812.50"],
+        ["Monthly", "$1,625.00"],
+        ["Yearly", "$19,500.00"]
+      ],
+      "notes": []
+    },
+    {
+      "salaryCase": "$18.50 an hour, 30 hours a week, 2 unpaid weeks",
+      "primary": ["Yearly salary, before taxes", "$27,750.00"],
+      "answer": "$18.50 an hour for 30 hours a week for 50 weeks is $27,750.00 a year (1,500 hours).",
+      "lines": [
+        ["Hourly", "$18.50"],
+        ["Weekly", "$533.65"],
+        ["Every two weeks", "$1,067.31"],
+        ["Twice a month", "$1,156.25"],
+        ["Monthly", "$2,312.50"],
+        ["Yearly", "$27,750.00"]
+      ],
+      "notes": [
+        "With 2 weeks unpaid, the weekly to monthly figures spread the year's pay evenly; a week you work pays $555.00."
+      ]
+    },
+    {
+      "salaryCase": "$75,000 a year, 45 hours a week, 4 unpaid weeks",
+      "primary": ["Hourly rate, before taxes", "$34.72"],
+      "answer": "$75,000.00 a year for 45 hours a week for 48 weeks is $34.72 an hour (2,160 hours a year).",
+      "lines": [
+        ["Hourly", "$34.72"],
+        ["Weekly", "$1,442.31"],
+        ["Every two weeks", "$2,884.62"],
+        ["Twice a month", "$3,125.00"],
+        ["Monthly", "$6,250.00"],
+        ["Yearly", "$75,000.00"]
+      ],
+      "notes": [
+        "With 4 weeks unpaid, the weekly to monthly figures spread the year's pay evenly; a week you work pays $1,562.50.",
+        "These figures pay every hour at the same rate. Unless you're exempt, federal law pays the 5 hours over 40 each week at time and a half."
+      ]
+    },
+    {
+      "salaryCase": "Salary with no hours",
+      "primary": ["Hourly rate, before taxes", "—"],
+      "answer": "Enter your hours per week to see your hourly rate.",
+      "lines": [
+        ["Hourly", "—"],
+        ["Weekly", "$1,153.85"],
+        ["Every two weeks", "$2,307.69"],
+        ["Twice a month", "$2,500.00"],
+        ["Monthly", "$5,000.00"],
+        ["Yearly", "$60,000.00"]
+      ],
+      "notes": []
+    },
+    {
+      "salaryCase": "Every week unpaid",
+      "primary": ["Yearly salary, before taxes", "$0.00"],
+      "answer": "With every week of the year unpaid, there's no yearly pay to convert.",
+      "lines": [
+        ["Hourly", "$25.00"],
+        ["Weekly", "$0.00"],
+        ["Every two weeks", "$0.00"],
+        ["Twice a month", "$0.00"],
+        ["Monthly", "$0.00"],
+        ["Yearly", "$0.00"]
+      ],
+      "notes": []
+    },
+    {
+      "salaryCase": "Nothing entered",
+      "primary": ["Hourly rate, before taxes", "—"],
+      "answer": "Enter your pay to see it as an hourly rate, a yearly salary and every paycheck.",
+      "lines": [
+        ["Hourly", "—"],
+        ["Weekly", "$0.00"],
+        ["Every two weeks", "$0.00"],
+        ["Twice a month", "$0.00"],
+        ["Monthly", "$0.00"],
+        ["Yearly", "$0.00"]
+      ],
+      "notes": []
+    }
+  ]
+}

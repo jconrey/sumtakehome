@@ -290,6 +290,21 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   (`stateOvertime.CA.doubleTimeMultiplier`). `DoubleTimeCalculator` and its twin `double-time.js`, checked against
   `data/test-vectors/double-time.json` from `tools/test-vectors/double_time.py`; golden case DLSE Form 55's $10 → $15
   and $20 rates.
+- `/salary-to-hourly-calculator` (November 2026; Ahrefs, US, November 11, 2026: "salary to hourly calculator" 39K a
+  month, "hourly to salary" 33K, "salary to hourly" 30K, "hourly to salary calculator" 30K, "hourly to annual salary
+  calculator" 2.7K, "monthly salary to hourly calculator" 700, plus thousands of searches for single amounts such as
+  "25 hourly to salary" and "60000 salary to hourly"; difficulty 33-49 for the main terms, under 5 for most single
+  amounts): one amount and what it covers
+  (hour, week, two weeks, half month, month or year), hours per week (default 40, `federal.json`'s overtime
+  threshold) and optional unpaid weeks off. One page covers both directions through the "per" choice, title and FAQ,
+  and its lookup tables of common rates and salaries (computed by the engine) answer the single-amount searches. A
+  salary becomes an hourly rate by 29 CFR 778.113: reduced to its weekly equivalent (pay × payments a year ÷ 52), then
+  divided by the hours it pays for; `federal.json`'s `salaryRate` quotes the rule, and weeks and payments a year are
+  `payPeriods` (Pub 15-T). Unpaid weeks shorten the weeks worked; with none, it's exactly the regulation's method.
+  Only outputs are rounded, to the cent. `SalaryToHourlyCalculator` and its twin `salary-to-hourly.js`, checked against
+  `data/test-vectors/salary-to-hourly.json` from `tools/test-vectors/salary_to_hourly.py`, whose golden cases are
+  778.113's four examples ($350 / 35 hours = $10; $375 / 40 = $9.38; $1,560 a month or $780 twice a month at 40 hours
+  = $9). Not modeled: overtime (a note when hours pass 40), bonuses, taxes (a link fills in the paycheck calculator).
 - `/no-tax-on-overtime-calculator`: the 2025 law's deduction for qualified overtime ("no tax on overtime calculator"
   14K, "overtime tax calculator" 6.2K, "overtime tax refund calculator" 3.1K and the "deduction" terms, nearly all
   difficulty under 5). `OvertimeDeductionCalculator` in Pay.Core and its twin `overtime-deduction.js`, checked against

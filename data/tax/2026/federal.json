@@ -105,6 +105,12 @@
     "source": "cfr-778-115",
     "cite": "Where an employee in a single workweek works at two or more different types of work for which different nonovertime rates of pay (of not less than the applicable minimum wage) have been established, his regular rate for that week is the weighted average of such rates. That is, his total earnings (except statutory exclusions) are computed to include his compensation during the workweek from all such rates, and are then divided by the total number of hours worked at all jobs."
   },
+  "salaryRate": {
+    "_comment": "How a salary becomes an hourly rate (the salary to hourly calculator): any salary is reduced to its weekly equivalent (pay x paychecks in a year / weeks in a year, both from payPeriods), then divided by the hours it pays for. Pages quote both cites verbatim.",
+    "source": "cfr-778-113",
+    "cite": "If the employee is employed solely on a weekly salary basis, the regular hourly rate of pay, on which time and a half must be paid, is computed by dividing the salary by the number of hours which the salary is intended to compensate.",
+    "periodCite": "A monthly salary is subject to translation to its equivalent weekly wage by multiplying by 12 (the number of months) and dividing by 52 (the number of weeks). A semimonthly salary is translated into its equivalent weekly wage by multiplying by 24 and dividing by 52."
+  },
   "doubleTime": {
     "_comment": "Federal law sets no double time; the double time calculator takes its multiple from California's rule (stateOvertime.CA.doubleTimeMultiplier). Pages quote the cite verbatim.",
     "source": "dol-overtime-pay",
