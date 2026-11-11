@@ -68,6 +68,7 @@ public partial class SiteCatalogTests
         Assert.True(Pay.Web.Pages.OvertimeModel.Description.Length < 160, $"{Pay.Web.Pages.OvertimeModel.Description.Length} characters");
         Assert.True(Pay.Web.Pages.OvertimeDeductionModel.Description.Length < 160, $"{Pay.Web.Pages.OvertimeDeductionModel.Description.Length} characters");
         Assert.True(Pay.Web.Pages.SalaryToHourlyModel.Description.Length < 160, $"{Pay.Web.Pages.SalaryToHourlyModel.Description.Length} characters");
+        Assert.True(Pay.Web.Pages.TimeCardModel.Description.Length < 160, $"{Pay.Web.Pages.TimeCardModel.Description.Length} characters");
     }
 
     [Fact]

@@ -1,0 +1,272 @@
+@page "/time-card-calculator"
+@model Pay.Web.Pages.TimeCardModel
+@using System.Text.Json
+@using Pay.Core
+@using Pay.Web.Site
+@using static Pay.Web.Site.NumberText
+@using OT = Pay.Web.Site.OvertimeText
+@using T = Pay.Web.Site.TimeCardText
+@{
+    var t = Model.Tables;
+    var r = Model.Result;
+    var rules = Model.Rules;
+    var page = Model.PageInfo;
+    var year = t.Year;
+    var src = t.Sources;
+    var perWeek = rules.WorkweekDays;
+    ViewData["Title"] = $"Time Card Calculator {year}: hours worked with lunch breaks and overtime";
+    ViewData["Description"] = TimeCardModel.Description;
+
+    // Worked examples, computed by the engine, never typed. Days run from the first day of the workweek (Sunday here).
+    (string, string, double) Off = ("", "", 0);
+    const double exRate = 20, lunch = 30;
+    var ex = Model.Example(exRate, 0, Off, ("08:00", "17:30", lunch), ("08:00", "17:30", lunch), ("08:00", "17:30", lunch), ("08:00", "17:30", lunch), ("08:00", "16:00", lunch), Off);
+    var exLong = ex.Days[1];
+    var exShort = ex.Days[5];
+    var quarter = rules.RoundingMinutes.Max();
+    const string early = "08:07", later = "08:08";
+    var rounded = Model.Example(0, quarter, Off, (early, "16:53", 0), (later, "16:52", 0));
+    var night = Model.Example(0, 0, ("22:00", "06:30", lunch));
+    const double biweeklyRate = 10;
+    var shortWeek = ("08:00", "14:00", 0.0);
+    var longWeek = ("07:00", "17:00", 0.0);
+    var biweekly = Model.Example(biweeklyRate, 0, Off, shortWeek, shortWeek, shortWeek, shortWeek, shortWeek, Off, Off, longWeek, longWeek, longWeek, longWeek, longWeek, Off);
+    const double sevenFortyFive = 7 * 60 + 45;
+    var sourcesUsed = TimeCardModel.SourceKeys.Select(k => src[k]);
+    var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+    var stateOvertime = new[] { "/california-overtime-calculator", "/alaska-overtime-calculator", "/nevada-overtime-calculator", "/colorado-overtime-calculator" }
+        .Select(SiteCatalog.FindByUrl).Where(c => c is { IsLive: true }).Select(c => c!).ToList();
+    var weeks = r.Weeks;
+}
+
+@section StructuredData {
+    <!script type="application/ld+json">
+    @Html.Raw(JsonSerializer.Serialize(new object[]
+    {
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "WebApplication",
+            ["name"] = page.Name,
+            ["url"] = SiteCatalog.BaseUrl + page.Url,
+            ["applicationCategory"] = "BusinessApplication",
+            ["operatingSystem"] = "Any",
+            ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+        },
+        new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "BreadcrumbList",
+            ["itemListElement"] = new object[]
+            {
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Paycheck calculator", ["item"] = SiteCatalog.BaseUrl + "/" },
+                new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = page.Name, ["item"] = SiteCatalog.BaseUrl + page.Url },
+            },
+        },
+    }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+    </!script>
+}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Paycheck calculator</a> <span aria-hidden="true">/</span> <span>Time card calculator</span>
+</nav>
+
+@* 1. Title and one-line promise *@
+<header class="page-head">
+    <h1>Time card calculator</h1>
+    <p class="promise">Enter clock-in and clock-out times and your unpaid lunch or breaks to total your hours for the week, in hours and minutes and in decimal hours for payroll. Add your hourly rate to see your pay with overtime.</p>
+</header>
+
+@* 2–4. Calculator, results and "Show the math" *@
+<section class="calculator" data-calculator="time-card" aria-label="Time card calculator">
+    <form class="calc-form" method="get" novalidate>
+        <div class="field-grid">
+            <label class="field">
+                <span>Time card length</span>
+                <select name="weeks">
+                    <option value="1" selected="@(weeks == 1)">One week</option>
+                    <option value="2" selected="@(weeks == 2)">Two weeks (biweekly)</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Round clock times</span>
+                <select name="round">
+                    <option value="0" selected="@(r.RoundMinutes == 0)">No rounding</option>
+                    @foreach (var m in rules.RoundingMinutes)
+                    {
+                        <option value="@m" selected="@(r.RoundMinutes == m)">To the nearest @Format(m, 0) minutes</option>
+                    }
+                </select>
+            </label>
+        </div>
+
+        <div class="presets" data-presets hidden>
+            <button type="button" data-copy-first>Copy Monday to Tuesday–Friday</button>
+            <button type="button" data-clear>Clear all times</button>
+        </div>
+
+        @for (var w = 0; w < 2; w++)
+        {
+            <fieldset class="day-hours" data-week="@(w + 1)" hidden="@(w >= weeks)">
+                <legend>@(w == 0 ? (weeks == 2 ? "Week 1" : "Your workweek") : "Week 2")</legend>
+                <div class="week-list">
+                    <div class="week-head" aria-hidden="true">
+                        <span>Clock in</span><span>Clock out</span><span>Break <small>min</small></span>
+                    </div>
+                    @for (var i = w * perWeek; i < (w + 1) * perWeek; i++)
+                    {
+                        var d = Model.Days[i];
+                        var name = T.DayNames[i % perWeek];
+                        var label = w == 0 ? name : $"{name}, week 2";
+                        var n = i + 1;
+                        <fieldset class="day-row">
+                            <legend class="day-name">@name</legend>
+                            <input name="i@(n)" type="time" value="@d.In" aria-label="@label: clock in" />
+                            <input name="o@(n)" type="time" value="@d.Out" aria-label="@label: clock out" />
+                            <input name="b@(n)" type="number" inputmode="numeric" min="0" step="1" value="@d.Break" placeholder="0" aria-label="@label: unpaid break, in minutes" />
+                            <output class="day-total" data-day-total="@i">@(i < r.Days.Count ? T.DayTotal(r.Days[i]) : "")</output>
+                        </fieldset>
+                    }
+                </div>
+            </fieldset>
+        }
+        <small class="form-hint">Start with the first day of your workweek. A clock-out earlier than the clock-in counts as the next day.</small>
+
+        <div class="field-grid board-extras">
+            <label class="field">
+                <span>Hourly rate <small>(optional)</small></span>
+                <span class="input-unit input-unit--prefix"><span aria-hidden="true">$</span><input name="rate" type="number" inputmode="decimal" min="0" step="0.01" value="@Model.Rate" placeholder="0.00" /></span>
+            </label>
+        </div>
+        <noscript><button type="submit">Calculate</button></noscript>
+    </form>
+
+    <div class="results" aria-live="polite">
+        <p class="results-label">Total hours worked</p>
+        <p class="result-primary"><span data-out="primary">@T.Clock(r.TotalMinutes)</span><span class="unit"><span data-out="decimal">@OT.Hours(r.HoursWorked)</span> in decimal</span></p>
+        <p class="result-answer" data-out="answer">@T.AnswerText(r, Model.RateValue)</p>
+        <dl class="result-list" data-lines>
+            @foreach (var (label, value) in T.Lines(r, Model.RateValue, t))
+            {
+                <div><dt>@label</dt><dd>@value</dd></div>
+            }
+        </dl>
+        <div class="table-wrap" data-days-wrap hidden="@(!r.Days.Any(d => d.Worked))">
+            <table class="day-table">
+                <caption>Day by day</caption>
+                <thead><tr><th scope="col">Day</th><th scope="col">Times counted</th><th scope="col">Hours</th><th scope="col">Decimal</th></tr></thead>
+                <tbody data-days>
+                    @foreach (var (day, times, clock, dec) in T.DayRows(r))
+                    {
+                        <tr><th scope="row">@day</th><td>@times</td><td>@clock</td><td>@dec</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <ul class="results-notes" data-notes>
+            @foreach (var note in T.Notes(r, t))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note">An estimate of hours worked and gross pay before taxes, not legal or tax advice. Overtime is the federal rule only (over @Format(t.OvertimeWeeklyHours, 2) hours in a workweek, unless you're exempt). @if (stateOvertime.Count > 0)
+            {
+                <text>Some states also pay daily overtime: see the </text>
+                @for (var s = 0; s < stateOvertime.Count; s++)
+                {
+                    @(s == 0 ? "" : s == stateOvertime.Count - 1 ? ", and " : ", ")<a href="@stateOvertime[s].Url">@stateOvertime[s].Name</a>
+                }
+                <text>.</text>
+            } Paid breaks, holiday or shift premiums and bonuses aren't included.</p>
+        <div class="share-row">
+            <button type="button" class="link-button" data-copy-link>Copy link to these numbers</button>
+        </div>
+    </div>
+</section>
+
+<details class="show-math">
+    <summary>Show the math</summary>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+            <tbody data-math>
+                @foreach (var (label, formula, value) in PaycheckText.MathRows(r.Trace, Model.Labels))
+                {
+                    <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</details>
+
+<partial name="_AdSlot" model="@("below-results")" />
+
+@* 5. How time cards are added up, from the data, with an example computed by the engine *@
+<section class="explain" aria-labelledby="how-heading">
+    <h2 id="how-heading">How to add up a time card</h2>
+    <p>For each day, subtract the clock-in time from the clock-out time, then take off any unpaid break. Add the days together for the week. Payroll usually wants decimal hours, so divide the minutes by 60: @T.Clock(sevenFortyFive) is @OT.Hours(sevenFortyFive / 60).</p>
+    <p>Lunch comes off only if it's a real meal break. Under federal rules, the <a href="@src["cfr-785-19"].Url">Department of Labor's regulation</a> says:</p>
+    <blockquote><p>“@rules.MealBreakCite”</p></blockquote>
+    <p>Shorter breaks are paid time (<a href="@src["cfr-785-18"].Url">29 CFR 785.18</a>): “@rules.RestBreakCite”</p>
+    <p>Overtime is figured one workweek at a time. A workweek, in the <a href="@src["cfr-778-105"].Url">regulation's</a> words: “@rules.WorkweekCite” Federal law then requires overtime for hours over @Format(t.OvertimeWeeklyHours, 2) in that week at @Format(t.OvertimeMultiplier, 2) times your rate (<a href="@src["dol-overtime"].Url">Department of Labor</a>).</p>
+    <div class="worked-example">
+        <h3>Example: four 8:00 AM to 5:30 PM days and one 8:00 AM to 4:00 PM day, each with a @Format(lunch, 0)-minute lunch, at @Money(exRate) an hour</h3>
+        <ol class="formula">
+            <li>Each long day: @T.TimeOfDay(exLong.InMinutes!.Value) to @T.TimeOfDay(exLong.OutMinutes!.Value) less @Format(lunch, 0) minutes = @T.Both(exLong.Minutes)</li>
+            <li>The short day: @T.TimeOfDay(exShort.InMinutes!.Value) to @T.TimeOfDay(exShort.OutMinutes!.Value) less @Format(lunch, 0) minutes = @T.Both(exShort.Minutes)</li>
+            <li>The week: @T.Both(ex.TotalMinutes), so @OT.Hours(ex.OvertimeHours) are overtime</li>
+            <li>Pay: @OT.Hours(ex.RegularHours) × @OT.Rate(exRate) = @Money(ex.RegularPay), plus @OT.Hours(ex.OvertimeHours) × @OT.Rate(ex.OvertimeRate) = @Money(ex.OvertimePay)</li>
+        </ol>
+        <p><strong>@Money(ex.TotalPay) for the week</strong>, before taxes. The <a href="/">paycheck calculator</a> shows what you'd take home.</p>
+    </div>
+</section>
+
+<partial name="_AdSlot" model="@("in-content")" />
+
+@* 6. Sources and last-updated date *@
+<section class="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <p>Federal rules for @year pay. Last checked against these sources on @Model.LastUpdated.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US")).</p>
+    <ul>
+        @foreach (var s in sourcesUsed)
+        {
+            <li><a href="@s.Url">@s.Title</a>, @s.Publisher</li>
+        }
+    </ul>
+    <p><a href="/methodology">How the calculators work</a> · <a href="/sources">All sources</a> · Spot an error? <a href="/contact">Tell us</a>.</p>
+</section>
+
+@* 7. FAQ *@
+<section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+
+    <h3>How do I convert minutes to decimal hours for my time card?</h3>
+    <p>Divide the minutes by 60. @Format(15, 0) minutes is @Format(15 / 60.0, 2) hours, @Format(30, 0) minutes is @Format(30 / 60.0, 2) and @Format(45, 0) minutes is @Format(45 / 60.0, 2), so @T.Clock(sevenFortyFive) on a time clock is @OT.Hours(sevenFortyFive / 60) for payroll. The calculator shows both for each day and for the week.</p>
+
+    <h3>Is my lunch break paid?</h3>
+    <p>Not if it's a real meal break: you're completely relieved from duty, ordinarily for @Format(rules.MealBreakMinutes, 0) minutes or more (<a href="@src["cfr-785-19"].Url">29 CFR 785.19</a>). If you have to eat at your desk or stay at your machine, that time is work. Short rest breaks count as hours worked (<a href="@src["cfr-785-18"].Url">29 CFR 785.18</a>), so leave them out of the break column. Some states have their own meal and rest break rules.</p>
+
+    <h3>Can my employer round my clock-in and clock-out times?</h3>
+    <p>Yes, within limits. The <a href="@src["cfr-785-48"].Url">regulation on time clocks</a> says: “@rules.RoundingCite” With rounding to the nearest @Format(quarter, 0) minutes, a clock-in at @T.TimeOfDay(TimeCardCalculator.ParseClock(early)!.Value) counts as @T.TimeOfDay(rounded.Days[1].InMinutes!.Value) and one at @T.TimeOfDay(TimeCardCalculator.ParseClock(later)!.Value) as @T.TimeOfDay(rounded.Days[2].InMinutes!.Value). Pick a rounding option above to see what your employer's rule does to your week.</p>
+
+    <h3>How do I count a night shift that goes past midnight?</h3>
+    <p>Enter the clock-out time as it reads; a clock-out earlier than the clock-in is counted as the next day. A shift from @T.TimeOfDay(night.Days[0].InMinutes!.Value) to @T.TimeOfDay(night.Days[0].OutMinutes!.Value) with a @Format(lunch, 0)-minute break is @T.Both(night.TotalMinutes). Put the shift on the day it started.</p>
+
+    <h3>How does overtime work on a two-week (biweekly) time card?</h3>
+    <p>Each week is counted on its own, even if you're paid every two weeks. The <a href="@src["cfr-778-104"].Url">regulation</a> says: “@rules.WeekStandsAloneCite” At @Money(biweeklyRate) an hour, @T.Both(biweekly.WeekMinutes[0]) and then @T.Both(biweekly.WeekMinutes[1]) pay @Money(biweekly.TotalPay), with @OT.Hours(biweekly.OvertimeHours) of overtime. Choose “Two weeks” above to enter both.</p>
+
+    <h3>Is this a timesheet calculator too?</h3>
+    <p>Yes. A time card, timesheet and time clock record the same thing, and this works for any of them: enter each day's in and out times and unpaid breaks, then copy the total in hours and minutes or decimal hours. Use “Copy link to these numbers” to save or send the week; nothing you enter leaves your device.</p>
+</section>
+
+@* 8. Related tools *@
+<partial name="_RelatedCalculators" model="@related" />
+<p><a href="/">Paycheck calculator</a> (take-home pay after taxes, salary or hourly)</p>
+
+<script type="application/json" id="tax-data">@Html.Raw(t.ClientJson)</script>
+<script type="application/json" id="trace-labels">@Html.Raw(Model.Labels.Json)</script>
+
+@section Scripts {
+    <script type="module" src="~/js/calc/time-card-page.js" asp-append-version="true"></script>
+}
+

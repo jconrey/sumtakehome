@@ -1,0 +1,3172 @@
+{
+  "tolerance": 0.005,
+  "cases": [
+    {
+      "name": "Five 9:00 to 5:30 days with a 30-minute lunch, $20/hour",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1050.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1050.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1050.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1050.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1050.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          2400.0
+        ],
+        "totalMinutes": 2400.0,
+        "hoursWorked": 40.0,
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 800.0,
+        "overtimePay": 0.0,
+        "totalPay": 800.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 800.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 800.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Overtime: four 7:00 to 5:30 days and a 7:00 to 3:30 day, 30-minute lunch, $25/hour",
+      "input": {
+        "rate": "25",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "07:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "07:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "07:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "07:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "07:00",
+            "out": "15:30",
+            "break": "30"
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1050.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1050.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1050.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1050.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 930.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          2880.0
+        ],
+        "totalMinutes": 2880.0,
+        "hoursWorked": 48.0,
+        "regularHours": 40.0,
+        "overtimeHours": 8.0,
+        "overtimeRate": 37.5,
+        "regularPay": 1000.0,
+        "overtimePay": 300.0,
+        "totalPay": 1300.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 48.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 8.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 37.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 1000.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 300.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 1300.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Night shift: five 10:00 PM to 6:30 AM shifts with a 30-minute break, $18/hour",
+      "input": {
+        "rate": "18",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "22:00",
+            "out": "06:30",
+            "break": "30"
+          },
+          {
+            "in": "22:00",
+            "out": "06:30",
+            "break": "30"
+          },
+          {
+            "in": "22:00",
+            "out": "06:30",
+            "break": "30"
+          },
+          {
+            "in": "22:00",
+            "out": "06:30",
+            "break": "30"
+          },
+          {
+            "in": "22:00",
+            "out": "06:30",
+            "break": "30"
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": true,
+            "inMinutes": 1320.0,
+            "outMinutes": 1830.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": true,
+            "inMinutes": 1320.0,
+            "outMinutes": 1830.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": true,
+            "inMinutes": 1320.0,
+            "outMinutes": 1830.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": true,
+            "inMinutes": 1320.0,
+            "outMinutes": 1830.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": true,
+            "inMinutes": 1320.0,
+            "outMinutes": 1830.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          2400.0
+        ],
+        "totalMinutes": 2400.0,
+        "hoursWorked": 40.0,
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 27.0,
+        "regularPay": 720.0,
+        "overtimePay": 0.0,
+        "totalPay": 720.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 27.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 720.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 720.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nearest 15 minutes: 8:07 rounds down and 4:53 PM rounds up, 8:08 rounds up",
+      "input": {
+        "rate": "20",
+        "round": "15",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:07",
+            "out": "16:53",
+            "break": "30"
+          },
+          {
+            "in": "08:08",
+            "out": "16:52",
+            "break": "30"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 15,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 510.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 495.0,
+            "outMinutes": 1005.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          990.0
+        ],
+        "totalMinutes": 990.0,
+        "hoursWorked": 16.5,
+        "regularHours": 16.5,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 330.0,
+        "overtimePay": 0.0,
+        "totalPay": 330.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 16.5,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 16.5,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 330.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 330.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nearest tenth of an hour: 8:03 is a midpoint and rounds up, 4:57 PM rounds up",
+      "input": {
+        "rate": "20",
+        "round": "6",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:03",
+            "out": "16:57",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 6,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 486.0,
+            "outMinutes": 1020.0,
+            "minutes": 534.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          534.0
+        ],
+        "totalMinutes": 534.0,
+        "hoursWorked": 8.9,
+        "regularHours": 8.9,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 178.0,
+        "overtimePay": 0.0,
+        "totalPay": 178.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 8.9,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 8.9,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 178.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 178.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nearest 5 minutes: 8:02 rounds down, 4:03 PM rounds up",
+      "input": {
+        "rate": "20",
+        "round": "5",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:02",
+            "out": "16:03",
+            "break": "45"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 5,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 965.0,
+            "minutes": 440.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          440.0
+        ],
+        "totalMinutes": 440.0,
+        "hoursWorked": 7.333333333,
+        "regularHours": 7.333333333,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 146.67,
+        "overtimePay": 0.0,
+        "totalPay": 146.67,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 7.333333,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 7.333333,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 146.67,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 146.67,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nearest 15 minutes past midnight: an 11:58 PM clock-in rounds to midnight",
+      "input": {
+        "rate": "20",
+        "round": "15",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "23:58",
+            "out": "06:00",
+            "break": "30"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 15,
+        "days": [
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": true,
+            "inMinutes": 1440.0,
+            "outMinutes": 1800.0,
+            "minutes": 330.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          330.0
+        ],
+        "totalMinutes": 330.0,
+        "hoursWorked": 5.5,
+        "regularHours": 5.5,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 110.0,
+        "overtimePay": 0.0,
+        "totalPay": 110.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 5.5,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 5.5,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 110.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 110.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "29 CFR 778.104: 30 hours one week and 50 the next, $10/hour",
+      "input": {
+        "rate": "10",
+        "round": "0",
+        "weeks": "2",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:00",
+            "out": "14:00",
+            "break": ""
+          },
+          {
+            "in": "08:00",
+            "out": "14:00",
+            "break": ""
+          },
+          {
+            "in": "08:00",
+            "out": "14:00",
+            "break": ""
+          },
+          {
+            "in": "08:00",
+            "out": "14:00",
+            "break": ""
+          },
+          {
+            "in": "08:00",
+            "out": "14:00",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "07:00",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "07:00",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "07:00",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "07:00",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "07:00",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 2,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 840.0,
+            "minutes": 360.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 840.0,
+            "minutes": 360.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 840.0,
+            "minutes": 360.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 840.0,
+            "minutes": 360.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 840.0,
+            "minutes": 360.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1020.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1020.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1020.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1020.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 1020.0,
+            "minutes": 600.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          1800.0,
+          3000.0
+        ],
+        "totalMinutes": 4800.0,
+        "hoursWorked": 80.0,
+        "regularHours": 70.0,
+        "overtimeHours": 10.0,
+        "overtimeRate": 15.0,
+        "regularPay": 700.0,
+        "overtimePay": 150.0,
+        "totalPay": 850.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 80.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 10.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 70.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 15.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 700.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 150.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 850.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Two weeks of 44 hours each, $15/hour",
+      "input": {
+        "rate": "15",
+        "round": "0",
+        "weeks": "2",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "12:00",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "17:00",
+            "break": "60"
+          },
+          {
+            "in": "08:00",
+            "out": "12:00",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 2,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 720.0,
+            "minutes": 240.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 480.0,
+            "outMinutes": 720.0,
+            "minutes": 240.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          2640.0,
+          2640.0
+        ],
+        "totalMinutes": 5280.0,
+        "hoursWorked": 88.0,
+        "regularHours": 80.0,
+        "overtimeHours": 8.0,
+        "overtimeRate": 22.5,
+        "regularPay": 1200.0,
+        "overtimePay": 180.0,
+        "totalPay": 1380.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 88.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 8.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 80.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 22.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 1200.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 180.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 1380.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Quarter-hour times over 40 hours at $22.37/hour",
+      "input": {
+        "rate": "22.37",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "06:45",
+            "out": "15:15",
+            "break": "30"
+          },
+          {
+            "in": "06:45",
+            "out": "17:00",
+            "break": "30"
+          },
+          {
+            "in": "06:45",
+            "out": "17:00",
+            "break": "30"
+          },
+          {
+            "in": "06:45",
+            "out": "17:00",
+            "break": "30"
+          },
+          {
+            "in": "06:45",
+            "out": "17:00",
+            "break": "30"
+          },
+          {
+            "in": "07:00",
+            "out": "11:30",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 405.0,
+            "outMinutes": 915.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 405.0,
+            "outMinutes": 1020.0,
+            "minutes": 585.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 405.0,
+            "outMinutes": 1020.0,
+            "minutes": 585.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 405.0,
+            "outMinutes": 1020.0,
+            "minutes": 585.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 405.0,
+            "outMinutes": 1020.0,
+            "minutes": 585.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 420.0,
+            "outMinutes": 690.0,
+            "minutes": 270.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          3090.0
+        ],
+        "totalMinutes": 3090.0,
+        "hoursWorked": 51.5,
+        "regularHours": 40.0,
+        "overtimeHours": 11.5,
+        "overtimeRate": 33.555,
+        "regularPay": 894.8,
+        "overtimePay": 385.88,
+        "totalPay": 1280.68,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 51.5,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 11.5,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 33.555,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 894.8,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 385.88,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 1280.68,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Hours only, no rate",
+      "input": {
+        "rate": "",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:30",
+            "out": "17:15",
+            "break": "45"
+          },
+          {
+            "in": "08:30",
+            "out": "17:15",
+            "break": "45"
+          },
+          {
+            "in": "08:30",
+            "out": "17:15",
+            "break": "45"
+          },
+          {
+            "in": "08:30",
+            "out": "17:15",
+            "break": "45"
+          },
+          {
+            "in": "08:30",
+            "out": "17:15",
+            "break": "45"
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 510.0,
+            "outMinutes": 1035.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 510.0,
+            "outMinutes": 1035.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 510.0,
+            "outMinutes": 1035.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 510.0,
+            "outMinutes": 1035.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 510.0,
+            "outMinutes": 1035.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          2400.0
+        ],
+        "totalMinutes": 2400.0,
+        "hoursWorked": 40.0,
+        "regularHours": 40.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "totalPay": 0.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 40.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Short 15-minute break, $20/hour",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "13:30",
+            "break": "15"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 810.0,
+            "minutes": 255.0,
+            "shortBreak": true
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          255.0
+        ],
+        "totalMinutes": 255.0,
+        "hoursWorked": 4.25,
+        "regularHours": 4.25,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 85.0,
+        "overtimePay": 0.0,
+        "totalPay": 85.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 4.25,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 4.25,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 85.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 85.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "A day with only a clock-in isn't counted",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": true,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1050.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          480.0
+        ],
+        "totalMinutes": 480.0,
+        "hoursWorked": 8.0,
+        "regularHours": 8.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 160.0,
+        "overtimePay": 0.0,
+        "totalPay": 160.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 160.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "A break longer than the shift gives zero hours",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "10:00",
+            "break": "90"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 600.0,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          0.0
+        ],
+        "totalMinutes": 0.0,
+        "hoursWorked": 0.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "totalPay": 0.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Clock-out equal to clock-in gives zero hours",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "09:00",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 540.0,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          0.0
+        ],
+        "totalMinutes": 0.0,
+        "hoursWorked": 0.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "totalPay": 0.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Seconds are ignored and single-digit hours accepted",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "9:00:45",
+            "out": "17:30:10",
+            "break": "30"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1050.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          480.0
+        ],
+        "totalMinutes": 480.0,
+        "hoursWorked": 8.0,
+        "regularHours": 8.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 160.0,
+        "overtimePay": 0.0,
+        "totalPay": 160.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 160.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invalid times and a negative break count as blank and zero",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "25:00",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "09:60",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "abc",
+            "out": "17:00",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "17:00",
+            "break": "-10"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": true,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": true,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": true,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 540.0,
+            "outMinutes": 1020.0,
+            "minutes": 480.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          480.0
+        ],
+        "totalMinutes": 480.0,
+        "hoursWorked": 8.0,
+        "regularHours": 8.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 160.0,
+        "overtimePay": 0.0,
+        "totalPay": 160.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 8.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 160.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "A rounding value the regulation doesn't list means no rounding",
+      "input": {
+        "rate": "20",
+        "round": "10",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "08:07",
+            "out": "16:53",
+            "break": ""
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": true,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": 487.0,
+            "outMinutes": 1013.0,
+            "minutes": 526.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          526.0
+        ],
+        "totalMinutes": 526.0,
+        "hoursWorked": 8.766666667,
+        "regularHours": 8.766666667,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 175.33,
+        "overtimePay": 0.0,
+        "totalPay": 175.33,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 8.766667,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 8.766667,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 175.33,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 175.33,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Week 2 days are ignored with one week",
+      "input": {
+        "rate": "20",
+        "round": "0",
+        "weeks": "1",
+        "days": [
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "",
+            "out": "",
+            "break": ""
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          },
+          {
+            "in": "09:00",
+            "out": "17:30",
+            "break": "30"
+          }
+        ]
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          0.0
+        ],
+        "totalMinutes": 0.0,
+        "hoursWorked": 0.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 30.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "totalPay": 0.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 30.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nothing entered",
+      "input": {
+        "rate": "",
+        "round": "0",
+        "weeks": "1",
+        "days": []
+      },
+      "expected": {
+        "weeks": 1,
+        "roundMinutes": 0,
+        "days": [
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          },
+          {
+            "worked": false,
+            "incomplete": false,
+            "overnight": false,
+            "inMinutes": null,
+            "outMinutes": null,
+            "minutes": 0.0,
+            "shortBreak": false
+          }
+        ],
+        "weekMinutes": [
+          0.0
+        ],
+        "totalMinutes": 0.0,
+        "hoursWorked": 0.0,
+        "regularHours": 0.0,
+        "overtimeHours": 0.0,
+        "overtimeRate": 0.0,
+        "regularPay": 0.0,
+        "overtimePay": 0.0,
+        "totalPay": 0.0,
+        "trace": [
+          {
+            "id": "timecard.hoursWorked",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeHours",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularHours",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimeRate",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.regularPay",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "timecard.overtimePay",
+            "amount": 0.0,
+            "source": "dol-overtime"
+          },
+          {
+            "id": "timecard.totalPay",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    }
+  ]
+}

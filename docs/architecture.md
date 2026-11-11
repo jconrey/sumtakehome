@@ -305,6 +305,20 @@ Launch with the national calculator and the 9 no-wage-tax states, which cover ab
   `data/test-vectors/salary-to-hourly.json` from `tools/test-vectors/salary_to_hourly.py`, whose golden cases are
   778.113's four examples ($350 / 35 hours = $10; $375 / 40 = $9.38; $1,560 a month or $780 twice a month at 40 hours
   = $9). Not modeled: overtime (a note when hours pass 40), bonuses, taxes (a link fills in the paycheck calculator).
+- `/time-card-calculator` (November 2026; Ahrefs, US, November 11, 2026: "time card calculator" 92K a month, "time
+  clock calculator" 90K, "timecard calculator" 54K, "timesheet calculator" 33K, "time card calculator with lunch"
+  5.3K, biweekly variants about 1K; one page covers them through its title, two-week option and FAQ): clock-in,
+  clock-out and unpaid break minutes for each day of one or two workweeks (Sunday to Saturday labels; start with the
+  first day of your workweek). A clock-out earlier than the clock-in ran past midnight. Totals in hours:minutes and
+  decimal hours; an optional hourly rate gives pay with federal overtime (`federal.json`'s `overtime`) for each
+  workweek on its own (29 CFR 778.104, no averaging over two weeks). Optional rounding of each clock time to the
+  nearest 5, 6 or 15 minutes (29 CFR 785.48(b)); the regulation names no tie-break, so an exact midpoint (tenths, 3
+  minutes past) rounds up with RoundHalfUp. Breaks under 30 minutes are flagged with 785.18 and 785.19 (rest breaks are
+  hours worked; a meal period is ordinarily 30 minutes or more) but still subtracted as entered. Rules and verbatim
+  cites in `data/tax/<year>/time-card.json` (`timeCard`, read into `TaxTables.TimeCard`). `TimeCardCalculator` and its
+  twin `time-card.js`, checked against `data/test-vectors/time-card.json` from `tools/test-vectors/time_card.py`;
+  golden case 778.104's 30 hours then 50. Not modeled: state meal and rest break rules, state daily overtime (linked to
+  the state overtime pages), paid breaks, shift premiums.
 - `/no-tax-on-overtime-calculator`: the 2025 law's deduction for qualified overtime ("no tax on overtime calculator"
   14K, "overtime tax calculator" 6.2K, "overtime tax refund calculator" 3.1K and the "deduction" terms, nearly all
   difficulty under 5). `OvertimeDeductionCalculator` in Pay.Core and its twin `overtime-deduction.js`, checked against

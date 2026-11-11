@@ -1,0 +1,29 @@
+{
+  "_comment": "Federal rules the time card calculator uses for adding up hours worked. Read by TimeCardRules (Pay.Core) and time-card.js; pages quote each cite verbatim. Overtime itself is federal.json's overtime section. rounding.minutes are 29 CFR 785.48(b)'s three increments: 5 minutes, one-tenth of an hour (6 minutes) and a quarter of an hour (15 minutes). The regulation doesn't say which way an exact midpoint goes (only possible for tenths, at 3 minutes); the engines round it up with RoundHalfUp, like every other rounding on the site.",
+  "taxYear": 2026,
+  "timeCard": {
+    "rounding": {
+      "source": "cfr-785-48",
+      "cite": "It has been found that in some industries, particularly where time clocks are used, there has been the practice for many years of recording the employees' starting time and stopping time to the nearest 5 minutes, or to the nearest one-tenth or quarter of an hour. Presumably, this arrangement averages out so that the employees are fully compensated for all the time they actually work. For enforcement purposes this practice of computing working time will be accepted, provided that it is used in such a manner that it will not result, over a period of time, in failure to compensate the employees properly for all the time they have actually worked.",
+      "minutes": [5, 6, 15]
+    },
+    "workweek": {
+      "source": "cfr-778-105",
+      "cite": "An employee's workweek is a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods. It need not coincide with the calendar week but may begin on any day and at any hour of the day.",
+      "days": 7
+    },
+    "weekStandsAlone": {
+      "source": "cfr-778-104",
+      "cite": "The Act takes a single workweek as its standard and does not permit averaging of hours over 2 or more weeks. Thus, if an employee works 30 hours one week and 50 hours the next, he must receive overtime compensation for the overtime hours worked beyond the applicable maximum in the second week, even though the average number of hours worked in the 2 weeks is 40."
+    },
+    "restBreak": {
+      "source": "cfr-785-18",
+      "cite": "Rest periods of short duration, running from 5 minutes to about 20 minutes, are common in industry. They promote the efficiency of the employee and are customarily paid for as working time. They must be counted as hours worked."
+    },
+    "mealBreak": {
+      "source": "cfr-785-19",
+      "cite": "Bona fide meal periods are not worktime. Bona fide meal periods do not include coffee breaks or time for snacks. These are rest periods. The employee must be completely relieved from duty for the purposes of eating regular meals. Ordinarily 30 minutes or more is long enough for a bona fide meal period. A shorter period may be long enough under special conditions.",
+      "minutes": 30
+    }
+  }
+}

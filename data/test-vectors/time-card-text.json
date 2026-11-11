@@ -1,0 +1,178 @@
+{
+  "_comment": "What the time card page says, written by hand for a few results from time-card.json. Checked against TimeCardText.cs (xUnit) and time-card-text.js (Node) so live results read the same as the server render. Each case names a time-card.json case for its input.",
+  "cases": [
+    {
+      "timeCardCase": "Overtime: four 7:00 to 5:30 days and a 7:00 to 3:30 day, 30-minute lunch, $25/hour",
+      "answer": "48:00 worked, or 48 hours, including 8 hours of overtime: $1,300.00 before taxes at $25.00 an hour.",
+      "lines": [
+        ["Total hours", "48:00 (48 hours)"],
+        ["Regular hours", "40 hours"],
+        ["Overtime hours (over 40 in a workweek)", "8 hours"],
+        ["Regular pay (40 hours × $25.00)", "$1,000.00"],
+        ["Overtime pay (8 hours × $37.50)", "$300.00"],
+        ["Total pay", "$1,300.00"]
+      ],
+      "dayRows": [
+        ["Mon", "7:00 AM – 5:30 PM", "10:00", "10"],
+        ["Tue", "7:00 AM – 5:30 PM", "10:00", "10"],
+        ["Wed", "7:00 AM – 5:30 PM", "10:00", "10"],
+        ["Thu", "7:00 AM – 5:30 PM", "10:00", "10"],
+        ["Fri", "7:00 AM – 3:30 PM", "8:00", "8"]
+      ],
+      "notes": []
+    },
+    {
+      "timeCardCase": "Night shift: five 10:00 PM to 6:30 AM shifts with a 30-minute break, $18/hour",
+      "answer": "40:00 worked, or 40 hours: $720.00 before taxes at $18.00 an hour.",
+      "lines": [
+        ["Total hours", "40:00 (40 hours)"],
+        ["Regular hours", "40 hours"],
+        ["Overtime hours (over 40 in a workweek)", "0 hours"],
+        ["Regular pay (40 hours × $18.00)", "$720.00"],
+        ["Overtime pay (0 hours × $27.00)", "$0.00"],
+        ["Total pay", "$720.00"]
+      ],
+      "dayRows": [
+        ["Sun", "10:00 PM – 6:30 AM (next day)", "8:00", "8"],
+        ["Mon", "10:00 PM – 6:30 AM (next day)", "8:00", "8"],
+        ["Tue", "10:00 PM – 6:30 AM (next day)", "8:00", "8"],
+        ["Wed", "10:00 PM – 6:30 AM (next day)", "8:00", "8"],
+        ["Thu", "10:00 PM – 6:30 AM (next day)", "8:00", "8"]
+      ],
+      "notes": [
+        "A clock-out earlier than the clock-in counts as the next day, for a shift past midnight."
+      ]
+    },
+    {
+      "timeCardCase": "29 CFR 778.104: 30 hours one week and 50 the next, $10/hour",
+      "answer": "80:00 worked, or 80 hours, including 10 hours of overtime: $850.00 before taxes at $10.00 an hour.",
+      "lines": [
+        ["Week 1", "30:00 (30 hours)"],
+        ["Week 2", "50:00 (50 hours)"],
+        ["Total hours", "80:00 (80 hours)"],
+        ["Regular hours", "70 hours"],
+        ["Overtime hours (over 40 in a workweek)", "10 hours"],
+        ["Regular pay (70 hours × $10.00)", "$700.00"],
+        ["Overtime pay (10 hours × $15.00)", "$150.00"],
+        ["Total pay", "$850.00"]
+      ],
+      "dayRows": [
+        ["Mon (week 1)", "8:00 AM – 2:00 PM", "6:00", "6"],
+        ["Tue (week 1)", "8:00 AM – 2:00 PM", "6:00", "6"],
+        ["Wed (week 1)", "8:00 AM – 2:00 PM", "6:00", "6"],
+        ["Thu (week 1)", "8:00 AM – 2:00 PM", "6:00", "6"],
+        ["Fri (week 1)", "8:00 AM – 2:00 PM", "6:00", "6"],
+        ["Mon (week 2)", "7:00 AM – 5:00 PM", "10:00", "10"],
+        ["Tue (week 2)", "7:00 AM – 5:00 PM", "10:00", "10"],
+        ["Wed (week 2)", "7:00 AM – 5:00 PM", "10:00", "10"],
+        ["Thu (week 2)", "7:00 AM – 5:00 PM", "10:00", "10"],
+        ["Fri (week 2)", "7:00 AM – 5:00 PM", "10:00", "10"]
+      ],
+      "notes": [
+        "Overtime is figured for each workweek on its own: federal law doesn't average hours over two weeks."
+      ]
+    },
+    {
+      "timeCardCase": "Hours only, no rate",
+      "answer": "40:00 worked, or 40 hours. Add your hourly rate to see your pay.",
+      "lines": [
+        ["Total hours", "40:00 (40 hours)"],
+        ["Regular hours", "40 hours"],
+        ["Overtime hours (over 40 in a workweek)", "0 hours"]
+      ],
+      "dayRows": [
+        ["Mon", "8:30 AM – 5:15 PM", "8:00", "8"],
+        ["Tue", "8:30 AM – 5:15 PM", "8:00", "8"],
+        ["Wed", "8:30 AM – 5:15 PM", "8:00", "8"],
+        ["Thu", "8:30 AM – 5:15 PM", "8:00", "8"],
+        ["Fri", "8:30 AM – 5:15 PM", "8:00", "8"]
+      ],
+      "notes": []
+    },
+    {
+      "timeCardCase": "Short 15-minute break, $20/hour",
+      "answer": "4:15 worked, or 4.25 hours: $85.00 before taxes at $20.00 an hour.",
+      "lines": [
+        ["Total hours", "4:15 (4.25 hours)"],
+        ["Regular hours", "4.25 hours"],
+        ["Overtime hours (over 40 in a workweek)", "0 hours"],
+        ["Regular pay (4.25 hours × $20.00)", "$85.00"],
+        ["Overtime pay (0 hours × $30.00)", "$0.00"],
+        ["Total pay", "$85.00"]
+      ],
+      "dayRows": [
+        ["Mon", "9:00 AM – 1:30 PM", "4:15", "4.25"]
+      ],
+      "notes": [
+        "One day has an unpaid break under 30 minutes. Federal rules count short rest breaks as hours worked; a meal break is ordinarily 30 minutes or more, so check that it's really unpaid."
+      ]
+    },
+    {
+      "timeCardCase": "A day with only a clock-in isn't counted",
+      "answer": "8:00 worked, or 8 hours: $160.00 before taxes at $20.00 an hour.",
+      "lines": [
+        ["Total hours", "8:00 (8 hours)"],
+        ["Regular hours", "8 hours"],
+        ["Overtime hours (over 40 in a workweek)", "0 hours"],
+        ["Regular pay (8 hours × $20.00)", "$160.00"],
+        ["Overtime pay (0 hours × $30.00)", "$0.00"],
+        ["Total pay", "$160.00"]
+      ],
+      "dayRows": [
+        ["Tue", "9:00 AM – 5:30 PM", "8:00", "8"]
+      ],
+      "notes": [
+        "A day with only one of its times entered isn't counted."
+      ]
+    },
+    {
+      "timeCardCase": "Nearest 15 minutes: 8:07 rounds down and 4:53 PM rounds up, 8:08 rounds up",
+      "answer": "16:30 worked, or 16.5 hours: $330.00 before taxes at $20.00 an hour.",
+      "lines": [
+        ["Total hours", "16:30 (16.5 hours)"],
+        ["Regular hours", "16.5 hours"],
+        ["Overtime hours (over 40 in a workweek)", "0 hours"],
+        ["Regular pay (16.5 hours × $20.00)", "$330.00"],
+        ["Overtime pay (0 hours × $30.00)", "$0.00"],
+        ["Total pay", "$330.00"]
+      ],
+      "dayRows": [
+        ["Mon", "8:00 AM – 5:00 PM", "8:30", "8.5"],
+        ["Tue", "8:15 AM – 4:45 PM", "8:00", "8"]
+      ],
+      "notes": [
+        "Clock times rounded to the nearest 15 minutes. Federal rules accept rounding only if, over time, it doesn't shortchange you for time you actually worked."
+      ]
+    },
+    {
+      "timeCardCase": "Nearest 15 minutes past midnight: an 11:58 PM clock-in rounds to midnight",
+      "answer": "5:30 worked, or 5.5 hours: $110.00 before taxes at $20.00 an hour.",
+      "lines": [
+        ["Total hours", "5:30 (5.5 hours)"],
+        ["Regular hours", "5.5 hours"],
+        ["Overtime hours (over 40 in a workweek)", "0 hours"],
+        ["Regular pay (5.5 hours × $20.00)", "$110.00"],
+        ["Overtime pay (0 hours × $30.00)", "$0.00"],
+        ["Total pay", "$110.00"]
+      ],
+      "dayRows": [
+        ["Sun", "12:00 AM (next day) – 6:00 AM (next day)", "5:30", "5.5"]
+      ],
+      "notes": [
+        "Clock times rounded to the nearest 15 minutes. Federal rules accept rounding only if, over time, it doesn't shortchange you for time you actually worked.",
+        "A clock-out earlier than the clock-in counts as the next day, for a shift past midnight."
+      ]
+    },
+    {
+      "timeCardCase": "Nothing entered",
+      "answer": "Enter a clock-in and clock-out time for each day you worked to add up your hours.",
+      "lines": [
+        ["Total hours", "0:00 (0 hours)"],
+        ["Regular hours", "0 hours"],
+        ["Overtime hours (over 40 in a workweek)", "0 hours"]
+      ],
+      "dayRows": [],
+      "notes": []
+    }
+  ]
+}
