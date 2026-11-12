@@ -1,0 +1,91 @@
+{
+  "_comment": "What the PTO page's time-off planner says, written by hand for a few plans from pto-planner.json. Checked against PlannerText.cs (xUnit) and pto-planner-text.js (Node) so live results read the same as the server render. Each case names a pto-planner.json case for its input. breakRows and notes are compared in full; ideaRows and holidayRows only as far as listed.",
+  "cases": [
+    {
+      "plannerCase": "no carryover at all",
+      "answer": "Use 17 PTO days (136 hours) for 54 days off in 11 breaks by January 4, 2027.",
+      "breakRows": [
+        ["Fri, Jan 16 – Mon, Jan 19, 2026", "4 days off", "1 PTO day (8 hours)", "Martin Luther King Jr. Day", "20.62 hours"],
+        ["Fri, Feb 13 – Mon, Feb 16, 2026", "4 days off", "1 PTO day (8 hours)", "Washington's Birthday (Presidents Day)", "21.86 hours"],
+        ["Fri, May 22 – Mon, May 25, 2026", "4 days off", "1 PTO day (8 hours)", "Memorial Day", "46.2 hours"],
+        ["Sat, Jun 13 – Sun, Jun 21, 2026", "9 days off", "4 PTO days (32 hours)", "Juneteenth", "23.44 hours"],
+        ["Thu, Jul 2 – Sun, Jul 5, 2026", "4 days off", "1 PTO day (8 hours)", "Independence Day", "20.06 hours"],
+        ["Fri, Sep 4 – Mon, Sep 7, 2026", "4 days off", "1 PTO day (8 hours)", "Labor Day", "35.16 hours"],
+        ["Fri, Oct 9 – Mon, Oct 12, 2026", "4 days off", "1 PTO day (8 hours)", "Columbus Day", "36.4 hours"],
+        ["Sat, Nov 7 – Sun, Nov 15, 2026", "9 days off", "4 PTO days (32 hours)", "Veterans Day", "18.26 hours"],
+        ["Thu, Nov 26 – Sun, Nov 29, 2026", "4 days off", "1 PTO day (8 hours)", "Thanksgiving", "14.88 hours"],
+        ["Thu, Dec 24 – Sun, Dec 27, 2026", "4 days off", "1 PTO day (8 hours)", "Christmas Day", "11.5 hours"],
+        ["Thu, Dec 31, 2026 – Sun, Jan 3, 2027", "4 days off", "1 PTO day (8 hours)", "New Year's Day", "8.12 hours"]
+      ],
+      "ideaRows": [],
+      "holidayRows": [
+        ["Mon, Jan 19, 2026", "Martin Luther King Jr. Day"],
+        ["Mon, Feb 16, 2026", "Washington's Birthday (Presidents Day)"]
+      ],
+      "notes": [
+        "Days off include the weekends and holidays inside each break; each PTO day uses 8 hours.",
+        "Balance on January 4, 2027: 0 hours, after 120.12 hours added over 26 paychecks.",
+        "8.12 hours would be lost at the end of December under your carryover limit. Take more time off before then to use it."
+      ]
+    },
+    {
+      "plannerCase": "cap: spending makes room to keep earning",
+      "answer": "Use 42 PTO days (336 hours) for 91 days off in 11 breaks by November 11, 2027.",
+      "breakRows": [
+        ["Sat, Nov 21 – Sun, Nov 29, 2026", "9 days off", "4 PTO days (32 hours)", "Thanksgiving", "168 hours"],
+        ["Sat, Dec 19 – Sun, Dec 27, 2026", "9 days off", "4 PTO days (32 hours)", "Christmas Day", "148.3 hours"],
+        ["Thu, Dec 31, 2026 – Sun, Jan 3, 2027", "4 days off", "1 PTO day (8 hours)", "New Year's Day", "140.3 hours"],
+        ["Sat, Jan 9 – Mon, Jan 18, 2027", "10 days off", "5 PTO days (40 hours)", "Martin Luther King Jr. Day", "112.6 hours"],
+        ["Sat, Feb 6 – Mon, Feb 15, 2027", "10 days off", "5 PTO days (40 hours)", "Washington's Birthday (Presidents Day)", "84.9 hours"],
+        ["Sat, May 22 – Mon, May 31, 2027", "10 days off", "5 PTO days (40 hours)", "Memorial Day", "87.95 hours"],
+        ["Sat, Jun 12 – Sun, Jun 20, 2027", "9 days off", "4 PTO days (32 hours)", "Juneteenth", "62.1 hours"],
+        ["Sat, Jun 26 – Mon, Jul 5, 2027", "10 days off", "5 PTO days (40 hours)", "Independence Day", "34.4 hours"],
+        ["Sat, Aug 28 – Mon, Sep 6, 2027", "10 days off", "5 PTO days (40 hours)", "Labor Day", "19 hours"],
+        ["Fri, Oct 8 – Mon, Oct 11, 2027", "4 days off", "1 PTO day (8 hours)", "Columbus Day", "29.45 hours"],
+        ["Sat, Nov 6 – Thu, Nov 11, 2027", "6 days off", "3 PTO days (24 hours)", "Veterans Day", "17.75 hours"]
+      ],
+      "ideaRows": [],
+      "holidayRows": [
+        ["Thu, Nov 26, 2026", "Thanksgiving"],
+        ["Fri, Dec 25, 2026", "Christmas Day"],
+        ["Fri, Jan 1, 2027", "New Year's Day"]
+      ],
+      "notes": [
+        "Days off include the weekends and holidays inside each break; each PTO day uses 8 hours.",
+        "Balance on November 11, 2027: 17.75 hours, after 153.75 hours added over 26 paychecks.",
+        "The cap keeps 6.15 hours of PTO from being added, even with these breaks."
+      ]
+    },
+    {
+      "plannerCase": "nothing saved and nothing earned: no plan",
+      "answer": "Your PTO doesn't cover a day off next to a holiday in the next 12 months. Check your balance, PTO per paycheck and reserve.",
+      "breakRows": [],
+      "ideaRows": [
+        ["Thu, Nov 26 – Sun, Nov 29, 2026", "4 days off", "1 PTO day (8 hours)", "Thanksgiving"],
+        ["Thu, Dec 24 – Sun, Dec 27, 2026", "4 days off", "1 PTO day (8 hours)", "Christmas Day"]
+      ],
+      "holidayRows": [],
+      "notes": [
+        "Balance on November 11, 2027: 0 hours, after 0 hours added over 26 paychecks."
+      ]
+    },
+    {
+      "plannerCase": "no holidays: no breaks",
+      "answer": "Pick your holidays to see the best days to take off.",
+      "breakRows": [],
+      "ideaRows": [],
+      "holidayRows": [],
+      "notes": [
+        "Balance on November 11, 2027: 160.12 hours, after 120.12 hours added over 26 paychecks."
+      ]
+    },
+    {
+      "plannerCase": "no workday length: no plan",
+      "answer": "Enter the hours in your workday above to plan days off around your holidays.",
+      "breakRows": [],
+      "ideaRows": [],
+      "holidayRows": [],
+      "notes": []
+    }
+  ]
+}

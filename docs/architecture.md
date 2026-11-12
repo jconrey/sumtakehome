@@ -370,7 +370,26 @@ PTO a year ÷ paychecks a year (`payPeriods`, Pub 15-T), never rounded; the cap 
 cent. A payout's withholding quotes Publication 15 section 7 (`vacationPay`). `PtoCalculator` and its twin `pto.js`,
 checked against `data/test-vectors/pto.json` from `tools/test-vectors/pto.py`; no official worked example exists. Not
 modeled: time off taken, waiting periods, tenure tiers, rollover or use-it-or-lose-it rules, employer rounding, and
-any state or local leave or payout law.
+any state or local leave or payout law (the planner below models rollover and time off for its own 12 months).
+
+**PTO time-off planner (November 2026).** A section of `/pto-calculator`, not its own page: Ahrefs (US, November 12,
+2026) shows "pto planner" 150 a month, "maximize pto" 100, "pto optimizer" 70, "time off planner" 60, so the planner
+rides on the 3.9K "pto calculator" page and makes it more useful than accrual-only competitors. The reader picks a
+holiday preset (federal 11, federal + day after Thanksgiving, the big six, none), ticks or unticks holidays, adds up to
+three of their own days, and enters a next payday, a carryover limit and a reserve; PTO per paycheck, balance, cap and
+workday come from the calculator above. Holiday rules live in `data/tax/<year>/holidays.json` (section `holidays`): the
+legal public holidays of 5 U.S.C. 6103(a) as rules (fixed date or nth weekday), OPM's weekend rule quoted (Saturday to
+Friday, Sunday to Monday; the reader can turn it off), and employer days defined from other holidays or Easter, so they
+carry no figures. The planner (`TimeOffPlanner` and its twin `pto-planner.js`, checked against
+`data/test-vectors/pto-planner.json` from `tools/test-vectors/pto_planner.py`, which spells out the algorithm):
+365 days from today; paydays add PTO up to the cap, December 31 cuts to the carryover; candidate breaks are runs bounded
+by workdays, up to 16 days, holding a holiday and 1-9 PTO days, ranked by days off per PTO day; a greedy pass takes the
+best affordable break first and may swap breaks for a longer one around them when it adds more days than PTO days; the
+balance never drops below the reserve. Golden cases: OPM's published 2026 and 2027 holiday schedules. The server renders
+the plan from the build date; the page replans from the visitor's date. Not modeled: non-Monday-to-Friday schedules,
+blackout dates and approval, anniversary-year carryover, partial PTO days, and spending to avoid a forfeit when no
+break is more days than PTO days (the page warns instead). Update each January with the folder: confirm 6103 and
+OPM's page.
 
 **Claude Code build order for Phase 1**
 

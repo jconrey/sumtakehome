@@ -13,6 +13,10 @@
   --sign-ink: #f4f6f7;
   --sign-muted: #b7c0c8;
   --focus: #1d5aa6;
+  --pto: #ffd21f;           /* time-off planner: PTO days, holidays */
+  --pto-ink: #1b2126;
+  --holiday: #1d5aa6;
+  --holiday-ink: #ffffff;
   --radius: 6px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -31,6 +35,8 @@
     --link: #8fb8f0;
     --sign: #232b32;
     --focus: #8fb8f0;
+    --holiday: #8fb8f0;
+    --holiday-ink: #111518;
     color-scheme: dark;
   }
 }
@@ -43,6 +49,8 @@
   --link: #8fb8f0;
   --sign: #232b32;
   --focus: #8fb8f0;
+  --holiday: #8fb8f0;
+  --holiday-ink: #111518;
   color-scheme: dark;
 }
 
@@ -560,3 +568,41 @@ html.embed body { background: var(--bg); }
 .day-table caption { text-align: left; color: var(--sign-muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 650; padding-bottom: .25rem; }
 .day-table th, .day-table td { color: var(--sign-ink); border-bottom-color: rgb(255 255 255 / .12); padding: .35rem .4rem; }
 .day-table thead th { color: var(--sign-muted); }
+
+/* PTO time-off planner: holiday picks, the plan as cards, a 12-month calendar (fits 390px: months stack) */
+.planner { margin: 2rem 0; }
+.planner-form { margin: 1rem 0; }
+.planner input[type="date"] {
+  font: inherit; font-weight: 500; color: var(--ink); background: var(--bg); width: 100%; max-width: 14rem;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem .6rem;
+}
+.holiday-picks { border: 0; padding: 0; margin: 1.1rem 0 0; min-width: 0; }
+.holiday-picks legend { font-weight: 650; font-size: .95rem; padding: 0; margin-bottom: .2rem; }
+.holiday-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+@media (max-width: 560px) { .holiday-columns { grid-template-columns: minmax(0, 1fr); } }
+.holiday-columns label, .holiday-move { display: flex; gap: .5rem; align-items: flex-start; padding: .2rem 0; font-size: .95rem; }
+.holiday-columns input[type="checkbox"], .holiday-move input { margin-top: .3rem; }
+.holiday-columns input[type="date"] { display: block; margin: .3rem 0; }
+.holiday-group { font-size: .8rem; color: var(--ink-muted); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; margin: .7rem 0 .15rem; }
+.holiday-move { margin-top: .6rem; }
+.planner-results { position: static; margin: 1rem 0; }
+.break-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .6rem; }
+.break-list:empty { display: none; }
+.break-list li { border: 1px solid var(--line); border-left: 5px solid var(--pto); border-radius: var(--radius); padding: .6rem .8rem; min-width: 0; }
+.break-list p { margin: 0; }
+.break-when { font-weight: 700; }
+.break-around { font-size: .9rem; color: var(--ink-muted); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .85rem; color: var(--ink-muted); margin-top: 1.25rem; }
+.cal-key { display: inline-block; width: .95rem; height: .95rem; border-radius: 3px; vertical-align: -2px; margin-right: .2rem; border: 1px solid var(--line); }
+.cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.25rem; margin: .6rem 0 1.25rem; }
+.cal-month { font-size: .85rem; table-layout: fixed; }
+.cal-month caption { font-weight: 700; text-align: left; padding-bottom: .25rem; }
+.cal-month th, .cal-month td { padding: .22rem 0; text-align: center; border: 0; }
+.cal-month thead th { font-size: .75rem; }
+.cal-month td { border-radius: 4px; }
+.cal-weekend { background: var(--surface); color: var(--ink-muted); }
+.cal-holiday { background: var(--holiday); color: var(--holiday-ink); font-weight: 700; }
+.cal-pto { background: var(--pto); color: var(--pto-ink); font-weight: 700; }
+.cal-out { color: var(--ink-muted); opacity: .45; }
+.cal-payday { box-shadow: inset 0 -3px 0 var(--ink-muted); }
+.cal-key.cal-payday { background: var(--bg); }

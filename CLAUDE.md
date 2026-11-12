@@ -32,6 +32,7 @@ python3 tools/test-vectors/state_overtime.py > data/test-vectors/state-overtime.
 python3 tools/test-vectors/time_card.py > data/test-vectors/time-card.json  # time card
 python3 tools/test-vectors/contractor_tax.py > data/test-vectors/contractor-tax.json  # 1099 tax calculator
 python3 tools/test-vectors/pto.py > data/test-vectors/pto.json  # PTO accrual
+python3 tools/test-vectors/pto_planner.py > data/test-vectors/pto-planner.json  # PTO time-off planner
 python3 tools/review/packet.py --pdf        # reviewer's packet into out/review-packet (needs the site running)
 ```
 

@@ -1,0 +1,4299 @@
+{
+  "tolerance": 1e-06,
+  "cases": [
+    {
+      "name": "federal holidays, biweekly, 40 hours now",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 12.62
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 13.86
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 5.86
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 7.1
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 8.34
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 32.68
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 5.3
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 6.54
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 17.02
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 22.88
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 8.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 19,
+        "ptoHours": 152.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 8.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 152.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 8.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "calendar 2026 shows OPM's 2026 dates",
+      "input": {
+        "start": "2026-01-01",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-01-02",
+        "balance": "0",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "holidays": [
+          {
+            "date": "2026-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2026-01-19",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2026-02-16",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2026-05-25",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2026-06-19",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2026-07-03",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2026-11-11",
+            "name": "Veterans Day"
+          },
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 526,
+        "breaks": [
+          {
+            "start": "2026-01-16",
+            "end": "2026-01-19",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 1.24
+          },
+          {
+            "start": "2026-02-13",
+            "end": "2026-02-16",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 2.48
+          },
+          {
+            "start": "2026-05-22",
+            "end": "2026-05-25",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 26.82
+          },
+          {
+            "start": "2026-06-18",
+            "end": "2026-06-21",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 23.44
+          },
+          {
+            "start": "2026-07-02",
+            "end": "2026-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 20.06
+          },
+          {
+            "start": "2026-09-04",
+            "end": "2026-09-07",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 35.16
+          },
+          {
+            "start": "2026-10-09",
+            "end": "2026-10-12",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 41.02
+          },
+          {
+            "start": "2026-11-07",
+            "end": "2026-11-15",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 18.26
+          },
+          {
+            "start": "2026-11-26",
+            "end": "2026-11-29",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 14.88
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 16.12
+          }
+        ],
+        "ideas": [
+          {
+            "start": "2026-01-01",
+            "end": "2026-01-04",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": null
+          }
+        ],
+        "daysOff": 45,
+        "ptoDays": 13,
+        "ptoHours": 104.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 16.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 104.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 16.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "calendar 2027 shows OPM's 2027 dates and New Year's 2028 on Friday, December 31",
+      "input": {
+        "start": "2027-01-01",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2027-01-08",
+        "balance": "0",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "holidays": [
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          },
+          {
+            "date": "2027-11-25",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2027-12-24",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-12-31",
+            "name": "New Year's Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 527,
+        "breaks": [
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 5.86
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 34.82
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 7.44
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 4.06
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 19.16
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 20.4
+          },
+          {
+            "start": "2027-11-11",
+            "end": "2027-11-14",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 26.26
+          },
+          {
+            "start": "2027-11-25",
+            "end": "2027-11-28",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 22.88
+          },
+          {
+            "start": "2027-12-23",
+            "end": "2027-12-26",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 19.5
+          }
+        ],
+        "ideas": [
+          {
+            "start": "2027-01-01",
+            "end": "2027-01-04",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": null
+          }
+        ],
+        "daysOff": 41,
+        "ptoDays": 12,
+        "ptoHours": 96.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 24.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 96.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 24.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "weekend holidays not moved: July 4, 2026 is a Saturday",
+      "input": {
+        "start": "2026-06-01",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "none",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-06-05",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-06-01",
+        "end": "2027-05-31",
+        "holidays": [
+          {
+            "date": "2026-06-19",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2026-07-04",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2026-11-11",
+            "name": "Veterans Day"
+          },
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 471,
+        "breaks": [
+          {
+            "start": "2026-06-13",
+            "end": "2026-06-21",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 12.62
+          },
+          {
+            "start": "2026-09-04",
+            "end": "2026-09-07",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 32.34
+          },
+          {
+            "start": "2026-10-09",
+            "end": "2026-10-12",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 38.2
+          },
+          {
+            "start": "2026-11-07",
+            "end": "2026-11-15",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 15.44
+          },
+          {
+            "start": "2026-11-26",
+            "end": "2026-11-29",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 12.06
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 13.3
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 5.3
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 6.54
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 7.78
+          },
+          {
+            "start": "2027-05-22",
+            "end": "2027-05-31",
+            "days": 10,
+            "ptoDays": 5,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 0.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 20,
+        "ptoHours": 160.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 0.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 160.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 0.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "employer holidays and custom dates, Christmas Eve and Christmas on one Friday in 2027",
+      "input": {
+        "start": "2027-01-01",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas",
+          "day-after-thanksgiving",
+          "christmas-eve",
+          "new-years-eve",
+          "good-friday"
+        ],
+        "custom": [
+          "2027-03-15",
+          "2027-08-20",
+          "not a date"
+        ],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2027-01-08",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "holidays": [
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-03-15",
+            "name": "Your day off"
+          },
+          {
+            "date": "2027-03-26",
+            "name": "Good Friday"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-08-20",
+            "name": "Your day off"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          },
+          {
+            "date": "2027-11-25",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2027-11-26",
+            "name": "Day after Thanksgiving"
+          },
+          {
+            "date": "2027-12-24",
+            "name": "Christmas Day and Christmas Eve"
+          },
+          {
+            "date": "2027-12-31",
+            "name": "New Year's Day and New Year's Eve"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 671,
+        "breaks": [
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 36.62
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 37.86
+          },
+          {
+            "start": "2027-03-12",
+            "end": "2027-03-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Your day off"
+            ],
+            "balanceAfter": 39.1
+          },
+          {
+            "start": "2027-03-20",
+            "end": "2027-03-28",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Good Friday"
+            ],
+            "balanceAfter": 11.72
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 26.82
+          },
+          {
+            "start": "2027-06-17",
+            "end": "2027-06-20",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 23.44
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 20.06
+          },
+          {
+            "start": "2027-08-19",
+            "end": "2027-08-22",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Your day off"
+            ],
+            "balanceAfter": 25.92
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 27.16
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 28.4
+          },
+          {
+            "start": "2027-11-11",
+            "end": "2027-11-14",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 34.26
+          },
+          {
+            "start": "2027-11-20",
+            "end": "2027-11-28",
+            "days": 9,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Thanksgiving",
+              "Day after Thanksgiving"
+            ],
+            "balanceAfter": 10.26
+          },
+          {
+            "start": "2027-12-23",
+            "end": "2027-12-26",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day and Christmas Eve"
+            ],
+            "balanceAfter": 11.5
+          }
+        ],
+        "ideas": [],
+        "daysOff": 62,
+        "ptoDays": 18,
+        "ptoHours": 144.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 16.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 144.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 16.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "the big six with a large balance builds long breaks",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "memorial",
+          "independence",
+          "labor",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "6.15",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "160",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 300,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 134.15
+          },
+          {
+            "start": "2026-12-19",
+            "end": "2026-12-27",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 114.45
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 106.45
+          },
+          {
+            "start": "2027-05-22",
+            "end": "2027-06-06",
+            "days": 16,
+            "ptoDays": 9,
+            "ptoHours": 72.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 108.25
+          },
+          {
+            "start": "2027-06-26",
+            "end": "2027-07-11",
+            "days": 16,
+            "ptoDays": 9,
+            "ptoHours": 72.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 48.55
+          },
+          {
+            "start": "2027-08-28",
+            "end": "2027-09-12",
+            "days": 16,
+            "ptoDays": 9,
+            "ptoHours": 72.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 7.3
+          }
+        ],
+        "ideas": [],
+        "daysOff": 70,
+        "ptoDays": 36,
+        "ptoHours": 288.0,
+        "accrued": 159.9,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 31.9,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 6.15,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 159.9,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 288.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 31.9,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "no holidays: no breaks",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [],
+        "paydays": 26,
+        "candidates": 0,
+        "breaks": [],
+        "ideas": [],
+        "daysOff": 0,
+        "ptoDays": 0,
+        "ptoHours": 0.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 160.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 160.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "no workday length: no plan",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 0,
+        "breaks": [],
+        "ideas": [],
+        "daysOff": 0,
+        "ptoDays": 0,
+        "ptoHours": 0.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 160.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 160.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "nothing saved and nothing earned: no plan",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "0",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "0",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 525,
+        "breaks": [],
+        "ideas": [
+          {
+            "start": "2026-11-26",
+            "end": "2026-11-29",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-06-17",
+            "end": "2027-06-20",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": null
+          }
+        ],
+        "daysOff": 0,
+        "ptoDays": 0,
+        "ptoHours": 0.0,
+        "accrued": 0.0,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 0.0,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "cap: spending makes room to keep earning",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "6.15",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "200",
+        "cap": "200",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 168.0
+          },
+          {
+            "start": "2026-12-19",
+            "end": "2026-12-27",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 148.3
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 140.3
+          },
+          {
+            "start": "2027-01-09",
+            "end": "2027-01-18",
+            "days": 10,
+            "ptoDays": 5,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 112.6
+          },
+          {
+            "start": "2027-02-06",
+            "end": "2027-02-15",
+            "days": 10,
+            "ptoDays": 5,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 84.9
+          },
+          {
+            "start": "2027-05-22",
+            "end": "2027-05-31",
+            "days": 10,
+            "ptoDays": 5,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 87.95
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 62.1
+          },
+          {
+            "start": "2027-06-26",
+            "end": "2027-07-05",
+            "days": 10,
+            "ptoDays": 5,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 34.4
+          },
+          {
+            "start": "2027-08-28",
+            "end": "2027-09-06",
+            "days": 10,
+            "ptoDays": 5,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 19.0
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 29.45
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 17.75
+          }
+        ],
+        "ideas": [],
+        "daysOff": 91,
+        "ptoDays": 42,
+        "ptoHours": 336.0,
+        "accrued": 153.75,
+        "lostToCap": 6.15,
+        "forfeited": 0.0,
+        "endBalance": 17.75,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 6.15,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 153.75,
+            "source": null
+          },
+          {
+            "id": "plan.lostToCap",
+            "amount": 6.15,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 336.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 17.75,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "use it or lose it at year end",
+      "input": {
+        "start": "2026-01-05",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-01-09",
+        "balance": "120",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "40",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-01-05",
+        "end": "2027-01-04",
+        "holidays": [
+          {
+            "date": "2026-01-19",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2026-02-16",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2026-05-25",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2026-06-19",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2026-07-03",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2026-11-11",
+            "name": "Veterans Day"
+          },
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 533,
+        "breaks": [
+          {
+            "start": "2026-01-10",
+            "end": "2026-01-19",
+            "days": 10,
+            "ptoDays": 5,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 84.62
+          },
+          {
+            "start": "2026-02-13",
+            "end": "2026-02-16",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 85.86
+          },
+          {
+            "start": "2026-05-22",
+            "end": "2026-05-25",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 110.2
+          },
+          {
+            "start": "2026-06-13",
+            "end": "2026-06-21",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 87.44
+          },
+          {
+            "start": "2026-06-27",
+            "end": "2026-07-05",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 60.06
+          },
+          {
+            "start": "2026-09-04",
+            "end": "2026-09-07",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 75.16
+          },
+          {
+            "start": "2026-10-09",
+            "end": "2026-10-12",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 76.4
+          },
+          {
+            "start": "2026-11-07",
+            "end": "2026-11-15",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 58.26
+          },
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 30.88
+          },
+          {
+            "start": "2026-12-19",
+            "end": "2026-12-27",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 3.5
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 0.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 75,
+        "ptoDays": 30,
+        "ptoHours": 240.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 0.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 240.0,
+            "source": null
+          },
+          {
+            "id": "plan.forfeited",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 0.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "no carryover at all",
+      "input": {
+        "start": "2026-01-05",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-01-09",
+        "balance": "24",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "0",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-01-05",
+        "end": "2027-01-04",
+        "holidays": [
+          {
+            "date": "2026-01-19",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2026-02-16",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2026-05-25",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2026-06-19",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2026-07-03",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2026-09-07",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2026-10-12",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2026-11-11",
+            "name": "Veterans Day"
+          },
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 533,
+        "breaks": [
+          {
+            "start": "2026-01-16",
+            "end": "2026-01-19",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 20.62
+          },
+          {
+            "start": "2026-02-13",
+            "end": "2026-02-16",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 21.86
+          },
+          {
+            "start": "2026-05-22",
+            "end": "2026-05-25",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 46.2
+          },
+          {
+            "start": "2026-06-13",
+            "end": "2026-06-21",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 23.44
+          },
+          {
+            "start": "2026-07-02",
+            "end": "2026-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 20.06
+          },
+          {
+            "start": "2026-09-04",
+            "end": "2026-09-07",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 35.16
+          },
+          {
+            "start": "2026-10-09",
+            "end": "2026-10-12",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 36.4
+          },
+          {
+            "start": "2026-11-07",
+            "end": "2026-11-15",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 18.26
+          },
+          {
+            "start": "2026-11-26",
+            "end": "2026-11-29",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 14.88
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 11.5
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 8.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 54,
+        "ptoDays": 17,
+        "ptoHours": 136.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 8.12,
+        "endBalance": 0.0,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 136.0,
+            "source": null
+          },
+          {
+            "id": "plan.forfeited",
+            "amount": 8.12,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "keep a reserve of 40 hours",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "64",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": "40"
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-26",
+            "end": "2026-11-29",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 60.62
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 61.86
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 53.86
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 55.1
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 56.34
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 80.68
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 53.3
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 54.54
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 65.02
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 70.88
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 56.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 51,
+        "ptoDays": 16,
+        "ptoHours": 128.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 56.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 128.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 56.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ten-hour days",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "5",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "60",
+        "cap": "",
+        "hoursPerDay": "10",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 25.0
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 25.0
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 15.0
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 15.0
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 15.0
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 40.0
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 40.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 5.0
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 5.0
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 15.0
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 10.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 20.0
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 30.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 0.0
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 19,
+        "ptoHours": 190.0,
+        "accrued": 130.0,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 0.0,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 5.0,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 130.0,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 190.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "weekly pay, blank next payday starts the first Friday",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "2.31",
+        "frequency": "weekly",
+        "nextPayday": "",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 52,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 14.93
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 13.86
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 8.17
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 7.1
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 8.34
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 34.99
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 7.61
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 6.54
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 19.33
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 22.88
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 8.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 19,
+        "ptoHours": 152.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 8.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 2.31,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 152.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 8.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "biweekly, next payday given in the past rolls forward",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "4.62",
+        "frequency": "biweekly",
+        "nextPayday": "2026-10-09",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 12.62
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 13.86
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 5.86
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 7.1
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 8.34
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 32.68
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 5.3
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 6.54
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 17.02
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 22.88
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 8.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 19,
+        "ptoHours": 152.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 8.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 4.62,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 152.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 8.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "semimonthly pay",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "5",
+        "frequency": "semimonthly",
+        "nextPayday": "",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 24,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 13.0
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 15.0
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 12.0
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 9.0
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 6.0
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 33.0
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 11.0
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 8.0
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 20.0
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 22.0
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 8.0
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 19,
+        "ptoHours": 152.0,
+        "accrued": 120.0,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 8.0,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 5.0,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 152.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 8.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly pay",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "10",
+        "frequency": "monthly",
+        "nextPayday": "",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 12,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 8.0
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 10.0
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 12.0
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 4.0
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 6.0
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 28.0
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 6.0
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 8.0
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 20.0
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 22.0
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 8.0
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 19,
+        "ptoHours": 152.0,
+        "accrued": 120.0,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 8.0,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 10.0,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.0,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 152.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 8.0,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown frequency counts as weekly",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "2.31",
+        "frequency": "daily",
+        "nextPayday": "2026-11-13",
+        "balance": "40",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "",
+        "reserve": ""
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 52,
+        "candidates": 525,
+        "breaks": [
+          {
+            "start": "2026-11-21",
+            "end": "2026-11-29",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": 14.93
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": 13.86
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": 8.17
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": 7.1
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": 8.34
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": 34.99
+          },
+          {
+            "start": "2027-06-12",
+            "end": "2027-06-20",
+            "days": 9,
+            "ptoDays": 4,
+            "ptoHours": 32.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": 7.61
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": 6.54
+          },
+          {
+            "start": "2027-09-03",
+            "end": "2027-09-06",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Labor Day"
+            ],
+            "balanceAfter": 19.33
+          },
+          {
+            "start": "2027-10-08",
+            "end": "2027-10-11",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Columbus Day"
+            ],
+            "balanceAfter": 22.88
+          },
+          {
+            "start": "2027-11-06",
+            "end": "2027-11-11",
+            "days": 6,
+            "ptoDays": 3,
+            "ptoHours": 24.0,
+            "holidays": [
+              "Veterans Day"
+            ],
+            "balanceAfter": 8.12
+          }
+        ],
+        "ideas": [],
+        "daysOff": 56,
+        "ptoDays": 19,
+        "ptoHours": 152.0,
+        "accrued": 120.12,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 8.12,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 2.31,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 120.12,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 152.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 8.12,
+            "source": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "negative and non-numeric entries count as zero",
+      "input": {
+        "start": "2026-11-12",
+        "holidays": [
+          "new-years",
+          "mlk",
+          "presidents",
+          "memorial",
+          "juneteenth",
+          "independence",
+          "labor",
+          "columbus",
+          "veterans",
+          "thanksgiving",
+          "christmas"
+        ],
+        "custom": [],
+        "weekend": "shift",
+        "perPaycheck": "lots",
+        "frequency": "biweekly",
+        "nextPayday": "2026-11-20",
+        "balance": "-8",
+        "cap": "",
+        "hoursPerDay": "8",
+        "carryover": "none",
+        "reserve": "-4"
+      },
+      "expected": {
+        "start": "2026-11-12",
+        "end": "2027-11-11",
+        "holidays": [
+          {
+            "date": "2026-11-26",
+            "name": "Thanksgiving"
+          },
+          {
+            "date": "2026-12-25",
+            "name": "Christmas Day"
+          },
+          {
+            "date": "2027-01-01",
+            "name": "New Year's Day"
+          },
+          {
+            "date": "2027-01-18",
+            "name": "Martin Luther King Jr. Day"
+          },
+          {
+            "date": "2027-02-15",
+            "name": "Washington's Birthday (Presidents Day)"
+          },
+          {
+            "date": "2027-05-31",
+            "name": "Memorial Day"
+          },
+          {
+            "date": "2027-06-18",
+            "name": "Juneteenth"
+          },
+          {
+            "date": "2027-07-05",
+            "name": "Independence Day"
+          },
+          {
+            "date": "2027-09-06",
+            "name": "Labor Day"
+          },
+          {
+            "date": "2027-10-11",
+            "name": "Columbus Day"
+          },
+          {
+            "date": "2027-11-11",
+            "name": "Veterans Day"
+          }
+        ],
+        "paydays": 26,
+        "candidates": 525,
+        "breaks": [],
+        "ideas": [
+          {
+            "start": "2026-11-26",
+            "end": "2026-11-29",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Thanksgiving"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2026-12-24",
+            "end": "2026-12-27",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Christmas Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2026-12-31",
+            "end": "2027-01-03",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "New Year's Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-01-15",
+            "end": "2027-01-18",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Martin Luther King Jr. Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-02-12",
+            "end": "2027-02-15",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Washington's Birthday (Presidents Day)"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-05-28",
+            "end": "2027-05-31",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Memorial Day"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-06-17",
+            "end": "2027-06-20",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Juneteenth"
+            ],
+            "balanceAfter": null
+          },
+          {
+            "start": "2027-07-02",
+            "end": "2027-07-05",
+            "days": 4,
+            "ptoDays": 1,
+            "ptoHours": 8.0,
+            "holidays": [
+              "Independence Day"
+            ],
+            "balanceAfter": null
+          }
+        ],
+        "daysOff": 0,
+        "ptoDays": 0,
+        "ptoHours": 0.0,
+        "accrued": 0.0,
+        "lostToCap": 0.0,
+        "forfeited": 0.0,
+        "endBalance": 0.0,
+        "trace": [
+          {
+            "id": "plan.perPaycheck",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.accrued",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.used",
+            "amount": 0.0,
+            "source": null
+          },
+          {
+            "id": "plan.endBalance",
+            "amount": 0.0,
+            "source": null
+          }
+        ]
+      }
+    }
+  ]
+}
