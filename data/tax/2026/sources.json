@@ -355,6 +355,18 @@
       "url": "https://www.dir.ca.gov/dlse/DLSEManual/dlse_enfcmanual.pdf",
       "publisher": "California Department of Industrial Relations, Labor Commissioner's Office",
       "retrieved": "2026-11-08"
+    },
+    "usc-6103": {
+      "title": "5 U.S.C. 6103, Holidays",
+      "url": "https://www.law.cornell.edu/uscode/text/5/6103",
+      "publisher": "Legal Information Institute, Cornell Law School (United States Code)",
+      "retrieved": "2026-11-12"
+    },
+    "opm-holidays": {
+      "title": "Federal Holidays (2026 and 2027 holiday schedules)",
+      "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "publisher": "U.S. Office of Personnel Management",
+      "retrieved": "2026-11-12"
     }
   }
 }

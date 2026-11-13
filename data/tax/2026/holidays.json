@@ -1,0 +1,45 @@
+{
+  "_comment": "Holiday rules for the PTO calculator's time-off planner. Stored as rules, not dates, so the planner can compute any year (its 12 months cross into the next). The federal list transcribes 5 U.S.C. 6103(a); the weekend rule is OPM's. Employer holidays are common private-sector days off, not law: they are defined from other holidays or from Easter, so they carry no figures. Presets name holiday keys. tools/test-vectors/pto_planner.py keeps its own transcription and checks the computed dates against OPM's published 2026 and 2027 tables. UPDATE EVERY JANUARY with the folder: confirm 6103 and OPM's page are unchanged.",
+  "taxYear": 2026,
+  "holidays": {
+    "federal": {
+      "source": "usc-6103",
+      "cite": "5 U.S.C. 6103(a): the legal public holidays",
+      "_rules": "fixed: month and day. nthWeekday: the nth (n) weekday of the month; n -1 is the last.",
+      "list": [
+        { "key": "new-years", "name": "New Year's Day", "rule": "fixed", "month": 1, "day": 1 },
+        { "key": "mlk", "name": "Martin Luther King Jr. Day", "rule": "nthWeekday", "month": 1, "weekday": "Monday", "n": 3 },
+        { "key": "presidents", "name": "Washington's Birthday (Presidents Day)", "rule": "nthWeekday", "month": 2, "weekday": "Monday", "n": 3 },
+        { "key": "memorial", "name": "Memorial Day", "rule": "nthWeekday", "month": 5, "weekday": "Monday", "n": -1 },
+        { "key": "juneteenth", "name": "Juneteenth", "rule": "fixed", "month": 6, "day": 19 },
+        { "key": "independence", "name": "Independence Day", "rule": "fixed", "month": 7, "day": 4 },
+        { "key": "labor", "name": "Labor Day", "rule": "nthWeekday", "month": 9, "weekday": "Monday", "n": 1 },
+        { "key": "columbus", "name": "Columbus Day", "rule": "nthWeekday", "month": 10, "weekday": "Monday", "n": 2 },
+        { "key": "veterans", "name": "Veterans Day", "rule": "fixed", "month": 11, "day": 11 },
+        { "key": "thanksgiving", "name": "Thanksgiving", "rule": "nthWeekday", "month": 11, "weekday": "Thursday", "n": 4 },
+        { "key": "christmas", "name": "Christmas Day", "rule": "fixed", "month": 12, "day": 25 }
+      ]
+    },
+    "employer": {
+      "_comment": "Not law: days many employers add. before/after: the day before or after another holiday's actual date (New Year's Eve is the day before the next New Year's Day). goodFriday: two days before Easter Sunday (Gregorian computus, in code).",
+      "list": [
+        { "key": "day-after-thanksgiving", "name": "Day after Thanksgiving", "rule": "after", "of": "thanksgiving" },
+        { "key": "christmas-eve", "name": "Christmas Eve", "rule": "before", "of": "christmas" },
+        { "key": "new-years-eve", "name": "New Year's Eve", "rule": "before", "of": "new-years" },
+        { "key": "good-friday", "name": "Good Friday", "rule": "goodFriday" }
+      ]
+    },
+    "weekend": {
+      "_comment": "When a holiday falls on a weekend and the reader's employer moves it (the planner's default), it moves the way OPM moves federal holidays. Pages quote the cites verbatim.",
+      "source": "opm-holidays",
+      "saturdayCite": "If a holiday falls on a Saturday, for most Federal employees, the preceding Friday will be treated as a holiday",
+      "sundayCite": "If a holiday falls on a Sunday, for most Federal employees, the following Monday will be treated as a holiday"
+    },
+    "presets": [
+      { "key": "federal", "name": "Federal holidays (11)", "holidays": ["new-years", "mlk", "presidents", "memorial", "juneteenth", "independence", "labor", "columbus", "veterans", "thanksgiving", "christmas"] },
+      { "key": "federal-plus", "name": "Federal holidays + day after Thanksgiving", "holidays": ["new-years", "mlk", "presidents", "memorial", "juneteenth", "independence", "labor", "columbus", "veterans", "thanksgiving", "day-after-thanksgiving", "christmas"] },
+      { "key": "core", "name": "The big six (New Year's, Memorial Day, July 4, Labor Day, Thanksgiving, Christmas)", "holidays": ["new-years", "memorial", "independence", "labor", "thanksgiving", "christmas"] },
+      { "key": "none", "name": "None (pick your own)", "holidays": [] }
+    ]
+  }
+}

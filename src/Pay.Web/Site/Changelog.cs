@@ -11,6 +11,7 @@ public static class Changelog
 {
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
+        new(new DateOnly(2026, 11, 12), "Added a time-off planner to the PTO calculator: pick your holidays (the 11 federal holidays of 5 U.S.C. 6103, common employer days off or your own), and it finds the PTO days that make the longest breaks for the fewest PTO days over the next 12 months, as your balance, cap and carryover limit allow, on a calendar. Federal holiday dates are checked against OPM's published 2026 and 2027 schedules."),
         new(new DateOnly(2026, 11, 11), "Added the salary to hourly calculator: a yearly, monthly, twice-monthly, biweekly or weekly salary as an hourly rate, or an hourly rate as a salary, by the method of 29 CFR 778.113, checked against the regulation's worked examples."),
         new(new DateOnly(2026, 11, 11), "Added the time card calculator: hours worked from clock-in and clock-out times less unpaid breaks, for one or two workweeks, in hours and minutes and decimal hours, with optional clock rounding (29 CFR 785.48(b)) and pay with federal overtime figured week by week (29 CFR 778.104)."),
         new(new DateOnly(2026, 11, 11), "Added the 1099 tax calculator: 2026 self-employment tax (Schedule SE), federal income tax with the standard and qualified business income deductions, Additional Medicare Tax, and quarterly estimated payments and due dates from Form 1040-ES. The paycheck calculator's 1099 mode now follows Schedule SE's rule that net earnings under $400 owe no self-employment tax."),

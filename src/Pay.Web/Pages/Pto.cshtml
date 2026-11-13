@@ -6,6 +6,7 @@
 @using static Pay.Web.Site.NumberText
 @using OT = Pay.Web.Site.OvertimeText
 @using T = Pay.Web.Site.PtoText
+@using P = Pay.Web.Site.PlannerText
 @{
     var t = Model.Tables;
     var r = Model.Result;
@@ -31,6 +32,14 @@
     var exCap = Model.YearExample(exDays, exDay, biweekly, balance: capStart, cap: capMax, paychecks: periods);
     var sourcesUsed = PtoModel.SourceKeys.Select(k => src[k]);
     var related = SiteCatalog.InGroup("tools").Where(c => c.Slug != page.Slug);
+    var plan = Model.Plan;
+    var rules = t.Holidays;
+    var hpd = Units.NonNegative(Model.Input.HoursPerDay);
+    var weeklyPay = Model.Input.Frequency is PayFrequency.Weekly or PayFrequency.Biweekly;
+    var exYear = Model.ExampleYear;
+    var exPlan = Model.PlanExample(exYear);
+    var exIdeas = P.IdeaRows(exPlan);
+    var paydayValue = TimeOffPlanner.ParseDate(Model.Payday) is { } pd ? pd.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) : "";
 }
 
 @section StructuredData {
@@ -68,12 +77,12 @@
 @* 1. Title and one-line promise *@
 <header class="page-head">
     <h1>PTO calculator</h1>
-    <p class="promise">See how much paid time off you earn each paycheck and each year, in hours or days, what your balance will be later, and what it's worth in pay.</p>
+    <p class="promise">See how much paid time off you earn each paycheck and each year, in hours or days, what your balance will be later and what it's worth, then plan the best days to take it around your holidays.</p>
 </header>
 
 @* 2–4. Calculator, results and "Show the math" *@
 <section class="calculator" data-calculator="pto" aria-label="PTO calculator">
-    <form class="calc-form" method="get" novalidate>
+    <form class="calc-form" id="pto-form" method="get" novalidate>
         <fieldset class="shape-toggle mode-toggle">
             <legend>How do you earn PTO?</legend>
             <label><input type="radio" name="method" value="year" checked="@(!Model.PerHour)" /> A set amount a year</label>
@@ -176,6 +185,174 @@
     </div>
 </details>
 
+@* The time-off planner: part of the calculator (its inputs join the form above), so it comes before any ad. *@
+<section class="planner" data-planner aria-labelledby="plan-heading">
+    <h2 id="plan-heading">Plan your days off around holidays</h2>
+    <p>Pick your employer's holidays and the planner finds the PTO days that turn them into the longest breaks for the fewest PTO days. It uses your PTO per paycheck, balance, cap and workday from above, and plans a break only when your balance covers it on those dates.</p>
+
+    <div class="calc-form planner-form">
+        <div class="field-grid">
+            <label class="field">
+                <span>Holiday schedule</span>
+                <select name="preset" form="pto-form" data-preset>
+                    @foreach (var p in rules.Presets)
+                    {
+                        <option value="@p.Key" selected="@(Model.Preset == p.Key)" data-holidays="@string.Join(",", p.Holidays)">@p.Name</option>
+                    }
+                </select>
+                <small>A starting point: tick or untick holidays below.</small>
+            </label>
+            <label class="field" data-payday-field hidden="@(!weeklyPay)">
+                <span>Next payday (optional)</span>
+                <input name="payday" type="date" form="pto-form" value="@paydayValue" />
+                <small>So PTO is added on your real paydays. Blank: the first Friday from today.</small>
+            </label>
+            <label class="field">
+                <span>Most PTO you can carry into a new year (optional)</span>
+                <span class="input-unit"><input name="carry" type="number" inputmode="decimal" min="0" step="1" form="pto-form" value="@Model.Carry" placeholder="No limit" /><abbr title="hours">hr</abbr></span>
+                <small>Your use-it-or-lose-it limit, in hours; 0 if nothing carries over.</small>
+            </label>
+            <label class="field">
+                <span>Hours to keep in reserve (optional)</span>
+                <span class="input-unit"><input name="keep" type="number" inputmode="decimal" min="0" step="1" form="pto-form" value="@Model.Keep" placeholder="0" /><abbr title="hours">hr</abbr></span>
+                <small>For sick days or emergencies; the plan never dips below it.</small>
+            </label>
+        </div>
+
+        <fieldset class="holiday-picks">
+            <legend>Your paid holidays</legend>
+            <input type="hidden" name="h" value="" form="pto-form" />
+            <div class="holiday-columns">
+                <div>
+                    <p class="holiday-group">Federal holidays</p>
+                    @foreach (var rule in rules.Federal)
+                    {
+                        <label><input type="checkbox" name="h" value="@rule.Key" form="pto-form" checked="@Model.HolidayKeys.Contains(rule.Key)" /> @rule.Name</label>
+                    }
+                </div>
+                <div>
+                    <p class="holiday-group">Other common days off</p>
+                    @foreach (var rule in rules.Employer)
+                    {
+                        <label><input type="checkbox" name="h" value="@rule.Key" form="pto-form" checked="@Model.HolidayKeys.Contains(rule.Key)" /> @rule.Name</label>
+                    }
+                    <p class="holiday-group">Your own days off (optional)</p>
+                    @for (var i = 0; i < PtoModel.CustomSlots; i++)
+                    {
+                        <label class="visually-hidden" for="add-@i">Day off @(i + 1)</label>
+                        <input id="add-@i" name="add" type="date" form="pto-form" value="@(i < Model.Custom.Count ? Model.Custom[i] : "")" />
+                    }
+                </div>
+            </div>
+            <input type="hidden" name="wk" value="none" form="pto-form" />
+            <label class="holiday-move"><input type="checkbox" name="wk" value="move" form="pto-form" checked="@Model.MoveWeekend" /> When a holiday falls on a Saturday, take Friday off; on a Sunday, take Monday off</label>
+        </fieldset>
+        <noscript><button type="submit" form="pto-form">Plan my days off</button></noscript>
+    </div>
+
+    <div class="results planner-results" aria-live="polite">
+        <p class="results-label">Your best days off</p>
+        <p class="result-answer" data-plan-answer>@P.Answer(plan, hpd)</p>
+        <ul class="results-notes" data-plan-notes>
+            @foreach (var note in P.Notes(plan, hpd))
+            {
+                <li>@note</li>
+            }
+        </ul>
+        <p class="results-note" data-plan-asof>@P.AsOf(plan)</p>
+    </div>
+
+    <ol class="break-list" data-breaks>
+        @foreach (var row in P.BreakRows(plan))
+        {
+            <li><p class="break-when">@row[0]</p><p class="break-meta"><strong>@row[1]</strong> for @row[2]</p><p class="break-around">Around @row[3] · @row[4] left after</p></li>
+        }
+    </ol>
+
+    <div class="cal-legend" aria-hidden="true">
+        <span><i class="cal-key cal-pto"></i> PTO day</span>
+        <span><i class="cal-key cal-holiday"></i> Holiday</span>
+        <span><i class="cal-key cal-weekend"></i> Weekend</span>
+        <span><i class="cal-key cal-payday"></i> Payday</span>
+    </div>
+    <div class="cal" data-calendar>
+        @for (var month = new DateOnly(plan.Start.Year, plan.Start.Month, 1); month <= plan.End; month = month.AddMonths(1))
+        {
+            var lead = (int)month.DayOfWeek;
+            var count = DateTime.DaysInMonth(month.Year, month.Month);
+            <table class="cal-month">
+                <caption>@P.MonthTitle(month.Year, month.Month)</caption>
+                <thead><tr><th scope="col" abbr="Sunday">S</th><th scope="col" abbr="Monday">M</th><th scope="col" abbr="Tuesday">T</th><th scope="col" abbr="Wednesday">W</th><th scope="col" abbr="Thursday">T</th><th scope="col" abbr="Friday">F</th><th scope="col" abbr="Saturday">S</th></tr></thead>
+                <tbody>
+                    @for (var w = 0; w < (lead + count + 6) / 7; w++)
+                    {
+                        <tr>
+                            @for (var c = 0; c < 7; c++)
+                            {
+                                var n = w * 7 + c - lead + 1;
+                                var date = n >= 1 && n <= count ? new DateOnly(month.Year, month.Month, n) : (DateOnly?)null;
+                                if (date is null)
+                                {
+                                    <td></td>
+                                }
+                                else if (date < plan.Start || date > plan.End)
+                                {
+                                    <td class="cal-out">@n</td>
+                                }
+                                else
+                                {
+                                    var day = plan.Days[date.Value.DayNumber - plan.Start.DayNumber];
+                                    <td class="@PlannerText.CellClass(day.Kind, day.Payday)">@n<span class="visually-hidden">@PlannerText.CellLabel(day.Kind, day.Payday)</span></td>
+                                }
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <details class="show-math more-ideas">
+        <summary>More bridge ideas</summary>
+        <p>Other breaks around your holidays, best first, that the plan doesn't use (your balance may not cover them yet).</p>
+        <ol class="break-list" data-ideas>
+            @foreach (var row in P.IdeaRows(plan))
+            {
+                <li><p class="break-when">@row[0]</p><p class="break-meta"><strong>@row[1]</strong> for @row[2]</p><p class="break-around">Around @row[3]</p></li>
+            }
+        </ol>
+    </details>
+
+    <details class="show-math">
+        <summary>Your holidays in these 12 months</summary>
+        <div class="table-wrap">
+            <table>
+                <tbody data-holidays>
+                    @foreach (var row in P.HolidayRows(plan))
+                    {
+                        <tr><th scope="row">@row[0]</th><td>@row[1]</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </details>
+
+    <details class="show-math">
+        <summary>Show the planner's math</summary>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">Step</th><th scope="col">How</th><th scope="col">Amount</th></tr></thead>
+                <tbody data-plan-math>
+                    @foreach (var (label, formula, value) in PaycheckText.MathRows(plan.Trace, Model.Labels))
+                    {
+                        <tr><th scope="row">@label</th><td>@formula</td><td>@value</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </details>
+</section>
+
 <partial name="_AdSlot" model="@("below-results")" />
 
 @* 5. How PTO accrual works, from the data, with examples computed by the engine *@
@@ -218,6 +395,21 @@
         </ol>
         <p><strong>@OT.Hours(exHours.PerPaycheck) each paycheck</strong>, or @T.Days(exHours.YearlyDays!.Value) a year at @OT.Hours(exDay) a day.</p>
     </div>
+    <h3>How the planner picks your days off</h3>
+    <p>A holiday on a Monday or Friday already gives you three days off in a row. Take the workday on the other side of the weekend and one PTO day turns it into four; fill the workdays between a midweek holiday and the weekends and a few PTO days make a nine-day break. The planner lists every break like that of up to @TimeOffPlanner.MaxBreakDays days that holds a holiday and costs 1 to @TimeOffPlanner.MaxPtoDays PTO days, and ranks them by days off per PTO day.</p>
+    <p>It then picks breaks best first, and swaps a short break for a longer one around it when the extra days are worth more than the extra PTO. Each pick has to fit your balance on its dates: PTO is added on each payday, stops at your cap, is cut to your carryover limit after December 31, and never falls below the reserve you keep. Days off count the weekends and holidays inside a break, and a PTO day is one workday's hours.</p>
+    <p>The federal holidays are the legal public holidays in <a href="@src[rules.FederalSource].Url">5 U.S.C. 6103</a>. For a holiday on a weekend, the <a href="@src[rules.WeekendSource].Url">Office of Personnel Management</a> says: “@rules.SaturdayCite” and “@rules.SundayCite”. Many private employers do the same; untick that box if yours doesn't. No law requires a private employer to give paid holidays, so pick the ones yours gives.</p>
+    <div class="worked-example">
+        <h3>Example: the best days to take off in @exYear with the @rules.Federal.Count federal holidays</h3>
+        <p>The top breaks of @exYear, best first, with weekend holidays moved to Friday or Monday:</p>
+        <ol class="formula">
+            @foreach (var row in exIdeas)
+            {
+                <li>@row[0]: <strong>@row[1]</strong> for @row[2], around @row[3]</li>
+            }
+        </ol>
+        <p>Each costs only a few PTO days because the holiday and the weekend do most of the work. Enter your own balance above to see which of these you can afford and when.</p>
+    </div>
 </section>
 
 <partial name="_AdSlot" model="@("in-content")" />
@@ -250,6 +442,12 @@
 
     <h3>How much is my PTO payout worth?</h3>
     <p>Your balance in hours times your hourly pay: @OT.Hours(payoutHours) at @Money(payoutRate) an hour is @Money(exPayout.Value) before taxes. For withholding, the IRS treats vacation pay as wages, and for a payout of unused vacation it tells employers: “@t.VacationPayCite” (<a href="@src["p15"].Url">Publication 15, section 7</a>). Federal law doesn't require paid vacation, so whether unused PTO is paid out when you leave depends on your employer's policy and the law where you work; your state's labor department can tell you its rules. The <a href="/">paycheck calculator</a> estimates take-home pay.</p>
+
+    <h3>What are the best days to take off in @exYear?</h3>
+    <p>With the @rules.Federal.Count federal holidays, the breaks that give the most days off per PTO day are @string.Join("; ", exPlan.Ideas.Take(3).Select(b => $"{P.Range(b.Start, b.End)} ({P.DaysOff(b.Days)} for {P.PtoDays(b.PtoDays)})")). Your employer's holidays may differ: pick them in the planner above to see your own best days, and which ones your balance covers.</p>
+
+    <h3>How do I get the most out of my PTO?</h3>
+    <p>Spend it next to holidays and weekends, where each PTO day buys the most days off, and plan around your paydays so the hours are in your balance before the break. If your PTO has a cap or a use-it-or-lose-it limit, take time off before you hit it: hours you can't hold or carry over are lost. The planner above does this for your own schedule and balance.</p>
 
     <h3>Does federal law require paid time off?</h3>
     <p>No. The Fair Labor Standards Act doesn't require pay for time not worked, such as vacations, sick leave or holidays (<a href="@src["dol-vacation-leave"].Url">Department of Labor</a>). The Department of Labor calls these benefits matters of agreement between employer and employee. This calculator doesn't model any state or local leave law.</p>
